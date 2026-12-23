@@ -162,10 +162,53 @@ body[data-unit="time"] #bg-layer {
 .lobby-title span { color: #ffd978; }
 .lobby-sub { font-size: 0.94rem; color: var(--text-sub); line-height: 1.6; }
 
-/* Team Registration Box */
+/* Team & Mode Registration Box */
 .panel {
   width: 100%; background: var(--card-dark); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.resume-banner {
+  width: 100%; margin-bottom: 18px; padding: 16px 20px; border-radius: var(--r-lg);
+  background: linear-gradient(135deg, rgba(45, 212, 160, 0.16), rgba(18, 34, 58, 0.95));
+  border: 2px solid rgba(45, 212, 160, 0.55);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.42);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.resume-meta { font-size: 0.84rem; color: #ccfbf1; line-height: 1.5; margin-top: 3px; }
+.resume-meta strong { color: #fff; }
+.mode-tabs {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px;
+}
+@media (max-width: 520px) { .mode-tabs { grid-template-columns: 1fr; } }
+.mode-tab {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 13px 15px; border-radius: 13px; cursor: pointer;
+  background: rgba(255,255,255,0.04); border: 2px solid var(--border);
+  color: var(--text); font-family: inherit; transition: all var(--tr);
+}
+.mode-tab:hover { border-color: var(--accent-border); background: rgba(255,255,255,0.07); }
+.mode-tab.active {
+  border-color: var(--accent); background: var(--accent-dim);
+  box-shadow: 0 0 20px rgba(242,182,50,0.18);
+}
+.mode-tab .m-ico { font-size: 1.75rem; flex: none; }
+.mode-tab .m-ttl { font-family: var(--font-title); font-size: 1.12rem; color: #fff; }
+.mode-tab .m-sub { font-size: 0.76rem; color: var(--text-sub); margin-top: 2px; }
+.style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 480px) { .style-grid { grid-template-columns: 1fr; } }
+.style-btn {
+  padding: 10px 8px; border-radius: 11px; cursor: pointer; text-align: center;
+  background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+  color: var(--text); font-family: inherit; transition: all var(--tr);
+}
+.style-btn.active { border-color: var(--teal); background: var(--teal-dim); }
+.style-btn .se { font-size: 1.35rem; display: block; margin-bottom: 2px; }
+.style-btn .sn { font-size: 0.85rem; font-weight: 800; color: #fff; }
+.style-btn .sd { font-size: 0.7rem; color: var(--text-sub); }
+.save-badge {
+  font-size: 0.72rem; font-weight: 700; color: #5eead4;
+  background: rgba(45,212,160,0.12); border: 1px solid rgba(45,212,160,0.3);
+  padding: 3px 8px; border-radius: 999px; white-space: nowrap;
 }
 .team-grid { display: grid; grid-template-columns: 1.15fr 2fr; gap: 16px; align-items: start; }
 @media (max-width: 700px) { .team-grid { grid-template-columns: 1fr; } }
@@ -540,26 +583,74 @@ body[data-unit="time"] .paper-tag { background: #1e2a5e; color: #7dd3fc; }
 </header>
 
 <main id="app">
-  <!-- 1. LOBBY (Two-Unit Hub + 4-Player Group Setup) -->
+  <!-- 1. LOBBY (Two-Unit Hub + Solo/Group Mode + Device Resume) -->
   <section id="screen-lobby" class="screen active">
     <div class="lobby-hero">
-      <div class="case-stamp">초등학교 6학년 국어 보완단원 · 4인 모둠 30분 방탈출</div>
+      <div class="case-stamp">초등학교 6학년 국어 보완단원 · 개인 / 모둠 선택 · 30분 방탈출</div>
       <h1 class="lobby-title">우리말 <span>보완단원 방탈출</span> 본부</h1>
       <p class="lobby-sub">
-        4인 모둠 친구들과 역할을 나누어 교과서 단서를 스스로 탐구하고,<br>
-        곳곳에 숨겨진 <strong>중급 넌센스 암호</strong>까지 풀어 두 단원의 비밀을 모두 밝혀 보세요!
+        <strong>개인 활동</strong> 또는 <strong>모둠 활동(4인 협동)</strong>을 선택해 교과서 단서를 스스로 탐구하고,<br>
+        중급 넌센스 암호까지 풀어 두 단원의 비밀을 밝혀 보세요! (활동 진행 상황은 기기에 자동 저장됩니다)
       </p>
     </div>
 
-    <!-- 4-Player Team Registration -->
+    <!-- Saved Progress Auto-Resume Banner -->
+    <div id="resume-banner-wrap" style="width:100%;display:none;"></div>
+
+    <!-- Activity Mode & Participant Setup -->
     <div class="panel">
-      <div class="team-grid">
+      <span class="field-label">🎯 1단계 · 활동 형태 선택 (개인 활동 / 모둠 활동)</span>
+      <div class="mode-tabs" id="mode-tabs">
+        <button type="button" class="mode-tab" data-mode="solo">
+          <span class="m-ico">👤</span>
+          <div>
+            <div class="m-ttl">개인 활동</div>
+            <div class="m-sub">1인 1기기 · 자기주도 속도로 탐험</div>
+          </div>
+        </button>
+        <button type="button" class="mode-tab" data-mode="group">
+          <span class="m-ico">👥</span>
+          <div>
+            <div class="m-ttl">모둠 활동 (4인 협동)</div>
+            <div class="m-sub">4가지 역할 순환 · 30분 협동 해결</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Solo Fields -->
+      <div id="solo-fields" class="team-grid" style="display:none;">
+        <div>
+          <label class="field-label" for="solo-name-in">👤 학생 이름 (필수)</label>
+          <input id="solo-name-in" class="text-input" maxlength="16" placeholder="예: 6학년 2반 김민서">
+          <div style="font-size:0.77rem;color:var(--text-sub);margin-top:8px;line-height:1.5;">
+            💾 진행 상황과 남은 시간이 <strong>이 기기에 자동 저장</strong>되어<br>
+            창을 닫았다가 다시 들어와도 이어서 할 수 있어요!
+          </div>
+        </div>
+        <div>
+          <span class="field-label">🧭 나의 탐험 스타일 (선택)</span>
+          <div class="style-grid" id="style-grid">
+            <button type="button" class="style-btn" data-style="추리형">
+              <span class="se">🧠</span><div class="sn">추리형</div><div class="sd">단서를 꼼꼼히 분석</div>
+            </button>
+            <button type="button" class="style-btn" data-style="탐험형">
+              <span class="se">🗺️</span><div class="sn">탐험형</div><div class="sd">우리말 문화 탐구</div>
+            </button>
+            <button type="button" class="style-btn" data-style="스피드형">
+              <span class="se">⚡</span><div class="sn">스피드형</div><div class="sd">빠르고 정확한 해결</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group Fields -->
+      <div id="group-fields" class="team-grid">
         <div>
           <label class="field-label" for="team-name-in">🚩 우리 모둠 이름 (필수)</label>
           <input id="team-name-in" class="text-input" maxlength="16" placeholder="예: 6학년 2반 1모둠">
-          <div style="font-size:0.78rem;color:var(--text-sub);margin-top:8px;line-height:1.5;">
-            ⏱ 각 단원은 <strong>4인 모둠 · 30분</strong> 기준 5개 구역(20문항)으로 구성되어 있어요.<br>
-            모둠원 이름을 적으면 1~4번 문제마다 <strong>차례로 진행 리더</strong>가 지정됩니다!
+          <div style="font-size:0.77rem;color:var(--text-sub);margin-top:8px;line-height:1.5;">
+            ⏱ 각 단원은 <strong>4인 모둠 · 30분</strong> 기준 5개 구역(20문항) 구성!<br>
+            💾 진행 상황은 <strong>기기에 자동 저장</strong>되어 재접속 시 이어집니다.
           </div>
         </div>
         <div>
@@ -587,6 +678,9 @@ body[data-unit="time"] .paper-tag { background: #1e2a5e; color: #7dd3fc; }
     </div>
 
     <!-- Two Distinct Units -->
+    <div style="width:100%;margin-bottom:8px;">
+      <span class="field-label">📚 2단계 · 도전할 단원 선택</span>
+    </div>
     <div class="unit-grid" id="unit-grid"></div>
   </section>
 
@@ -699,7 +793,7 @@ const UNITS = {
         missions: [
           {
             id: '1-1', fun: false, tag: '교과 탐구 · 개념 발견', type: 'choice',
-            question: '전시실 단서를 읽고 모둠원들과 확인해 보세요!\n우리나라에 지역마다 다른 ‘방언’이 생겨난 가장 큰 까닭은 무엇일까요?',
+            question: '전시실 단서를 꼼꼼히 읽고 확인해 보세요!\n우리나라에 지역마다 다른 ‘방언’이 생겨난 가장 큰 까닭은 무엇일까요?',
             options: [
               '과거 산이나 강 등 지리적 특성 때문에 지역 간 교류가 적어서',
               '지역마다 학교 국어 교과서를 다르게 만들어서',
@@ -739,7 +833,7 @@ const UNITS = {
               '바다에 나간 ‘배’가 물고기를 못 잡고 일을 접어 돌아오는 것을 ‘철수한다’고 해요! 유명한 라디오 DJ·가수 이름과 같아요.',
               '‘배’ + ‘철수’를 그대로 붙여 3글자로 써 보세요!'
             ],
-            explain: '하하! 정답은 <strong>배철수</strong>(배가 철수하면 어부가 물고기를 못 잡으니까요)! 모둠원들과 머리를 맞대니 중급 넌센스도 해결했네요!'
+            explain: '하하! 정답은 <strong>배철수</strong>(배가 철수하면 어부가 물고기를 못 잡으니까요)! 첫 번째 중급 넌센스 암호도 멋지게 해결했네요!'
           }
         ]
       },
@@ -1387,9 +1481,10 @@ const UNITS = {
 };
 
 /* =========================================================
-   STATE & CONFIG
+   STATE & CONFIG (Device Persistence + Solo/Group Mode)
 ========================================================= */
-const STATE_KEY = 'korean62_79_v2_state';
+const STATE_KEY = 'korean62_79_v3_state';
+const LEGACY_STATE_KEY = 'korean62_79_v2_state';
 const CFG_KEY = 'korean62_79_v2_cfg';
 const TEACHER_PIN = '7942';
 
@@ -1400,35 +1495,82 @@ const DEFAULT_CFG = {
   sound: true
 };
 
-let cfg = Object.assign({}, DEFAULT_CFG, loadJSON(CFG_KEY));
-let APP = loadJSON(STATE_KEY) || {
-  teamName: '',
-  members: ['', '', '', ''],
-  activeUnit: null,
-  units: { dialect: null, time: null }
-};
-
 function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-function saveApp() { try { localStorage.setItem(STATE_KEY, JSON.stringify(APP)); } catch (e) {} }
+
+function loadInitialApp() {
+  const saved = loadJSON(STATE_KEY) || loadJSON(LEGACY_STATE_KEY);
+  const base = {
+    mode: 'group',         // 'solo' | 'group'
+    soloName: '',
+    soloStyle: '추리형',
+    teamName: '',
+    members: ['', '', '', ''],
+    activeUnit: null,
+    lastUnit: null,
+    lastSavedAt: null,
+    units: { dialect: null, time: null }
+  };
+  if (!saved) return base;
+  const merged = Object.assign(base, saved);
+  merged.units = Object.assign({ dialect: null, time: null }, saved.units || {});
+  // Ensure migrated unit states have elapsedSec & hintProgress
+  ['dialect', 'time'].forEach(uid => {
+    const s = merged.units[uid];
+    if (s) {
+      if (typeof s.elapsedSec !== 'number') {
+        s.elapsedSec = s.startAt ? Math.max(0, Math.min(cfg.minutes * 60, Math.floor(((s.endAt || Date.now()) - s.startAt) / 1000))) : 0;
+      }
+      if (!s.hintProgress) s.hintProgress = {};
+      if (!s.lastScreen) s.lastScreen = s.finished ? 'ending' : (s.currentRoom ? 'room' : 'map');
+    }
+  });
+  return merged;
+}
+
+let cfg = Object.assign({}, DEFAULT_CFG, loadJSON(CFG_KEY));
+let APP = loadInitialApp();
+let currentScreenId = 'screen-lobby';
+
+function saveApp() {
+  APP.lastSavedAt = Date.now();
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(APP)); } catch (e) {}
+}
 function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {} }
 
+function isSolo() { return APP.mode === 'solo'; }
+function getDisplayName() {
+  return isSolo() ? (APP.soloName || '탐험가') : (APP.teamName || '우리 모둠');
+}
 function getUnitData() { return UNITS[APP.activeUnit] || UNITS.dialect; }
 function getUnitState() { return APP.units[APP.activeUnit]; }
 
 function initUnitState(unitId) {
   return {
     startAt: Date.now(),
+    elapsedSec: 0,
     endAt: null,
     finished: false,
     lives: cfg.lives === 0 ? 99 : cfg.lives,
     doneRooms: [],
     roomProgress: {},
+    hintProgress: {},
     attempts: 0,
     correctFirst: 0,
     hintsUsed: 0,
     reflection: '',
-    currentRoom: null
+    currentRoom: null,
+    lastScreen: 'briefing'
   };
+}
+
+function fmtSavedTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mi = String(d.getMinutes()).padStart(2, '0');
+  return `${mm}/${dd} ${hh}:${mi}`;
 }
 
 function esc(s) {
@@ -1442,12 +1584,22 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 function showScreen(id) {
+  currentScreenId = id;
   $$('.screen').forEach(el => el.classList.remove('active'));
   const t = $(`#${id}`);
   if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   const isLobby = id === 'screen-lobby';
   $('#hud').classList.toggle('active', !isLobby);
-  if (!isLobby) updateHud();
+  if (!isLobby) {
+    const S = getUnitState();
+    if (S) {
+      S.lastScreen = id.replace('screen-', '');
+      APP.lastUnit = APP.activeUnit;
+      saveApp();
+    }
+    updateHud();
+    renderTimerDisplay();
+  }
 }
 
 function updateHud() {
@@ -1456,7 +1608,9 @@ function updateHud() {
   if (!U || !S) return;
   document.body.dataset.unit = U.id;
   $('#hud-map-btn').textContent = `${U.icon} ${U.shortName}`;
-  $('#hud-team').innerHTML = `🚩 <strong>${esc(APP.teamName || '우리 모둠')}</strong>`;
+  const modeTag = isSolo() ? '👤' : '👥';
+  const modeTxt = isSolo() ? '개인' : '모둠';
+  $('#hud-team').innerHTML = `${modeTag} <strong>${esc(getDisplayName())}</strong> <span style="opacity:0.75;">(${modeTxt})</span>`;
   $('#hud-keys').innerHTML = U.rooms.map(r => {
     const got = S.doneRooms.includes(r.id);
     return `<div class="key-slot ${got ? 'got' : ''}" title="${r.name}">${got ? r.key : '?'}</div>`;
@@ -1471,17 +1625,36 @@ function fmtTime(sec) {
   return (neg ? '+' : '') + `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
-setInterval(() => {
+function renderTimerDisplay() {
   if (!APP.activeUnit) return;
   const S = getUnitState();
-  if (!S || !S.startAt) return;
-  const now = S.finished && S.endAt ? S.endAt : Date.now();
-  const left = cfg.minutes * 60 - (now - S.startAt) / 1000;
+  if (!S) return;
+  const left = cfg.minutes * 60 - (S.elapsedSec || 0);
   const el = $('#hud-timer');
   el.textContent = fmtTime(left);
   el.classList.toggle('warn', left <= 300 && left > 60 && !S.finished);
   el.classList.toggle('danger', left <= 60 && !S.finished);
+}
+
+// Active-only pauseable timer: never loses time when browser is closed!
+let tickCounter = 0;
+setInterval(() => {
+  if (!APP.activeUnit || currentScreenId === 'screen-lobby') return;
+  const S = getUnitState();
+  if (!S || S.finished) return;
+  if (document.visibilityState === 'visible') {
+    S.elapsedSec = (S.elapsedSec || 0) + 1;
+    renderTimerDisplay();
+    if (++tickCounter % 5 === 0) saveApp();
+  }
 }, 1000);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && APP.activeUnit) saveApp();
+});
+window.addEventListener('beforeunload', () => {
+  if (APP.activeUnit) saveApp();
+});
 
 function showToast(msg) {
   const d = document.createElement('div');
@@ -1502,16 +1675,118 @@ function deductLife() {
   saveApp(); updateHud();
 }
 
+function resumeUnitAtExactPlace(uid) {
+  APP.activeUnit = uid;
+  const S = APP.units[uid];
+  if (!S) return;
+  saveApp();
+  document.body.dataset.unit = uid;
+  if (S.finished || S.lastScreen === 'ending') renderEnding();
+  else if (S.lastScreen === 'vault' && S.doneRooms.length === UNITS[uid].rooms.length) renderVault();
+  else if (S.lastScreen === 'room' && S.currentRoom) renderMission();
+  else if (S.lastScreen === 'briefing' && S.doneRooms.length === 0 && S.attempts === 0) renderBriefing();
+  else renderMap();
+}
+
 /* =========================================================
-   1. LOBBY (Two-Unit Selector + 4-Player Team Setup)
+   1. LOBBY (Two-Unit Selector + Solo/Group Mode + Resume Banner)
 ========================================================= */
+function syncModeUI() {
+  const solo = isSolo();
+  $$('#mode-tabs .mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === APP.mode));
+  $('#solo-fields').style.display = solo ? 'grid' : 'none';
+  $('#group-fields').style.display = solo ? 'none' : 'grid';
+  $$('#style-grid .style-btn').forEach(b => b.classList.toggle('active', b.dataset.style === (APP.soloStyle || '추리형')));
+}
+
+function describeUnitProgress(uid, st) {
+  if (!st) return '';
+  const U = UNITS[uid];
+  if (st.finished) return `완료됨 · 최종 암호 「${U.finalAnswer.join('')}」 해제`;
+  if (st.lastScreen === 'vault' && st.doneRooms.length === 5) return `열쇠 5개 수집 완료 · 최종 암호 해제 대기 중`;
+  if (st.lastScreen === 'room' && st.currentRoom) {
+    const rm = U.rooms.find(r => r.id === st.currentRoom);
+    const mNum = Math.min(4, (st.roomProgress[st.currentRoom] || 0) + 1);
+    return `${rm ? rm.name : `${st.currentRoom}구역`} · ${mNum}번 미션 진행 중 (${st.doneRooms.length}/5 완료)`;
+  }
+  return `${st.doneRooms.length}/5 구역 완료 · 남은 시간 ${fmtTime(cfg.minutes * 60 - (st.elapsedSec || 0))}`;
+}
+
 function renderLobby() {
   document.body.dataset.unit = 'dialect';
   showScreen('screen-lobby');
 
+  // Populate inputs from saved state
+  $('#solo-name-in').value = APP.soloName || '';
   $('#team-name-in').value = APP.teamName || '';
   for (let i = 0; i < 4; i++) $(`#m-in-${i}`).value = (APP.members && APP.members[i]) || '';
+  syncModeUI();
 
+  // Auto-save inputs on typing so even profile info persists immediately
+  $('#solo-name-in').oninput = e => { APP.soloName = e.target.value; saveApp(); };
+  $('#team-name-in').oninput = e => { APP.teamName = e.target.value; saveApp(); };
+  for (let i = 0; i < 4; i++) {
+    $(`#m-in-${i}`).oninput = e => { APP.members[i] = e.target.value; saveApp(); };
+  }
+
+  $$('#mode-tabs .mode-tab').forEach(btn => {
+    btn.onclick = () => {
+      sfx.click();
+      APP.mode = btn.dataset.mode;
+      saveApp();
+      syncModeUI();
+      renderLobbyUnits();
+    };
+  });
+  $$('#style-grid .style-btn').forEach(btn => {
+    btn.onclick = () => {
+      sfx.click();
+      APP.soloStyle = btn.dataset.style;
+      saveApp();
+      syncModeUI();
+    };
+  });
+
+  // Saved progress resume banner
+  const resumeUid = (APP.lastUnit && APP.units[APP.lastUnit])
+    ? APP.lastUnit
+    : (APP.units.dialect ? 'dialect' : (APP.units.time ? 'time' : null));
+  const rbWrap = $('#resume-banner-wrap');
+
+  if (resumeUid && APP.units[resumeUid]) {
+    const rU = UNITS[resumeUid];
+    const rS = APP.units[resumeUid];
+    const who = getDisplayName();
+    const modeLbl = isSolo() ? '👤 개인 활동' : '👥 모둠 활동';
+    const progTxt = describeUnitProgress(resumeUid, rS);
+    const leftTxt = rS.finished ? `총 소요 ${fmtTime(rS.elapsedSec || 0)}` : `남은 시간 ${fmtTime(cfg.minutes * 60 - (rS.elapsedSec || 0))}`;
+    rbWrap.style.display = 'block';
+    rbWrap.innerHTML = `
+      <div class="resume-banner">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="save-badge">💾 기기에 저장된 활동 기록</span>
+            <span style="font-size:0.76rem;color:var(--text-sub);">${APP.lastSavedAt ? `마지막 저장: ${fmtSavedTime(APP.lastSavedAt)}` : ''}</span>
+          </div>
+          <div class="resume-meta">
+            <strong>${modeLbl} · ${esc(who)}</strong> — ${rU.icon} <strong>${rU.shortName}</strong> (${progTxt} · ${leftTxt})
+          </div>
+        </div>
+        <button type="button" class="btn btn-teal" id="quick-resume-btn">▶ 방금 하던 곳에서 바로 이어하기</button>
+      </div>
+    `;
+    $('#quick-resume-btn').onclick = () => {
+      initAudio(); sfx.unlock();
+      resumeUnitAtExactPlace(resumeUid);
+    };
+  } else {
+    rbWrap.style.display = 'none';
+  }
+
+  renderLobbyUnits();
+}
+
+function renderLobbyUnits() {
   const grid = $('#unit-grid');
   grid.innerHTML = ['dialect', 'time'].map(uid => {
     const U = UNITS[uid];
@@ -1519,7 +1794,13 @@ function renderLobby() {
     const done = st ? st.doneRooms.length : 0;
     const isFin = st && st.finished;
     const btnCls = uid === 'time' ? 'btn-cyan' : 'btn-gold';
-    const btnLabel = isFin ? `🏆 완료됨 · 다시 보기 / 재도전` : st ? `▶ 이어서 도전하기 (${done}/5 구역)` : `${U.icon} ${U.shortName} 도전 시작 ▶`;
+    const modeChip = isSolo() ? '👤 개인 자기주도' : '👥 4인 모둠 협동';
+    const btnLabel = isFin
+      ? `🏆 완료됨 · 결과 보기 / 재도전`
+      : st
+        ? `▶ 이어서 도전하기 (${done}/5 완료)`
+        : `${U.icon} ${U.shortName} 도전 시작 ▶`;
+    const subProg = st ? describeUnitProgress(uid, st) : `수집한 열쇠: 0 / 5개`;
 
     return `
       <div class="unit-card ${U.cardClass}">
@@ -1532,13 +1813,16 @@ function renderLobby() {
         <div class="unit-meta">
           <span>🏛️ 5개 구역 · 20문항</span>
           <span>📖 교과 80% · 🎭 중급 넌센스 20%</span>
-          <span>👥 4인 모둠 협동</span>
+          <span>${modeChip}</span>
         </div>
         <div class="unit-prog">
-          <span>${isFin ? `최종 암호 「${U.finalAnswer.join('')}」 해제 완료!` : `수집한 열쇠: ${done} / 5개`}</span>
+          <span style="font-size:0.77rem;">${subProg}</span>
           <span>${U.rooms.map(r => st && st.doneRooms.includes(r.id) ? `🔑${r.key}` : '⬜').join(' ')}</span>
         </div>
-        <button type="button" class="btn ${btnCls} btn-full unit-start-btn" data-uid="${uid}">${btnLabel}</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn ${btnCls} btn-full unit-start-btn" data-uid="${uid}">${btnLabel}</button>
+          ${st ? `<button type="button" class="btn btn-outline btn-sm unit-reset-btn" data-uid="${uid}" title="이 단원 기록만 초기화">↺</button>` : ''}
+        </div>
       </div>
     `;
   }).join('');
@@ -1546,25 +1830,49 @@ function renderLobby() {
   $$('.unit-start-btn').forEach(btn => {
     btn.onclick = () => {
       initAudio();
-      const tName = $('#team-name-in').value.trim();
-      if (!tName) {
-        sfx.wrong();
-        $('#team-name-in').focus();
-        showToast('🚩 먼저 위에서 우리 모둠 이름을 입력해 주세요!');
-        return;
+      if (isSolo()) {
+        const sName = $('#solo-name-in').value.trim();
+        if (!sName) {
+          sfx.wrong();
+          $('#solo-name-in').focus();
+          showToast('👤 먼저 위에서 학생 이름을 입력해 주세요!');
+          return;
+        }
+        APP.soloName = sName;
+      } else {
+        const tName = $('#team-name-in').value.trim();
+        if (!tName) {
+          sfx.wrong();
+          $('#team-name-in').focus();
+          showToast('🚩 먼저 위에서 우리 모둠 이름을 입력해 주세요!');
+          return;
+        }
+        APP.teamName = tName;
+        APP.members = [0,1,2,3].map(i => $(`#m-in-${i}`).value.trim());
       }
-      APP.teamName = tName;
-      APP.members = [0,1,2,3].map(i => $(`#m-in-${i}`).value.trim());
       const uid = btn.dataset.uid;
       APP.activeUnit = uid;
+      APP.lastUnit = uid;
       const isNew = !APP.units[uid];
       if (isNew) APP.units[uid] = initUnitState(uid);
       saveApp();
       sfx.unlock();
       document.body.dataset.unit = uid;
-      if (APP.units[uid].finished) renderEnding();
-      else if (isNew) renderBriefing();
-      else renderMap();
+      if (isNew) renderBriefing();
+      else resumeUnitAtExactPlace(uid);
+    };
+  });
+
+  $$('.unit-reset-btn').forEach(btn => {
+    btn.onclick = () => {
+      const uid = btn.dataset.uid;
+      if (!confirm(`'${UNITS[uid].shortName}' 단원의 저장된 진행 기록을 지우고 처음부터 다시 시작할까요?`)) return;
+      sfx.click();
+      APP.units[uid] = null;
+      if (APP.lastUnit === uid) APP.lastUnit = null;
+      saveApp();
+      renderLobby();
+      showToast(`↺ '${UNITS[uid].shortName}' 단원 기록을 초기화했어요.`);
     };
   });
 }
@@ -1575,28 +1883,42 @@ function renderLobby() {
 function renderBriefing() {
   const U = getUnitData();
   showScreen('screen-briefing');
-  const memberChips = ROLES.map((r, i) => {
-    const nm = (APP.members[i] || `모둠원 ${i + 1}`);
-    return `<div class="stat-box"><div style="font-size:1.25rem;">${r.icon}</div><div style="font-weight:800;font-size:0.88rem;color:#fff;margin:2px 0;">${esc(nm)}</div><div style="font-size:0.72rem;color:var(--accent-light);">${r.title}</div></div>`;
-  }).join('');
+  const who = esc(getDisplayName());
+  const solo = isSolo();
+
+  const bottomSection = solo
+    ? `
+      <div class="stats-grid" style="margin-top:8px;">
+        <div class="stat-box"><div class="stat-val">👤 개인</div><div class="stat-lbl">${who} (${esc(APP.soloStyle || '추리형')})</div></div>
+        <div class="stat-box"><div class="stat-val">5개 구역</div><div class="stat-lbl">총 20문항 자기주도</div></div>
+        <div class="stat-box"><div class="stat-val">⏱ ${cfg.minutes}분</div><div class="stat-lbl">타이머 자동 저장</div></div>
+        <div class="stat-box"><div class="stat-val">💡 3단계</div><div class="stat-lbl">초성→쉬운 힌트</div></div>
+      </div>`
+    : `
+      <div class="field-label">👥 우리 모둠 역할 배정 (구역당 4문항, 1~4번이 돌아가며 리드!)</div>
+      <div class="stats-grid" style="margin-top:6px;">
+        ${ROLES.map((r, i) => {
+          const nm = (APP.members[i] || `모둠원 ${i + 1}`);
+          return `<div class="stat-box"><div style="font-size:1.25rem;">${r.icon}</div><div style="font-weight:800;font-size:0.88rem;color:#fff;margin:2px 0;">${esc(nm)}</div><div style="font-size:0.72rem;color:var(--accent-light);">${r.title}</div></div>`;
+        }).join('')}
+      </div>`;
 
   $('#screen-briefing').innerHTML = `
     <div class="panel">
       <div class="q-badge-row">
         <span class="q-tag">${U.code} · 긴급 브리핑</span>
-        <span class="q-tag fun">4인 모둠 30분 도전</span>
+        <span class="q-tag fun">${solo ? '👤 개인 활동 · 자기주도 도전' : '👥 4인 모둠 · 30분 협동 도전'}</span>
       </div>
       <h2 style="font-family:var(--font-title);font-size:1.65rem;margin-bottom:14px;">${U.icon} ${U.title}</h2>
       <div class="paper-card">
         <span class="paper-tag">${U.place} 긴급 통신</span>
         <div class="chat-box">
-          <div class="chat-row left"><div class="chat-who">${U.briefFrom}</div><div class="chat-bubble"><strong>${esc(APP.teamName)}</strong> 친구들! ${U.briefMsg1}</div></div>
+          <div class="chat-row left"><div class="chat-who">${U.briefFrom}</div><div class="chat-bubble"><strong>${who}</strong>${solo ? '님' : ' 친구들'}! ${U.briefMsg1}</div></div>
           <div class="chat-row left"><div class="chat-who">${U.briefFrom}</div><div class="chat-bubble">${U.briefMsg2}</div></div>
-          <div class="chat-row right"><div class="chat-who">🚩 ${esc(APP.teamName)} (4인 모둠)</div><div class="chat-bubble">알겠습니다! 네 명이 역할을 나누어 단서를 꼼꼼히 읽고, 중급 넌센스 암호까지 모두 해결할게요!</div></div>
+          <div class="chat-row right"><div class="chat-who">${solo ? '👤' : '🚩'} ${who} (${solo ? '개인 탐험' : '4인 모둠'})</div><div class="chat-bubble">${solo ? '알겠습니다! 교과서 단서를 차근차근 읽으며 스스로 추리하고, 중급 넌센스 암호까지 모두 풀어 낼게요!' : '알겠습니다! 네 명이 역할을 나누어 단서를 꼼꼼히 읽고, 중급 넌센스 암호까지 모두 해결할게요!'}</div></div>
         </div>
       </div>
-      <div class="field-label">👥 우리 모둠 역할 배정 (구역당 4문항, 1~4번이 돌아가며 리드!)</div>
-      <div class="stats-grid" style="margin-top:6px;">${memberChips}</div>
+      ${bottomSection}
       <button type="button" class="btn btn-accent btn-full" id="brief-go-map">🗺️ ${U.place} 탐험 지도 열기 ▶</button>
     </div>
   `;
@@ -1609,7 +1931,6 @@ function renderBriefing() {
 function renderMap() {
   const U = getUnitData(), S = getUnitState();
   S.currentRoom = null;
-  saveApp();
   showScreen('screen-map');
 
   const doneCount = S.doneRooms.length;
@@ -1620,14 +1941,14 @@ function renderMap() {
       <h2>${U.place} 탐험 지도</h2>
       <p>${allDone
         ? '황금 열쇠 글자 5개를 모두 모았어요! 아래의 최종 잠금장치를 해제하세요!'
-        : `현재 ${doneCount}/5 완료 · ${cfg.freeOrder ? '모둠원들과 의논해 원하는 구역부터 자유롭게 도전하세요!' : '1구역부터 순서대로 도전하세요!'}`}</p>
+        : `현재 ${doneCount}/5 완료 · ${cfg.freeOrder ? (isSolo() ? '원하는 구역부터 자유롭게 도전해 보세요!' : '모둠원들과 의논해 원하는 구역부터 자유롭게 도전하세요!') : '1구역부터 순서대로 도전하세요!'}`}</p>
     </div>
     <div class="room-grid">
       ${U.rooms.map((r, idx) => {
         const done = S.doneRooms.includes(r.id);
         const unlocked = cfg.freeOrder || idx === 0 || S.doneRooms.includes(U.rooms[idx - 1].id);
         const prog = S.roomProgress[r.id] || 0;
-        const stTxt = done ? '✅ 완료 · 열쇠 획득!' : !unlocked ? '🔒 이전 구역 완료 후 열림' : prog > 0 ? `진행 중 (${prog}/4) ▶` : '탐험 시작 (4문항) ▶';
+        const stTxt = done ? '✅ 완료 · 열쇠 획득!' : !unlocked ? '🔒 이전 구역 완료 후 열림' : prog > 0 ? `진행 중 (${prog}/4) · 이어서 하기 ▶` : '탐험 시작 (4문항) ▶';
         return `
           <div class="room-card ${done ? 'done' : ''} ${!unlocked ? 'locked' : ''}" data-rid="${r.id}">
             <div class="room-top">
@@ -1655,6 +1976,7 @@ function renderMap() {
         ${allDone ? '🔓 최종 해제하러 가기' : '🔒 잠김'}
       </button>
     </div>
+    <div style="margin-top:12px;"><span class="save-badge">💾 진행 상황이 이 기기에 자동 저장되고 있어요</span></div>
   `;
 
   $$('#screen-map .room-card').forEach(el => {
@@ -1668,7 +1990,7 @@ function renderMap() {
 }
 
 /* =========================================================
-   4. ROOM & MISSION (Self-Learning + 4-Player Rotation + Progressive Hints)
+   4. ROOM & MISSION (Solo Self-Learning / 4-Player Rotation + Saved Hints)
 ========================================================= */
 let missionFirstTry = true;
 let hintLevel = 0;
@@ -1681,6 +2003,27 @@ function openRoom(rid) {
   renderMission();
 }
 
+function renderHintBox(m, level) {
+  const hb = $('#hint-box');
+  if (!hb || level <= 0) return;
+  hb.classList.add('show');
+  hb.innerHTML = m.hints.slice(0, level).map((h, i) => {
+    if (h === 'CHOSUNG' && m.chosung) {
+      return `<div><strong>🔤 1단계 초성 힌트:</strong> <span class="hint-chosung">${m.chosung}</span></div>`;
+    }
+    const lbl = m.chosung
+      ? (i === 1 ? '💡 2단계 쉬운 힌트:' : '✨ 3단계 결정적 힌트:')
+      : `💡 ${i + 1}단계 힌트:`;
+    return `<div style="margin-top:${i > 0 ? 5 : 0}px;"><strong>${lbl}</strong> ${h}</div>`;
+  }).join('');
+  if (level >= m.hints.length) {
+    $('#hint-btn').textContent = '💡 모든 힌트 확인 완료';
+    $('#hint-btn').disabled = true;
+  } else {
+    $('#hint-btn').textContent = `💡 ${level + 1}단계 더 쉬운 힌트 보기`;
+  }
+}
+
 function renderMission() {
   const U = getUnitData(), S = getUnitState();
   const room = U.rooms.find(r => r.id === S.currentRoom);
@@ -1690,12 +2033,22 @@ function renderMission() {
 
   const m = room.missions[mIdx];
   missionFirstTry = true;
-  hintLevel = 0;
+  if (!S.hintProgress) S.hintProgress = {};
+  hintLevel = S.hintProgress[m.id] || 0;
 
-  // Assign rotating leader for 4-player collaboration
   const leaderIdx = mIdx % 4;
   const role = ROLES[leaderIdx];
   const leaderName = (APP.members && APP.members[leaderIdx]) || `모둠원 ${leaderIdx + 1}`;
+
+  const stripHTML = isSolo()
+    ? `<div class="leader-strip">
+        <span>👤 <strong>${esc(getDisplayName())}</strong> (${esc(APP.soloStyle || '추리형')}) · 자기주도 탐구</span>
+        <span class="save-badge">💾 자동 저장됨</span>
+      </div>`
+    : `<div class="leader-strip">
+        <span>🎯 이번 문제 진행 리더: <strong>${role.icon} ${esc(leaderName)} (${role.title})</strong></span>
+        <span style="font-size:0.76rem;opacity:0.9;">💬 ${role.desc}</span>
+      </div>`;
 
   showScreen('screen-room');
   const el = $('#screen-room');
@@ -1720,10 +2073,7 @@ function renderMission() {
     </div>
 
     <div class="panel">
-      <div class="leader-strip">
-        <span>🎯 이번 문제 진행 리더: <strong>${role.icon} ${esc(leaderName)} (${role.title})</strong></span>
-        <span style="font-size:0.76rem;opacity:0.9;">💬 ${role.desc}</span>
-      </div>
+      ${stripHTML}
       <div class="q-badge-row">
         <span class="q-tag ${m.fun ? 'fun' : ''}">${m.tag}</span>
         <span class="q-tag">미션 ${mIdx + 1} / ${room.missions.length}</span>
@@ -1745,6 +2095,8 @@ function renderMission() {
     </div>
   `;
 
+  if (hintLevel > 0) renderHintBox(m, hintLevel);
+
   $('#back-map-btn').onclick = () => { sfx.click(); renderMap(); };
   $('#toggle-exhibit').onclick = () => {
     const ec = $('#exhibit-content');
@@ -1758,24 +2110,9 @@ function renderMission() {
     if (hintLevel < m.hints.length) {
       hintLevel++;
       S.hintsUsed++;
+      S.hintProgress[m.id] = hintLevel;
       saveApp();
-      const hb = $('#hint-box');
-      hb.classList.add('show');
-      hb.innerHTML = m.hints.slice(0, hintLevel).map((h, i) => {
-        if (h === 'CHOSUNG' && m.chosung) {
-          return `<div><strong>🔤 1단계 초성 힌트:</strong> <span class="hint-chosung">${m.chosung}</span></div>`;
-        }
-        const lbl = m.chosung
-          ? (i === 1 ? '💡 2단계 쉬운 힌트:' : '✨ 3단계 결정적 힌트:')
-          : `💡 ${i + 1}단계 힌트:`;
-        return `<div style="margin-top:${i > 0 ? 5 : 0}px;"><strong>${lbl}</strong> ${h}</div>`;
-      }).join('');
-      if (hintLevel >= m.hints.length) {
-        $('#hint-btn').textContent = '💡 모든 힌트 확인 완료';
-        $('#hint-btn').disabled = true;
-      } else {
-        $('#hint-btn').textContent = `💡 ${hintLevel + 1}단계 더 쉬운 힌트 보기`;
-      }
+      renderHintBox(m, hintLevel);
     }
   };
 
@@ -1814,7 +2151,7 @@ function onWrong(msg) {
   deductLife();
   const fb = $('#feedback-box');
   fb.className = 'feedback-box bad';
-  fb.innerHTML = `<strong>😅 다시 의논해 볼까요?</strong><br>${msg}`;
+  fb.innerHTML = `<strong>😅 ${isSolo() ? '다시 한번 생각해 볼까요?' : '다시 의논해 볼까요?'}</strong><br>${msg}`;
 }
 
 /* Puzzle: Choice */
@@ -1836,7 +2173,7 @@ function mountChoice(container, m, room, mIdx) {
         onSolved(m, room, mIdx);
       } else {
         btn.classList.add('wrong'); btn.disabled = true;
-        onWrong('위의 교과서 단서 노트나 힌트를 모둠원들과 다시 살펴보세요!');
+        onWrong(isSolo() ? '위의 교과서 단서 노트나 힌트를 다시 살펴보세요!' : '위의 교과서 단서 노트나 힌트를 모둠원들과 다시 살펴보세요!');
       }
     };
   });
@@ -1916,7 +2253,7 @@ function mountClassify(container, m, room, mIdx) {
       else { ok = false; row.classList.remove('ok'); row.classList.add('bad'); }
     });
     if (ok) { done = true; container.querySelector('#cl-check').disabled = true; onSolved(m, room, mIdx); }
-    else onWrong('빨간색으로 표시된 카드를 모둠원들과 다시 살펴보고 고쳐 보세요!');
+    else onWrong(isSolo() ? '빨간색으로 표시된 카드를 다시 살펴보고 고쳐 보세요!' : '빨간색으로 표시된 카드를 모둠원들과 다시 살펴보고 고쳐 보세요!');
   };
 }
 
@@ -2001,7 +2338,7 @@ function completeRoom(room) {
         <div class="paper-body" style="font-size:0.86rem;">${room.summary}</div>
       </div>
       <p style="font-size:0.88rem;color:var(--text-sub);margin-bottom:16px;">
-        ✍️ 기록 서기 친구는 학습지에 열쇠 글자 <strong style="color:var(--accent-light);">‘${room.key}’</strong>을(를) 꼭 적어 두세요!
+        ✍️ ${isSolo() ? '학습지에' : '기록 서기 친구는 학습지에'} 열쇠 글자 <strong style="color:var(--accent-light);">‘${room.key}’</strong>을(를) 꼭 적어 두세요!
       </p>
       <button type="button" class="btn btn-accent" id="rw-go">${allDone ? '🔓 최종 잠금장치 열러 가기' : '🗺️ 탐험 지도로 돌아가기'}</button>
     </div>
@@ -2078,19 +2415,20 @@ function renderEnding() {
   const otherU = UNITS[otherUid];
   showScreen('screen-ending');
 
-  const elapsed = Math.max(1, Math.floor(((S.endAt || Date.now()) - S.startAt) / 1000));
+  const elapsed = Math.max(1, S.elapsedSec || 1);
   const acc = S.attempts > 0 ? Math.min(100, Math.round((S.correctFirst / S.attempts) * 100)) : 100;
-  let grade = 'B', label = '성실한 국어 탐험 모둠';
-  if (acc >= 85 && S.hintsUsed <= 5) { grade = 'S'; label = '전설의 국어 마스터 모둠'; }
-  else if (acc >= 65) { grade = 'A'; label = '명탐정 국어 박사 모둠'; }
+  const suffix = isSolo() ? '탐험가' : '모둠';
+  let grade = 'B', label = `성실한 국어 ${suffix}`;
+  if (acc >= 85 && S.hintsUsed <= 5) { grade = 'S'; label = `전설의 국어 마스터 ${suffix}`; }
+  else if (acc >= 65) { grade = 'A'; label = `명탐정 국어 박사 ${suffix}`; }
 
   const el = $('#screen-ending');
   el.innerHTML = `
     <div class="panel" style="text-align:center;">
-      <span class="q-tag">🎉 ${U.shortName} 방탈출 대성공!</span>
+      <span class="q-tag">🎉 ${U.shortName} 방탈출 대성공! (${isSolo() ? '👤 개인 활동' : '👥 모둠 활동'})</span>
       <div class="grade-circle" style="margin-top:12px;">${grade}</div>
       <h2 style="font-family:var(--font-title);font-size:1.8rem;color:#fff;margin-bottom:6px;">
-        ${esc(APP.teamName)} — <span style="color:var(--accent-light);">${label}</span>!
+        ${esc(getDisplayName())} — <span style="color:var(--accent-light);">${label}</span>!
       </h2>
       <p style="font-size:0.9rem;color:var(--text-sub);line-height:1.6;">
         최종 암호 <strong style="color:var(--accent-light);">「${U.finalAnswer.join('')}」</strong>을(를) 해제하며 ${U.shortName} 단원을 완벽히 정복했습니다!
@@ -2109,8 +2447,8 @@ function renderEnding() {
       </div>
 
       <div style="text-align:left;margin-bottom:16px;">
-        <label class="field-label" for="refl-in">✍️ 우리 모둠의 한 줄 소감 (학습지에도 기록해 보세요!)</label>
-        <input id="refl-in" class="text-input" placeholder="예: 4명이 역할을 나누어 교과서 단서를 찾으니 스스로 공부가 쏙쏙 되었어요!" value="${esc(S.reflection || '')}">
+        <label class="field-label" for="refl-in">✍️ ${isSolo() ? '나의' : '우리 모둠의'} 한 줄 소감 (학습지에도 기록해 보세요!)</label>
+        <input id="refl-in" class="text-input" placeholder="${isSolo() ? '예: 교과서 단서를 직접 읽으며 풀다 보니 개념이 머리에 쏙쏙 들어왔어요!' : '예: 4명이 역할을 나누어 교과서 단서를 찾으니 스스로 공부가 쏙쏙 되었어요!'}" value="${esc(S.reflection || '')}">
       </div>
 
       <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;">
@@ -2224,8 +2562,19 @@ function openTeacherPanel() {
           <button type="button" class="btn btn-outline btn-sm" data-a="close">닫기</button>
         </div>
         <p style="font-size:0.8rem;color:var(--text-sub);margin-bottom:6px;">
-          초6 국어 보완단원 2종 (표준어와 방언 · 시간 표현) 학습지·답안지 PDF 및 수업 설정
+          초6 국어 보완단원 2종 (표준어와 방언 · 시간 표현) 활동 설명서·학습지·답안지 PDF 및 수업 설정
         </p>
+
+        <div class="pdf-box" style="background:rgba(242,182,50,0.1);border-color:rgba(242,182,50,0.45);">
+          <div style="font-size:0.84rem;font-weight:800;color:#ffd978;">📖 선생님용 활동 설명서 PDF</div>
+          <div class="pdf-item">
+            <div class="pdf-info"><strong>📕 교사용 전체 활동 설명서 (2페이지)</strong><small>수업 준비·개인/모둠 모드·30분 흐름·자동저장·히든메뉴·Q&amp;A</small></div>
+            <div class="pdf-actions">
+              <a class="btn btn-gold btn-sm" href="./worksheets/teacher-activity-guide.pdf" download="초6_국어_방탈출_선생님용_활동설명서.pdf">다운로드</a>
+              <a class="btn btn-outline btn-sm" href="./worksheets/teacher-activity-guide.pdf" target="_blank" rel="noopener">미리보기</a>
+            </div>
+          </div>
+        </div>
 
         <div class="pdf-box">
           <div style="font-size:0.84rem;font-weight:800;color:var(--teal);">📥 단원 1 · 표준어와 방언 PDF</div>
@@ -2339,6 +2688,7 @@ function openTeacherPanel() {
     if (a === 'reset') {
       if (!resetStep) { resetStep = true; draw(); return; }
       localStorage.removeItem(STATE_KEY);
+      localStorage.removeItem(LEGACY_STATE_KEY);
       location.reload();
       return;
     }
