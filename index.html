@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>표준어와 방언 방탈출 — 사라진 우리말 대사전을 찾아라!</title>
+<title>초등 6학년 국어 보완단원 방탈출 — 표준어와 방언 · 시간 표현</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -11,34 +11,40 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --bg-deep: #0b1526;
-  --bg-mid: #12223a;
-  --card-dark: rgba(18, 34, 58, 0.92);
-  --card-dark-2: rgba(24, 44, 74, 0.94);
+  --card-dark: rgba(18, 34, 58, 0.93);
   --paper: #fdf8ee;
-  --paper-2: #f4ebd8;
   --ink: #1e293b;
-  --ink-soft: #475569;
-  --gold: #f2b632;
-  --gold-light: #ffd978;
-  --gold-dim: rgba(242, 182, 50, 0.16);
-  --gold-border: rgba(242, 182, 50, 0.38);
+  --accent: #f2b632;
+  --accent-light: #ffd978;
+  --accent-dim: rgba(242, 182, 50, 0.16);
+  --accent-border: rgba(242, 182, 50, 0.4);
   --teal: #2dd4a0;
-  --teal-dim: rgba(45, 212, 160, 0.14);
+  --teal-dim: rgba(45, 212, 160, 0.15);
+  --cyan: #38bdf8;
+  --cyan-dim: rgba(56, 189, 248, 0.16);
   --coral: #ff5a5f;
   --coral-dim: rgba(255, 90, 95, 0.16);
-  --purple: #a78bfa;
-  --purple-dim: rgba(167, 139, 250, 0.16);
+  --purple: #c084fc;
+  --purple-dim: rgba(192, 132, 252, 0.16);
   --text: #eef2f6;
   --text-sub: #9fb0c7;
-  --text-muted: #647892;
-  --border: rgba(255, 255, 255, 0.09);
-  --radius: 14px;
-  --radius-lg: 20px;
-  --shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+  --text-muted: #697f9c;
+  --border: rgba(255, 255, 255, 0.1);
+  --r: 14px;
+  --r-lg: 20px;
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
   --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-title: 'Jua', 'Noto Sans KR', sans-serif;
   --font-serif: 'Gowun Batang', 'Batang', serif;
   --tr: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme override for Unit 2 (Time Expression) */
+body[data-unit="time"] {
+  --accent: #38bdf8;
+  --accent-light: #7dd3fc;
+  --accent-dim: rgba(56, 189, 248, 0.16);
+  --accent-border: rgba(56, 189, 248, 0.42);
 }
 
 html { font-size: 16px; scroll-behavior: smooth; }
@@ -51,13 +57,19 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Background layers */
 #bg-layer {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 55% at 18% 82%, rgba(28, 63, 110, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 55% at 15% 84%, rgba(28, 63, 110, 0.55) 0%, transparent 62%),
     radial-gradient(ellipse 65% 45% at 85% 15%, rgba(242, 182, 50, 0.12) 0%, transparent 55%),
-    linear-gradient(180deg, #091120 0%, #0e1c33 55%, #0a1526 100%);
+    linear-gradient(180deg, #08101e 0%, #0e1c33 55%, #0a1526 100%);
+  transition: background 0.5s;
+}
+body[data-unit="time"] #bg-layer {
+  background:
+    radial-gradient(ellipse 75% 55% at 18% 82%, rgba(26, 54, 116, 0.6) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 45% at 85% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, #070d1f 0%, #101b3d 55%, #091329 100%);
 }
 #bg-layer::after {
   content: ''; position: absolute; inset: 0;
@@ -66,628 +78,447 @@ body {
     linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
   background-size: 46px 46px;
 }
-#dust-canvas {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-  z-index: 1; pointer-events: none; opacity: 0.65;
-}
-#confetti-canvas {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-  z-index: 900; pointer-events: none;
-}
+#dust-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.65; }
+#confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 900; pointer-events: none; }
 
-/* Hidden teacher corner — completely invisible */
+/* Completely invisible top-left teacher hotspot */
 #teacher-hotspot {
-  position: fixed; left: 0; top: 0;
-  width: 56px; height: 56px;
-  z-index: 9999;
-  background: transparent;
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
+  position: fixed; left: 0; top: 0; width: 56px; height: 56px;
+  z-index: 9999; background: transparent; cursor: default;
+  user-select: none; -webkit-user-select: none;
 }
 
-/* App Shell */
-#app {
-  position: relative; z-index: 2;
-  min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center;
-}
+#app { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
 
 /* HUD */
 #hud {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  display: none;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: none;
   padding: 10px 18px 10px 60px;
-  background: rgba(11, 21, 38, 0.92);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(9, 17, 32, 0.94); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
-#hud.active {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap;
+#hud.active { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hud-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hud-logo { font-family: var(--font-title); font-size: 1rem; color: var(--accent-light); white-space: nowrap; cursor: pointer; }
+.hud-pill {
+  font-size: 0.78rem; color: var(--text-sub);
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
 }
-.hud-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.hud-logo {
-  font-family: var(--font-title); font-size: 1.02rem;
-  color: var(--gold-light); white-space: nowrap;
-  cursor: pointer;
-}
-.hud-player {
-  font-size: 0.8rem; color: var(--text-sub);
-  background: rgba(255,255,255,0.05);
-  border: 1px solid var(--border);
-  padding: 4px 10px; border-radius: 20px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
-}
-.hud-player strong { color: var(--text); }
-.hud-keys { display: flex; align-items: center; gap: 6px; }
+.hud-pill strong { color: #fff; }
+.hud-keys { display: flex; align-items: center; gap: 5px; }
 .key-slot {
   width: 30px; height: 30px; border-radius: 8px;
-  background: rgba(255,255,255,0.04);
-  border: 1.5px dashed rgba(255,255,255,0.2);
-  display: grid; place-items: center;
-  font-family: var(--font-title); font-size: 0.95rem;
+  background: rgba(255,255,255,0.04); border: 1.5px dashed rgba(255,255,255,0.22);
+  display: grid; place-items: center; font-family: var(--font-title); font-size: 0.95rem;
   color: var(--text-muted); transition: all var(--tr);
 }
 .key-slot.got {
-  background: var(--gold-dim);
-  border: 1.5px solid var(--gold);
-  color: var(--gold-light);
-  box-shadow: 0 0 12px rgba(242, 182, 50, 0.3);
-  transform: scale(1.06);
+  background: var(--accent-dim); border: 1.5px solid var(--accent);
+  color: var(--accent-light); box-shadow: 0 0 12px var(--accent-dim); transform: scale(1.06);
 }
-.hud-right { display: flex; align-items: center; gap: 10px; }
-.hud-lives { display: flex; gap: 2px; font-size: 0.95rem; }
+.hud-right { display: flex; align-items: center; gap: 8px; }
+.hud-lives { display: flex; gap: 2px; font-size: 0.92rem; }
 .hud-lives .lost { opacity: 0.22; filter: grayscale(1); }
 .hud-timer {
-  font-size: 0.9rem; font-weight: 800; font-variant-numeric: tabular-nums;
-  color: var(--text); background: rgba(255,255,255,0.06);
-  border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px;
+  font-size: 0.88rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  color: #fff; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 8px;
 }
-.hud-timer.warn { color: var(--gold); border-color: var(--gold-border); }
+.hud-timer.warn { color: #fbbf24; border-color: rgba(251,191,36,0.5); }
 .hud-timer.danger { color: var(--coral); border-color: var(--coral); animation: pulse 0.9s infinite; }
 .icon-btn {
-  width: 34px; height: 34px; border-radius: 8px;
+  height: 32px; padding: 0 10px; border-radius: 8px;
   background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-  color: var(--text); font-size: 1rem; cursor: pointer;
-  display: grid; place-items: center; transition: all var(--tr);
+  color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all var(--tr);
 }
-.icon-btn:hover { border-color: var(--gold-border); background: var(--gold-dim); }
+.icon-btn:hover { border-color: var(--accent-border); background: var(--accent-dim); }
 
 /* Screens */
 .screen {
   display: none; flex-direction: column; align-items: center;
-  width: 100%; max-width: 820px;
-  padding: 84px 18px 64px;
-  animation: fadeUp 0.38s ease forwards;
+  width: 100%; max-width: 880px; padding: 84px 18px 64px;
+  animation: fadeUp 0.35s ease forwards;
 }
 .screen.active { display: flex; }
-#screen-intro {
-  justify-content: center; min-height: 100vh;
-  padding-top: 32px; padding-bottom: 32px;
-}
+#screen-lobby { padding-top: 32px; padding-bottom: 48px; }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes shake {
-  0%,100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
-}
-@keyframes floatSlow {
-  0%,100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+  0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
 }
 
-/* Floating dialect words on intro */
-.float-words {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-  margin-bottom: 14px;
-}
-.float-pill {
-  font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
-  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-  color: var(--gold-light); animation: floatSlow 4s ease-in-out infinite;
-}
-.float-pill:nth-child(2n) { animation-delay: 0.8s; color: #7ee8c9; }
-.float-pill:nth-child(3n) { animation-delay: 1.6s; color: #c4b5fd; }
-
-/* Intro Card */
-.intro-box {
-  width: 100%; max-width: 560px; text-align: center;
-  background: var(--card-dark);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-lg);
-  padding: 34px 26px 30px;
-  box-shadow: var(--shadow), 0 0 60px rgba(242, 182, 50, 0.08);
-  position: relative; overflow: hidden;
-}
-.intro-box::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-  background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
-}
+/* Lobby Hero */
+.lobby-hero { text-align: center; margin-bottom: 22px; max-width: 720px; }
 .case-stamp {
-  display: inline-block; font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.18em; color: var(--gold);
-  border: 1px solid var(--gold-border); background: var(--gold-dim);
-  padding: 4px 12px; border-radius: 6px; margin-bottom: 14px;
+  display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em;
+  color: #ffd978; border: 1px solid rgba(242,182,50,0.4); background: rgba(242,182,50,0.14);
+  padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
 }
-.intro-title {
-  font-family: var(--font-title);
-  font-size: clamp(1.9rem, 5.2vw, 2.7rem);
-  line-height: 1.2; color: #fff; margin-bottom: 10px;
+.lobby-title { font-family: var(--font-title); font-size: clamp(1.9rem, 4.8vw, 2.75rem); line-height: 1.2; color: #fff; margin-bottom: 8px; }
+.lobby-title span { color: #ffd978; }
+.lobby-sub { font-size: 0.94rem; color: var(--text-sub); line-height: 1.6; }
+
+/* Team Registration Box */
+.panel {
+  width: 100%; background: var(--card-dark); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
 }
-.intro-title span { color: var(--gold); }
-.intro-desc {
-  font-size: 0.94rem; color: var(--text-sub); line-height: 1.65;
-  margin-bottom: 22px;
-}
-.field-label {
-  display: block; text-align: left; font-size: 0.82rem; font-weight: 700;
-  color: var(--gold-light); margin-bottom: 7px;
-}
+.team-grid { display: grid; grid-template-columns: 1.15fr 2fr; gap: 16px; align-items: start; }
+@media (max-width: 700px) { .team-grid { grid-template-columns: 1fr; } }
+.field-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--accent-light); margin-bottom: 6px; }
 .text-input {
-  width: 100%; padding: 13px 16px;
-  background: rgba(9, 17, 32, 0.75);
-  border: 1.5px solid rgba(255,255,255,0.16);
-  border-radius: 12px; color: #fff; font-size: 1rem; font-family: inherit;
-  outline: none; transition: border-color var(--tr);
-  margin-bottom: 18px;
+  width: 100%; padding: 11px 14px; background: rgba(8, 16, 30, 0.8);
+  border: 1.5px solid rgba(255,255,255,0.16); border-radius: 11px;
+  color: #fff; font-size: 0.95rem; font-family: inherit; outline: none; transition: border-color var(--tr);
 }
-.text-input:focus { border-color: var(--gold); }
+.text-input:focus { border-color: var(--accent); }
 .text-input::placeholder { color: var(--text-muted); }
 
-.type-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-  margin-bottom: 22px;
+.members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (max-width: 480px) { .members-grid { grid-template-columns: 1fr; } }
+.member-slot {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 10px;
 }
-.type-card {
-  background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
-  border-radius: 12px; padding: 12px 8px; cursor: pointer;
-  transition: all var(--tr); text-align: center;
+.member-role { font-size: 0.72rem; font-weight: 800; color: #ffd978; margin-bottom: 4px; }
+.member-slot input {
+  width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.18);
+  color: #fff; font-size: 0.86rem; font-family: inherit; padding: 3px 2px; outline: none;
 }
-.type-card:hover { border-color: var(--gold-border); background: rgba(255,255,255,0.07); }
-.type-card.selected {
-  border-color: var(--gold); background: var(--gold-dim);
-  box-shadow: 0 0 18px rgba(242, 182, 50, 0.22);
+.member-slot input:focus { border-bottom-color: var(--teal); }
+.member-slot input::placeholder { color: var(--text-muted); }
+
+/* Unit Selection Cards */
+.unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
+@media (max-width: 680px) { .unit-grid { grid-template-columns: 1fr; } }
+.unit-card {
+  background: var(--card-dark); border-radius: var(--r-lg); padding: 22px;
+  border: 2px solid var(--border); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+  transition: all var(--tr);
 }
-.type-card .em { font-size: 1.55rem; display: block; margin-bottom: 4px; }
-.type-card .nm { font-weight: 700; font-size: 0.9rem; color: #fff; }
-.type-card .sb { font-size: 0.72rem; color: var(--text-sub); margin-top: 2px; }
+.unit-card:hover { transform: translateY(-4px); }
+.unit-card.u-dialect { border-color: rgba(242, 182, 50, 0.45); }
+.unit-card.u-dialect::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #f2b632, #fb923c);
+}
+.unit-card.u-time { border-color: rgba(56, 189, 248, 0.45); }
+.unit-card.u-time::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #38bdf8, #2dd4a0);
+}
+.unit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.unit-chip {
+  font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+}
+.u-dialect .unit-chip { background: rgba(242,182,50,0.16); color: #ffd978; }
+.u-time .unit-chip { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+.clear-chip {
+  font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+  background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(45,212,160,0.4);
+}
+.unit-title { font-family: var(--font-title); font-size: 1.5rem; color: #fff; line-height: 1.25; }
+.unit-desc { font-size: 0.88rem; color: var(--text-sub); line-height: 1.55; }
+.unit-meta {
+  display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; color: var(--text-sub);
+}
+.unit-meta span { background: rgba(255,255,255,0.06); padding: 4px 9px; border-radius: 7px; }
+.unit-prog {
+  font-size: 0.8rem; font-weight: 700; color: var(--teal);
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 6px; border-top: 1px solid var(--border);
+}
 
 /* Buttons */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 13px 24px; border-radius: 12px; border: none;
-  font-family: var(--font-body); font-size: 1rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 12px 22px; border-radius: 12px; border: none;
+  font-family: var(--font-body); font-size: 0.96rem; font-weight: 800;
   cursor: pointer; transition: all var(--tr); text-decoration: none;
 }
 .btn:active { transform: translateY(2px); }
-.btn-gold {
+.btn-accent {
   background: linear-gradient(135deg, #f5c044, #d98a18);
-  color: #151b26; box-shadow: 0 6px 20px rgba(242, 182, 50, 0.32);
+  color: #141a24; box-shadow: 0 6px 18px rgba(242, 182, 50, 0.3);
 }
-.btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-.btn-gold:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
-.btn-teal {
-  background: linear-gradient(135deg, #34dfb0, #129c78);
-  color: #06211a; box-shadow: 0 6px 18px rgba(45, 212, 160, 0.28);
+body[data-unit="time"] .btn-accent, .btn-cyan {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #061826; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.3);
 }
-.btn-teal:hover { filter: brightness(1.08); }
-.btn-outline {
-  background: rgba(255,255,255,0.05); color: var(--text);
-  border: 1.5px solid rgba(255,255,255,0.18);
-}
-.btn-outline:hover { border-color: var(--gold-border); color: var(--gold-light); }
-.btn-danger { background: #c53030; color: #fff; }
+.btn-accent:hover:not(:disabled), .btn-cyan:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-accent:disabled, .btn-cyan:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+.btn-gold { background: linear-gradient(135deg, #f5c044, #d98a18); color: #141a24; }
+.btn-teal { background: linear-gradient(135deg, #34dfb0, #129c78); color: #052019; }
+.btn-outline { background: rgba(255,255,255,0.06); color: var(--text); border: 1.5px solid rgba(255,255,255,0.18); }
+.btn-outline:hover { border-color: var(--accent-border); color: var(--accent-light); }
 .btn-full { width: 100%; }
-.btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 9px; }
+.btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 9px; }
 
-/* Cards & Paper Exhibits */
-.panel {
-  width: 100%; background: var(--card-dark);
-  border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 24px; box-shadow: var(--shadow);
-  margin-bottom: 18px;
-}
+/* Paper Exhibit & Self-Learning Box */
 .paper-card {
   width: 100%; background: var(--paper); color: var(--ink);
-  border-radius: var(--radius); padding: 20px 22px;
-  border: 2px solid #d6c5a3;
-  box-shadow: 0 6px 22px rgba(0,0,0,0.28);
-  margin-bottom: 18px; position: relative;
+  border-radius: var(--r); padding: 18px 20px; border: 2px solid #d6c5a3;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28); margin-bottom: 16px;
 }
-.paper-tag {
-  display: inline-block; font-size: 0.74rem; font-weight: 800;
-  background: #183153; color: #ffd978;
-  padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
-}
-.paper-title {
-  font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700;
-  color: #152946; margin-bottom: 8px;
-}
-.paper-body {
-  font-size: 0.93rem; line-height: 1.75; color: #293548;
-}
-.paper-body mark {
-  background: #fde68a; color: #78350f; padding: 1px 5px;
-  border-radius: 4px; font-weight: 700;
-}
+.paper-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.paper-tag { font-size: 0.74rem; font-weight: 800; background: #183153; color: #ffd978; padding: 3px 10px; border-radius: 6px; }
+body[data-unit="time"] .paper-tag { background: #1e2a5e; color: #7dd3fc; }
+.paper-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: #152946; margin-bottom: 8px; }
+.paper-body { font-size: 0.9rem; line-height: 1.72; color: #293548; }
+.paper-body mark { background: #fde68a; color: #78350f; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.paper-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; background: #fff; }
+.paper-table th, .paper-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+.paper-table th { background: #eef2ff; color: #1e293b; font-weight: 800; }
 
-/* Chat bubble exhibit */
-.chat-box {
-  background: #d8e4f0; border-radius: 14px; padding: 14px;
-  display: flex; flex-direction: column; gap: 9px;
-  border: 1.5px solid #b5c7db;
-}
-.chat-row { display: flex; flex-direction: column; max-width: 88%; }
+.chat-box { background: #d8e4f0; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; border: 1.5px solid #b5c7db; }
+.chat-row { display: flex; flex-direction: column; max-width: 90%; }
 .chat-row.left { align-self: flex-start; }
 .chat-row.right { align-self: flex-end; align-items: flex-end; }
-.chat-who { font-size: 0.74rem; font-weight: 700; color: #334155; margin-bottom: 3px; }
-.chat-bubble {
-  padding: 9px 13px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5;
-  color: #1e293b; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-.chat-row.left .chat-bubble { background: #ffffff; border-top-left-radius: 3px; }
+.chat-who { font-size: 0.72rem; font-weight: 700; color: #334155; margin-bottom: 2px; }
+.chat-bubble { padding: 8px 12px; border-radius: 11px; font-size: 0.88rem; line-height: 1.48; color: #1e293b; }
+.chat-row.left .chat-bubble { background: #fff; border-top-left-radius: 3px; }
 .chat-row.right .chat-bubble { background: #fef08a; border-top-right-radius: 3px; }
 
-/* Map Grid */
-.map-header { text-align: center; margin-bottom: 20px; width: 100%; }
-.map-header h2 { font-family: var(--font-title); font-size: 1.8rem; color: #fff; margin-bottom: 6px; }
-.map-header p { color: var(--text-sub); font-size: 0.92rem; }
-.room-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 14px; width: 100%; margin-bottom: 20px;
-}
+/* Map Hub */
+.map-header { text-align: center; margin-bottom: 18px; width: 100%; }
+.map-header h2 { font-family: var(--font-title); font-size: 1.75rem; color: #fff; margin-bottom: 5px; }
+.map-header p { color: var(--text-sub); font-size: 0.9rem; }
+.room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; width: 100%; margin-bottom: 18px; }
 .room-card {
-  background: var(--card-dark); border: 1.5px solid var(--border);
-  border-radius: var(--radius); padding: 18px;
-  display: flex; flex-direction: column; gap: 10px;
-  cursor: pointer; transition: all var(--tr); position: relative;
+  background: var(--card-dark); border: 1.5px solid var(--border); border-radius: var(--r);
+  padding: 17px; display: flex; flex-direction: column; gap: 9px; cursor: pointer; transition: all var(--tr);
 }
-.room-card:hover:not(.locked) {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-}
-.room-card.done {
-  border-color: rgba(45, 212, 160, 0.55);
-  background: linear-gradient(160deg, rgba(16, 48, 52, 0.9), rgba(18, 34, 58, 0.92));
-}
-.room-card.locked { opacity: 0.52; cursor: not-allowed; }
+.room-card:hover:not(.locked) { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 26px rgba(0,0,0,0.42); }
+.room-card.done { border-color: rgba(45, 212, 160, 0.55); background: linear-gradient(160deg, rgba(16, 48, 52, 0.9), rgba(18, 34, 58, 0.92)); }
+.room-card.locked { opacity: 0.5; cursor: not-allowed; }
 .room-top { display: flex; justify-content: space-between; align-items: center; }
-.room-badge {
-  font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
-  background: var(--gold-dim); color: var(--gold-light);
-}
+.room-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; background: var(--accent-dim); color: var(--accent-light); }
 .room-card.done .room-badge { background: var(--teal-dim); color: var(--teal); }
 .room-key-pill {
-  width: 34px; height: 34px; border-radius: 10px;
-  display: grid; place-items: center; font-family: var(--font-title); font-size: 1.1rem;
-  background: rgba(255,255,255,0.06); color: var(--text-muted);
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  font-family: var(--font-title); font-size: 1.08rem; background: rgba(255,255,255,0.06); color: var(--text-muted);
 }
-.room-card.done .room-key-pill {
-  background: var(--gold); color: #161c26;
-  box-shadow: 0 0 14px rgba(242, 182, 50, 0.45);
-}
-.room-icon { font-size: 2rem; line-height: 1; }
-.room-name { font-family: var(--font-title); font-size: 1.25rem; color: #fff; }
-.room-sub { font-size: 0.82rem; color: var(--text-sub); line-height: 1.45; }
-.room-status {
-  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
-  font-size: 0.8rem; font-weight: 700; color: var(--gold-light);
-  display: flex; justify-content: space-between; align-items: center;
-}
+.room-card.done .room-key-pill { background: var(--accent); color: #121822; }
+.room-name { font-family: var(--font-title); font-size: 1.2rem; color: #fff; }
+.room-sub { font-size: 0.81rem; color: var(--text-sub); line-height: 1.45; }
+.room-status { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.8rem; font-weight: 700; color: var(--accent-light); }
 .room-card.done .room-status { color: var(--teal); }
 
 .vault-banner {
-  width: 100%; padding: 20px 22px; border-radius: var(--radius-lg);
-  background: rgba(18, 34, 58, 0.88);
-  border: 2px dashed rgba(255,255,255,0.18);
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  flex-wrap: wrap; transition: all var(--tr);
+  width: 100%; padding: 18px 20px; border-radius: var(--r-lg);
+  background: rgba(18, 34, 58, 0.9); border: 2px dashed rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
 .vault-banner.ready {
-  border: 2px solid var(--gold);
-  background: linear-gradient(135deg, rgba(242, 182, 50, 0.16), rgba(18, 34, 58, 0.96));
-  box-shadow: 0 0 32px rgba(242, 182, 50, 0.25);
-  cursor: pointer;
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-dim), rgba(18, 34, 58, 0.96));
+  box-shadow: 0 0 28px var(--accent-dim); cursor: pointer;
 }
-.vault-banner.ready:hover { transform: translateY(-2px); }
 
-/* Mission UI */
-.mission-nav {
-  width: 100%; display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 14px; gap: 10px;
-}
-.step-dots { display: flex; gap: 7px; align-items: center; }
-.step-dot {
-  width: 34px; height: 8px; border-radius: 99px;
-  background: rgba(255,255,255,0.14); transition: all var(--tr);
-}
-.step-dot.cur { background: var(--gold); width: 44px; }
+/* Mission Screen */
+.mission-nav { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+.step-dots { display: flex; gap: 6px; align-items: center; }
+.step-dot { width: 28px; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.15); transition: all var(--tr); }
+.step-dot.cur { background: var(--accent); width: 38px; }
 .step-dot.ok { background: var(--teal); }
 
-.q-badge-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.leader-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: rgba(45, 212, 160, 0.1); border: 1px solid rgba(45, 212, 160, 0.35);
+  border-radius: 10px; padding: 8px 13px; margin-bottom: 12px; font-size: 0.82rem; color: #ccfbf1;
+}
+.leader-strip strong { color: #5eead4; }
+
+.q-badge-row { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
 .q-tag {
   font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-  background: var(--gold-dim); color: var(--gold-light); border: 1px solid var(--gold-border);
+  background: var(--accent-dim); color: var(--accent-light); border: 1px solid var(--accent-border);
 }
-.q-tag.fun {
-  background: var(--purple-dim); color: #d8b4fe; border: 1px solid rgba(167,139,250,0.45);
-}
-.q-title {
-  font-size: 1.18rem; font-weight: 800; line-height: 1.5; color: #fff;
-  margin-bottom: 16px; white-space: pre-line;
-}
+.q-tag.fun { background: var(--purple-dim); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.5); }
+.q-title { font-size: 1.14rem; font-weight: 800; line-height: 1.52; color: #fff; margin-bottom: 15px; white-space: pre-line; }
 
-/* Multiple choice options */
-.choice-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+/* Choice */
+.choice-list { display: grid; grid-template-columns: 1fr; gap: 9px; }
 .choice-btn {
-  display: flex; align-items: center; gap: 12px; text-align: left;
-  padding: 14px 16px; border-radius: 12px;
-  background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.14);
-  color: var(--text); font-family: inherit; font-size: 0.96rem; font-weight: 600;
+  display: flex; align-items: center; gap: 11px; text-align: left;
+  padding: 13px 15px; border-radius: 12px;
+  background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.15);
+  color: var(--text); font-family: inherit; font-size: 0.94rem; font-weight: 600;
   line-height: 1.45; cursor: pointer; transition: all var(--tr);
 }
-.choice-btn:hover:not(:disabled) {
-  border-color: var(--gold); background: rgba(242, 182, 50, 0.1);
-}
+.choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-dim); }
 .choice-num {
-  flex: none; width: 28px; height: 28px; border-radius: 50%;
-  background: rgba(255,255,255,0.1); color: var(--gold-light);
-  display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+  flex: none; width: 27px; height: 27px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); color: var(--accent-light);
+  display: grid; place-items: center; font-weight: 800; font-size: 0.84rem;
 }
-.choice-btn.correct {
-  background: var(--teal-dim); border-color: var(--teal); color: #d1fae5;
-}
-.choice-btn.correct .choice-num { background: var(--teal); color: #06211a; }
-.choice-btn.wrong {
-  background: var(--coral-dim); border-color: var(--coral); animation: shake 0.4s;
-}
-.choice-btn:disabled { cursor: default; }
+.choice-btn.correct { background: var(--teal-dim); border-color: var(--teal); color: #d1fae5; }
+.choice-btn.correct .choice-num { background: var(--teal); color: #052019; }
+.choice-btn.wrong { background: var(--coral-dim); border-color: var(--coral); animation: shake 0.4s; }
 
-/* Input Lock Puzzle */
-.input-lock-wrap {
-  display: flex; flex-direction: column; gap: 12px; align-items: stretch;
-}
-.char-boxes { display: flex; justify-content: center; gap: 8px; margin-bottom: 4px; }
+/* Input Lock */
+.input-lock-wrap { display: flex; flex-direction: column; gap: 12px; }
+.char-boxes { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; }
 .char-box {
-  width: 46px; height: 52px; border-radius: 10px;
-  background: rgba(9,17,32,0.85); border: 2px solid var(--gold-border);
-  display: grid; place-items: center;
-  font-family: var(--font-title); font-size: 1.45rem; color: var(--gold-light);
+  width: 44px; height: 50px; border-radius: 10px;
+  background: rgba(8,16,30,0.88); border: 2px solid var(--accent-border);
+  display: grid; place-items: center; font-family: var(--font-title); font-size: 1.38rem; color: var(--accent-light);
 }
-.input-row { display: flex; gap: 10px; }
-.input-row .text-input { margin-bottom: 0; flex: 1; text-align: center; font-weight: 700; font-size: 1.05rem; }
+.input-row { display: flex; gap: 9px; }
+.input-row .text-input { flex: 1; text-align: center; font-weight: 700; font-size: 1.02rem; }
 
-/* Classify Cards Puzzle */
-.classify-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+/* Classify 2 or 3 */
+.classify-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 13px; }
 .classify-item {
   background: rgba(255,255,255,0.05); border: 1.5px solid var(--border);
-  border-radius: 12px; padding: 13px 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  flex-wrap: wrap;
+  border-radius: 12px; padding: 12px 13px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
-.classify-text { font-size: 0.94rem; font-weight: 600; flex: 1; min-width: 200px; line-height: 1.45; }
-.classify-btns { display: flex; gap: 8px; }
+.classify-text { font-size: 0.91rem; font-weight: 600; flex: 1; min-width: 210px; line-height: 1.45; }
+.classify-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .toggle-pill {
-  padding: 8px 15px; border-radius: 9px; font-family: inherit;
-  font-size: 0.86rem; font-weight: 700; cursor: pointer;
-  background: rgba(255,255,255,0.06); color: var(--text-sub);
+  padding: 7px 13px; border-radius: 9px; font-family: inherit; font-size: 0.83rem; font-weight: 700;
+  cursor: pointer; background: rgba(255,255,255,0.06); color: var(--text-sub);
   border: 1.5px solid rgba(255,255,255,0.16); transition: all var(--tr);
 }
-.toggle-pill.active-std {
-  background: #2563eb; color: #fff; border-color: #60a5fa;
-}
-.toggle-pill.active-dia {
-  background: #d97706; color: #fff; border-color: #fbbf24;
-}
+.toggle-pill.sel-0 { background: #2563eb; color: #fff; border-color: #60a5fa; }
+.toggle-pill.sel-1 { background: #0d9488; color: #fff; border-color: #2dd4bf; }
+.toggle-pill.sel-2 { background: #d97706; color: #fff; border-color: #fbbf24; }
 .classify-item.ok { border-color: var(--teal); background: var(--teal-dim); }
 .classify-item.bad { border-color: var(--coral); background: var(--coral-dim); animation: shake 0.4s; }
 
-/* Match Pairs Puzzle */
-.match-guide {
-  font-size: 0.84rem; color: var(--gold-light); margin-bottom: 12px;
-  background: var(--gold-dim); padding: 8px 12px; border-radius: 9px;
-}
-.match-grid {
-  display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; margin-bottom: 14px;
-}
-@media (max-width: 540px) { .match-grid { grid-template-columns: 1fr; } }
-.match-col { display: flex; flex-direction: column; gap: 9px; }
+/* Match */
+.match-guide { font-size: 0.83rem; color: var(--accent-light); margin-bottom: 10px; background: var(--accent-dim); padding: 8px 12px; border-radius: 9px; }
+.match-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-bottom: 13px; }
+@media (max-width: 560px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
 .match-card {
-  padding: 12px 14px; border-radius: 11px; text-align: left;
+  padding: 11px 13px; border-radius: 11px; text-align: left;
   background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.16);
-  color: var(--text); font-family: inherit; font-size: 0.9rem; font-weight: 600;
+  color: var(--text); font-family: inherit; font-size: 0.88rem; font-weight: 600;
   line-height: 1.4; cursor: pointer; transition: all var(--tr);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.match-card:hover { border-color: var(--gold); }
-.match-card.picking {
-  border-color: var(--gold); background: var(--gold-dim);
-  box-shadow: 0 0 14px rgba(242,182,50,0.3);
-}
-.match-tag {
-  flex: none; font-size: 0.75rem; font-weight: 800;
-  padding: 2px 8px; border-radius: 6px; color: #111;
-}
+.match-card:hover { border-color: var(--accent); }
+.match-card.picking { border-color: var(--accent); background: var(--accent-dim); box-shadow: 0 0 12px var(--accent-dim); }
+.match-tag { flex: none; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; color: #111; }
 .mc-0 { border-color: #fbbf24 !important; background: rgba(251,191,36,0.16) !important; }
 .mc-1 { border-color: #34d399 !important; background: rgba(52,211,153,0.16) !important; }
 .mc-2 { border-color: #60a5fa !important; background: rgba(96,165,250,0.16) !important; }
 .mc-3 { border-color: #f472b6 !important; background: rgba(244,114,182,0.16) !important; }
 
-/* Hint & Feedback */
-.hint-row {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-top: 16px; gap: 10px; flex-wrap: wrap;
-}
+/* Hints & Feedback */
+.hint-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; flex-wrap: wrap; }
 .hint-box {
-  margin-top: 12px; padding: 12px 15px; border-radius: 11px;
-  background: rgba(254, 243, 199, 0.12);
-  border: 1.5px dashed var(--gold);
-  color: #fde68a; font-size: 0.88rem; line-height: 1.55;
-  display: none;
+  margin-top: 10px; padding: 12px 14px; border-radius: 11px;
+  background: rgba(254, 243, 199, 0.1); border: 1.5px dashed #fbbf24;
+  color: #fde68a; font-size: 0.87rem; line-height: 1.6; display: none;
 }
-.hint-box.show { display: block; animation: fadeUp 0.25s ease; }
-
-.feedback-box {
-  margin-top: 16px; padding: 15px 17px; border-radius: 12px;
-  font-size: 0.92rem; line-height: 1.6; display: none;
+.hint-box.show { display: block; animation: fadeUp 0.22s ease; }
+.hint-chosung {
+  display: inline-block; background: rgba(242,182,50,0.22); color: #fff;
+  padding: 2px 10px; border-radius: 7px; font-weight: 800; letter-spacing: 0.22em; margin-left: 4px;
 }
-.feedback-box.ok {
-  display: block; background: var(--teal-dim);
-  border-left: 5px solid var(--teal); color: #e6fff7;
-}
-.feedback-box.bad {
-  display: block; background: var(--coral-dim);
-  border-left: 5px solid var(--coral); color: #ffe4e6;
-}
+.feedback-box { margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 0.9rem; line-height: 1.62; display: none; }
+.feedback-box.ok { display: block; background: var(--teal-dim); border-left: 5px solid var(--teal); color: #e6fff7; }
+.feedback-box.bad { display: block; background: var(--coral-dim); border-left: 5px solid var(--coral); color: #ffe4e6; }
 .next-wrap { margin-top: 14px; display: flex; justify-content: flex-end; }
 
 /* Final Vault */
-.vault-slots {
-  display: flex; justify-content: center; gap: 10px; margin: 18px 0 22px; flex-wrap: wrap;
-}
+.vault-slots { display: flex; justify-content: center; gap: 9px; margin: 16px 0 20px; flex-wrap: wrap; }
 .vault-slot {
-  width: 58px; height: 68px; border-radius: 12px;
-  background: #08101e; border: 2px solid var(--gold-border);
-  display: grid; place-items: center;
-  font-family: var(--font-title); font-size: 1.9rem; color: var(--gold-light);
-  cursor: pointer; transition: all var(--tr);
+  width: 56px; height: 64px; border-radius: 12px; background: #08101e; border: 2px solid var(--accent-border);
+  display: grid; place-items: center; font-family: var(--font-title); font-size: 1.8rem; color: var(--accent-light); cursor: pointer;
 }
-.vault-slot.filled {
-  border-color: var(--gold); background: var(--gold-dim);
-  box-shadow: 0 0 18px rgba(242,182,50,0.3);
-}
-.vault-tiles {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-  max-width: 360px; margin: 0 auto 20px;
-}
+.vault-slot.filled { border-color: var(--accent); background: var(--accent-dim); }
+.vault-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; max-width: 350px; margin: 0 auto 18px; }
 .vault-tile {
-  height: 60px; border-radius: 12px;
-  background: var(--paper); color: var(--ink);
-  border: 2px solid #cbb68f; box-shadow: 0 4px 0 #8f7a56;
-  font-family: var(--font-title); font-size: 1.6rem; cursor: pointer;
-  transition: all var(--tr);
+  height: 58px; border-radius: 12px; background: var(--paper); color: var(--ink);
+  border: 2px solid #cbb68f; box-shadow: 0 4px 0 #8f7a56; font-family: var(--font-title); font-size: 1.55rem; cursor: pointer;
 }
-.vault-tile:hover:not(:disabled) { transform: translateY(-2px); background: #fff9e6; }
-.vault-tile:disabled { opacity: 0.28; cursor: default; transform: none; box-shadow: none; }
+.vault-tile:disabled { opacity: 0.28; cursor: default; box-shadow: none; }
 
-/* Ending Report */
+/* Stats & Ending */
 .grade-circle {
-  width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px;
-  display: grid; place-items: center;
-  font-family: var(--font-title); font-size: 2.6rem;
-  background: linear-gradient(135deg, #f5c044, #d98a18);
-  color: #161c26; box-shadow: 0 0 36px rgba(242, 182, 50, 0.5);
+  width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 12px;
+  display: grid; place-items: center; font-family: var(--font-title); font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: #121822;
+  box-shadow: 0 0 32px var(--accent-dim);
 }
-.stats-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-  margin: 18px 0;
-}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 16px 0; }
 @media (max-width: 540px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-.stat-box {
-  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-  border-radius: 12px; padding: 12px 8px; text-align: center;
-}
-.stat-val { font-family: var(--font-title); font-size: 1.35rem; color: var(--gold-light); }
-.stat-lbl { font-size: 0.76rem; color: var(--text-sub); margin-top: 2px; }
+.stat-box { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 11px; padding: 11px 8px; text-align: center; }
+.stat-val { font-family: var(--font-title); font-size: 1.3rem; color: var(--accent-light); }
+.stat-lbl { font-size: 0.74rem; color: var(--text-sub); margin-top: 2px; }
 
-/* Modal Overlays (Reward + Teacher Menu) */
+/* Modals & Teacher Menu */
 .modal-ov {
-  position: fixed; inset: 0; z-index: 800;
-  background: rgba(5, 10, 20, 0.86); backdrop-filter: blur(8px);
-  display: flex; align-items: center; justify-content: center;
-  padding: 18px; animation: fadeUp 0.25s ease;
+  position: fixed; inset: 0; z-index: 800; background: rgba(5, 10, 20, 0.87);
+  backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
 }
 .modal-card {
-  width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-  background: #102038; border: 1.5px solid var(--gold-border);
-  border-radius: var(--radius-lg); padding: 26px 24px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+  background: #102038; border: 1.5px solid var(--accent-border);
+  border-radius: var(--r-lg); padding: 24px 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.65);
 }
 .reward-key {
-  width: 92px; height: 92px; border-radius: 22px; margin: 12px auto 16px;
-  background: linear-gradient(135deg, #fde047, #d97706);
-  color: #141a24; font-family: var(--font-title); font-size: 3rem;
-  display: grid; place-items: center;
-  box-shadow: 0 0 40px rgba(242, 182, 50, 0.55);
+  width: 86px; height: 86px; border-radius: 20px; margin: 12px auto 14px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: #121822;
+  font-family: var(--font-title); font-size: 2.8rem; display: grid; place-items: center;
 }
-
-/* Teacher PIN Keypad */
-.pin-dots { display: flex; justify-content: center; gap: 12px; margin: 16px 0 18px; }
+.pin-dots { display: flex; justify-content: center; gap: 11px; margin: 14px 0 16px; }
 .pin-dot {
-  width: 46px; height: 54px; border-radius: 10px;
-  background: #07101f; border: 2px solid var(--border);
-  display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; color: var(--gold-light);
+  width: 44px; height: 52px; border-radius: 10px; background: #07101f; border: 2px solid var(--border);
+  display: grid; place-items: center; font-size: 1.45rem; font-weight: 800; color: #ffd978;
 }
-.pin-dot.fill { border-color: var(--gold); }
-.keypad-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
-  max-width: 270px; margin: 0 auto 16px;
-}
+.pin-dot.fill { border-color: #f2b632; }
+.keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 0 auto 14px; }
 .kp-btn {
-  height: 54px; border-radius: 11px; border: 1px solid var(--border);
-  background: rgba(255,255,255,0.07); color: #fff;
-  font-family: inherit; font-size: 1.25rem; font-weight: 800; cursor: pointer;
-  transition: all 0.15s;
+  height: 52px; border-radius: 10px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.07); color: #fff; font-family: inherit; font-size: 1.2rem; font-weight: 800; cursor: pointer;
 }
-.kp-btn:hover { background: var(--gold-dim); border-color: var(--gold-border); }
-.kp-btn:active { transform: scale(0.95); }
-.kp-btn.ok { background: var(--gold); color: #161c26; }
+.kp-btn.ok { background: #f2b632; color: #141a24; }
 
-/* Teacher Menu Rows */
 .pdf-box {
-  background: rgba(45, 212, 160, 0.1); border: 1.5px solid rgba(45, 212, 160, 0.4);
-  border-radius: 14px; padding: 14px; margin: 14px 0 16px;
-  display: flex; flex-direction: column; gap: 10px;
+  background: rgba(45, 212, 160, 0.09); border: 1.5px solid rgba(45, 212, 160, 0.35);
+  border-radius: 13px; padding: 13px; margin: 12px 0 14px; display: flex; flex-direction: column; gap: 8px;
 }
 .pdf-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  flex-wrap: wrap; background: rgba(9, 17, 32, 0.55);
-  padding: 10px 12px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: rgba(8, 16, 30, 0.58); padding: 9px 11px; border-radius: 9px;
 }
-.pdf-info strong { display: block; font-size: 0.92rem; color: #fff; }
-.pdf-info small { font-size: 0.76rem; color: var(--text-sub); }
-.pdf-actions { display: flex; gap: 6px; }
+.pdf-info strong { display: block; font-size: 0.87rem; color: #fff; }
+.pdf-info small { font-size: 0.74rem; color: var(--text-sub); }
+.pdf-actions { display: flex; gap: 5px; }
 
-.t-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
-}
-.t-row:last-of-type { border-bottom: none; }
+.t-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
 .t-ctrl { display: flex; align-items: center; gap: 6px; }
 .t-chip {
-  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-  background: rgba(255,255,255,0.08); color: var(--text);
-  font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.08); color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
 }
 .t-chip.on { background: var(--teal); color: #06211a; border-color: var(--teal); }
 .akey-box {
-  margin-top: 12px; padding: 12px; border-radius: 10px;
-  background: rgba(7, 14, 26, 0.85); border: 1px solid var(--border);
-  font-size: 0.8rem; line-height: 1.65; color: var(--text-sub);
-  display: none;
+  margin-top: 10px; padding: 12px; border-radius: 10px;
+  background: rgba(7, 14, 26, 0.88); border: 1px solid var(--border);
+  font-size: 0.78rem; line-height: 1.65; color: var(--text-sub); display: none;
 }
-.akey-box b { color: var(--gold-light); }
+.akey-box b { color: #ffd978; }
 
 @media (max-width: 600px) {
   .screen { padding: 92px 12px 48px; }
-  .panel { padding: 18px 15px; }
-  .type-grid { grid-template-columns: 1fr; }
-  #hud { padding: 8px 12px 8px 56px; }
-  .hud-player { display: none; }
+  .panel { padding: 16px 14px; }
+  #hud { padding: 8px 10px 8px 54px; }
+  .hud-pill { display: none; }
 }
 </style>
 </head>
-<body>
+<body data-unit="dialect">
 <div id="bg-layer"></div>
 <canvas id="dust-canvas"></canvas>
 <canvas id="confetti-canvas"></canvas>
@@ -696,129 +527,74 @@ body {
 <!-- Top HUD -->
 <header id="hud">
   <div class="hud-left">
-    <div class="hud-logo" id="hud-home-btn" title="박물관 지도로 이동">📚 우리말 방탈출</div>
-    <div class="hud-player" id="hud-player"></div>
+    <div class="hud-logo" id="hud-map-btn" title="탐험 지도로 이동">📚 국어 방탈출</div>
+    <div class="hud-pill" id="hud-team"></div>
   </div>
-  <div class="hud-keys" id="hud-keys" aria-label="획득한 열쇠 글자"></div>
+  <div class="hud-keys" id="hud-keys"></div>
   <div class="hud-right">
     <div class="hud-lives" id="hud-lives"></div>
-    <div class="hud-timer" id="hud-timer">35:00</div>
-    <button class="icon-btn" id="sound-btn" title="소리 켜기/끄기" aria-label="소리 켜기/끄기">🔊</button>
+    <div class="hud-timer" id="hud-timer">30:00</div>
+    <button class="icon-btn" id="hud-lobby-btn" title="단원 선택으로">🏠 단원</button>
+    <button class="icon-btn" id="sound-btn" aria-label="소리">🔊</button>
   </div>
 </header>
 
 <main id="app">
-  <!-- 1. INTRO -->
-  <section id="screen-intro" class="screen active">
-    <div class="float-words">
-      <span class="float-pill">🌽 옥시기 (옥수수)</span>
-      <span class="float-pill">🐱 고냉이 (고양이)</span>
-      <span class="float-pill">🌋 곶자왈 (제주 숲)</span>
-      <span class="float-pill">🌿 정구지 (부추)</span>
-      <span class="float-pill">🚲 멋져 부러!</span>
-    </div>
-    <div class="intro-box">
-      <div class="case-stamp">초등학교 6학년 국어 · 표준어와 방언 방탈출</div>
-      <h1 class="intro-title">사라진 <span>우리말 대사전</span>을<br>찾아라!</h1>
-      <p class="intro-desc">
-        국립우리말박물관의 보물 <strong>『전국 방언·표준어 대사전』</strong>이 암호 금고에 갇혔어요!<br>
-        5개의 전시실에서 표준어와 방언 단서를 풀고,<br>
-        재미있는 <strong>말놀이 수수께끼</strong>까지 해결해 열쇠 글자 5개를 모아 보세요!
+  <!-- 1. LOBBY (Two-Unit Hub + 4-Player Group Setup) -->
+  <section id="screen-lobby" class="screen active">
+    <div class="lobby-hero">
+      <div class="case-stamp">초등학교 6학년 국어 보완단원 · 4인 모둠 30분 방탈출</div>
+      <h1 class="lobby-title">우리말 <span>보완단원 방탈출</span> 본부</h1>
+      <p class="lobby-sub">
+        4인 모둠 친구들과 역할을 나누어 교과서 단서를 스스로 탐구하고,<br>
+        곳곳에 숨겨진 <strong>중급 넌센스 암호</strong>까지 풀어 두 단원의 비밀을 모두 밝혀 보세요!
       </p>
+    </div>
 
-      <label class="field-label" for="player-name">탐험가 이름 (또는 모둠 이름)</label>
-      <input id="player-name" class="text-input" type="text" maxlength="16" placeholder="예: 6학년 2반 김민서 / 1모둠">
-
-      <span class="field-label">나의 탐험 스타일 선택</span>
-      <div class="type-grid" id="type-grid">
-        <button type="button" class="type-card" data-type="추리형">
-          <span class="em">🧠</span>
-          <div class="nm">추리형</div>
-          <div class="sb">단서를 꼼꼼히 분석</div>
-        </button>
-        <button type="button" class="type-card" data-type="탐험형">
-          <span class="em">🗺️</span>
-          <div class="nm">탐험형</div>
-          <div class="sb">전국 방언 문화 여행</div>
-        </button>
-        <button type="button" class="type-card" data-type="스피드형">
-          <span class="em">⚡</span>
-          <div class="nm">스피드형</div>
-          <div class="sb">빠르고 정확한 해결</div>
-        </button>
-      </div>
-
-      <button id="start-btn" class="btn btn-gold btn-full" disabled>🔦 박물관 입장하기</button>
-      <div id="resume-wrap" style="margin-top:10px; display:none;">
-        <button id="resume-btn" class="btn btn-outline btn-full btn-sm">▶ 이전에 하던 탐험 이어서 하기</button>
+    <!-- 4-Player Team Registration -->
+    <div class="panel">
+      <div class="team-grid">
+        <div>
+          <label class="field-label" for="team-name-in">🚩 우리 모둠 이름 (필수)</label>
+          <input id="team-name-in" class="text-input" maxlength="16" placeholder="예: 6학년 2반 1모둠">
+          <div style="font-size:0.78rem;color:var(--text-sub);margin-top:8px;line-height:1.5;">
+            ⏱ 각 단원은 <strong>4인 모둠 · 30분</strong> 기준 5개 구역(20문항)으로 구성되어 있어요.<br>
+            모둠원 이름을 적으면 1~4번 문제마다 <strong>차례로 진행 리더</strong>가 지정됩니다!
+          </div>
+        </div>
+        <div>
+          <span class="field-label">👥 모둠원 4명 역할 배정 (선택 입력)</span>
+          <div class="members-grid">
+            <div class="member-slot">
+              <div class="member-role">1번 · 🔍 단서 리더 (지문 읽기)</div>
+              <input id="m-in-0" maxlength="8" placeholder="친구 1 이름 (생략 가능)">
+            </div>
+            <div class="member-slot">
+              <div class="member-role">2번 · 🧠 추리 대장 (개념 정리)</div>
+              <input id="m-in-1" maxlength="8" placeholder="친구 2 이름 (생략 가능)">
+            </div>
+            <div class="member-slot">
+              <div class="member-role">3번 · ✍️ 기록 서기 (학습지·암호)</div>
+              <input id="m-in-2" maxlength="8" placeholder="친구 3 이름 (생략 가능)">
+            </div>
+            <div class="member-slot">
+              <div class="member-role">4번 · ⚡ 검토관 (정답·힌트 관리)</div>
+              <input id="m-in-3" maxlength="8" placeholder="친구 4 이름 (생략 가능)">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- Two Distinct Units -->
+    <div class="unit-grid" id="unit-grid"></div>
   </section>
 
   <!-- 2. BRIEFING -->
-  <section id="screen-briefing" class="screen">
-    <div class="panel">
-      <div class="q-badge-row">
-        <span class="q-tag">긴급 사건 브리핑</span>
-        <span class="q-tag fun">교과 탐구 80% + 말놀이 암호 20%</span>
-      </div>
-      <h2 style="font-family:var(--font-title); font-size:1.65rem; margin-bottom:14px;">
-        📢 박물관 관장님의 긴급 요청
-      </h2>
-      <div class="paper-card">
-        <span class="paper-tag">국립우리말박물관 긴급 안내문</span>
-        <div class="chat-box">
-          <div class="chat-row left">
-            <div class="chat-who">🏛️ 우리말 박물관장</div>
-            <div class="chat-bubble">
-              <strong id="brief-name">탐험가</strong>님! 큰일이 났어요! 어젯밤 보안 시스템이 오작동하면서
-              우리 박물관의 가장 소중한 보물 <strong>『전국 방언·표준어 대사전』</strong>이 중앙 금고에 잠겨 버렸어요!
-            </div>
-          </div>
-          <div class="chat-row left">
-            <div class="chat-who">🏛️ 우리말 박물관장</div>
-            <div class="chat-bubble">
-              금고를 열려면 <strong>5개 전시실</strong>에 흩어진 미션을 모두 해결해서
-              <strong>황금 열쇠 글자 5개</strong>를 모아야 해요.
-            </div>
-          </div>
-          <div class="chat-row right">
-            <div class="chat-who">🔍 <span id="brief-name-2">탐험가</span> (<span id="brief-type"></span>)</div>
-            <div class="chat-bubble">
-              걱정 마세요, 관장님! 표준어와 방언의 비밀도 배우고, 곳곳에 숨겨진 아재개그·수수께끼 암호까지 풀어서 꼭 대사전을 구해 낼게요!
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:10px; margin-bottom:18px;">
-        <div class="stat-box">
-          <div class="stat-val">5개 전시실</div>
-          <div class="stat-lbl">총 15개 미션 도전</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">🔑 5글자</div>
-          <div class="stat-lbl">열쇠 글자를 모아 금고 해제</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">💡 2단계 힌트</div>
-          <div class="stat-lbl">어려울 땐 언제든 힌트 활용</div>
-        </div>
-      </div>
-
-      <button id="go-map-btn" class="btn btn-gold btn-full">🗺️ 박물관 탐험 지도 열기 ▶</button>
-    </div>
-  </section>
+  <section id="screen-briefing" class="screen"></section>
 
   <!-- 3. MAP HUB -->
-  <section id="screen-map" class="screen">
-    <div class="map-header">
-      <h2>🏛️ 국립우리말박물관 탐험 지도</h2>
-      <p id="map-subtitle">5개의 전시실을 탐험해 황금 열쇠 글자를 모두 모아 보세요!</p>
-    </div>
-    <div class="room-grid" id="room-grid"></div>
-    <div class="vault-banner" id="vault-banner"></div>
-  </section>
+  <section id="screen-map" class="screen"></section>
 
   <!-- 4. ROOM MISSION -->
   <section id="screen-room" class="screen"></section>
@@ -826,13 +602,13 @@ body {
   <!-- 5. FINAL VAULT -->
   <section id="screen-vault" class="screen"></section>
 
-  <!-- 6. ENDING REPORT -->
+  <!-- 6. ENDING -->
   <section id="screen-ending" class="screen"></section>
 </main>
 
 <script>
 /* =========================================================
-   WEB AUDIO SOUND ENGINE (Offline-ready)
+   WEB AUDIO SOUND ENGINE
 ========================================================= */
 let AC = null;
 function initAudio() {
@@ -843,7 +619,7 @@ function initAudio() {
   if (AC && AC.state === 'suspended') AC.resume();
   return AC;
 }
-function playTone(freq, dur, type = 'sine', vol = 0.16, delay = 0, freqEnd = null) {
+function playTone(f, d, type = 'sine', v = 0.15, delay = 0, f2 = null) {
   if (!cfg.sound) return;
   const ctx = initAudio();
   if (!ctx) return;
@@ -851,528 +627,853 @@ function playTone(freq, dur, type = 'sine', vol = 0.16, delay = 0, freqEnd = nul
   const o = ctx.createOscillator();
   const g = ctx.createGain();
   o.type = type;
-  o.frequency.setValueAtTime(freq, t);
-  if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + d);
   o.connect(g); g.connect(ctx.destination);
-  o.start(t); o.stop(t + dur + 0.02);
+  o.start(t); o.stop(t + d + 0.02);
 }
 const sfx = {
-  click: () => playTone(620, 0.06, 'triangle', 0.12),
-  key: () => playTone(760, 0.07, 'sine', 0.13),
-  ok: () => {
-    playTone(523.25, 0.11, 'triangle', 0.18, 0);
-    playTone(659.25, 0.11, 'triangle', 0.18, 0.09);
-    playTone(783.99, 0.22, 'triangle', 0.2, 0.18);
-  },
-  wrong: () => {
-    playTone(230, 0.14, 'sawtooth', 0.12, 0, 175);
-    playTone(175, 0.18, 'sawtooth', 0.12, 0.14, 140);
-  },
-  unlock: () => {
-    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.18, i * 0.09));
-  },
+  click: () => playTone(620, 0.055, 'triangle', 0.11),
+  key: () => playTone(760, 0.065, 'sine', 0.12),
+  ok: () => { playTone(523, 0.1, 'triangle', 0.17, 0); playTone(659, 0.1, 'triangle', 0.17, 0.08); playTone(784, 0.2, 'triangle', 0.19, 0.16); },
+  wrong: () => { playTone(230, 0.13, 'sawtooth', 0.11, 0, 170); playTone(170, 0.16, 'sawtooth', 0.11, 0.13, 135); },
+  unlock: () => [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.17, 'triangle', 0.17, i * 0.085)),
   victory: () => {
-    const notes = [523, 659, 784, 659, 1046, 987, 1046];
-    const times = [0, 0.11, 0.22, 0.33, 0.44, 0.62, 0.74];
-    notes.forEach((f, i) => playTone(f, 0.24, 'triangle', 0.2, times[i]));
+    const n = [523, 659, 784, 659, 1046, 987, 1046], ts = [0, 0.1, 0.2, 0.3, 0.42, 0.58, 0.7];
+    n.forEach((f, i) => playTone(f, 0.22, 'triangle', 0.19, ts[i]));
+  }
+};
+
+const ROLES = [
+  { icon: '🔍', title: '단서 리더', desc: '교과서 단서를 또박또박 읽고 핵심을 찾아요' },
+  { icon: '🧠', title: '추리 대장', desc: '모둠원 의견을 모아 정답의 근거를 정리해요' },
+  { icon: '✍️', title: '기록 서기', desc: '학습지에 배운 내용과 열쇠 글자를 기록해요' },
+  { icon: '⚡', title: '검토관', desc: '최종 답안을 점검하고 힌트 사용을 결정해요' }
+];
+
+/* =========================================================
+   TWO COMPLETE UNITS (Each: 5 Rooms × 4 Missions = 20 Missions)
+   16 Textbook/Self-Learning (80%) + 4 Medium-Hard Nonsense (20%)
+========================================================= */
+const UNITS = {
+  dialect: {
+    id: 'dialect',
+    code: '단원 1 · 5-2 국어 보완',
+    shortName: '표준어와 방언',
+    title: '사라진 우리말 대사전을 찾아라!',
+    place: '🏛️ 국립우리말박물관',
+    icon: '🗺️',
+    cardClass: 'u-dialect',
+    desc: '박물관 보물 『전국 방언·표준어 대사전』이 암호 금고에 잠겼어요! 5개 전시실의 교과서 단서와 중급 넌센스 암호를 풀어 대사전을 구출하세요.',
+    briefFrom: '🏛️ 우리말 박물관장',
+    briefMsg1: '큰일이 났어요! 어젯밤 보안 시스템 오류로 박물관 보물 <strong>『전국 방언·표준어 대사전』</strong>이 중앙 금고에 갇혀 버렸어요!',
+    briefMsg2: '5개 전시실을 돌며 교과서 단서로 스스로 공부하고, <strong>황금 열쇠 글자 5개</strong>를 모아 금고를 열어 주세요!',
+    vaultTitle: '🔐 『전국 방언·표준어 대사전』 중앙 보물 금고',
+    vaultHint: '표준어와 방언 모두 우리가 소중히 지켜야 할 ___ ___!',
+    finalAnswer: ['우', '리', '말', '보', '물'],
+    finalDecoys: ['소', '책', '길'],
+    summaryHTML: `
+      ✅ <strong>표준어</strong>는 우리나라 사람들이 공통으로 쓰는 말, <strong>방언</strong>은 특정 지역에서 주로 쓰는 말이에요.<br>
+      ✅ <strong>뉴스·발표·아동 총회</strong>에는 표준어가, <strong>고향 가족·전통시장·지역 축제</strong>에는 방언이 어울려요.<br>
+      ✅ 제주(<strong>곶자왈·무레질·숨비소리·돔베고기</strong>), 강원(<strong>감재옹심이</strong>), 전라(<strong>뻘</strong>), 경상(<strong>돔배기</strong>)과 여러 작품 속 방언에는 지역의 <strong>자연환경·생활 모습·옛 우리말</strong>이 담긴 소중한 <strong>언어 문화 자산</strong>입니다!`,
+    rooms: [
+      {
+        id: 1, key: '우', icon: '🔬', name: '1전시실 · 표준어 연구실',
+        sub: '표준어·방언 개념, 국립국어원 기준, 지역 인사말, 중급 넌센스',
+        summary: '표준어는 공통의 말, 방언은 지형적 특성으로 교류가 적어 생겨났으며 ‘멍게’처럼 널리 쓰이면 표준어가 되기도 해요!',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 1 · 「표준어와 방언」 & 전국 인사말 (p.111~115)',
+          title: '개구리(까구리·깨고락지·먹장구·깨고리)와 표준어의 탄생',
+          html: `
+            <p class="paper-body">
+              • <strong>표준어</strong>: 우리나라에 사는 모든 사람이 <mark>공통으로 사용할 수 있도록 정한 말</mark><br>
+              • <strong>방언</strong>: <mark>특정 지역에서 주로 사용하는 등 표준어가 아닌 말</mark><br>
+              • <strong>생긴 까닭</strong>: 과거 우리나라는 <strong>산이나 강이 많은 지형적 특성</strong> 때문에 지역 간 오고 가기가 어려워 교류가 적었기 때문이에요.<br>
+              • <strong>국립국어원 선정 기준</strong>: ① 사람들이 두루 사용하는지 ② 문법에 맞는지 ③ 발음하기에 편하고 자연스러운지 살펴 정해요.
+              원래 경상 방언이었던 <mark>멍게</mark>는 표준어 ‘우렁쉥이’보다 널리 쓰여 오늘날 표준어로 인정되었어요!<br>
+              • <strong>전국 인사말 지도</strong>: 서울/경기(어서 오세요) · 강원(어서 외기라오) · 충청(<strong>어서 오슈</strong>) · 경상(<strong>어서 오이소</strong>) · 전라(<strong>어서 오시우야</strong>) · 제주(<strong>혼저 옵서예</strong>)
+            </p>`
+        },
+        missions: [
+          {
+            id: '1-1', fun: false, tag: '교과 탐구 · 개념 발견', type: 'choice',
+            question: '전시실 단서를 읽고 모둠원들과 확인해 보세요!\n우리나라에 지역마다 다른 ‘방언’이 생겨난 가장 큰 까닭은 무엇일까요?',
+            options: [
+              '과거 산이나 강 등 지리적 특성 때문에 지역 간 교류가 적어서',
+              '지역마다 학교 국어 교과서를 다르게 만들어서',
+              '외국인들이 지역마다 다른 이름을 붙였기 때문에',
+              '옛날 사람들이 일부러 비밀 암호를 만들었기 때문에'
+            ],
+            answer: 0,
+            hints: ['우리나라의 자연 지형(산, 강)을 떠올려 보세요.', '단서의 ‘생긴 까닭’ 부분에 지역 간 교류가 적었던 이유가 나와 있어요.'],
+            explain: '정답이에요! 과거에는 <strong>산이나 강이 많은 지형적 특성</strong> 때문에 지역 사이를 오가기 어려웠고, 서로 이야기할 기회가 적어 자연스럽게 지역별 방언이 생겨났답니다.'
+          },
+          {
+            id: '1-2', fun: false, tag: '교과 탐구 · 표준어 인정', type: 'input',
+            question: '국립국어원에서는 방언이라도 표준어보다 훨씬 널리 쓰이면 표준어로 인정하기도 해요.\n원래 경상 지역 방언이었지만 ‘우렁쉥이’보다 널리 쓰여 표준어가 된 바다 생물은? (2글자)',
+            charCount: 2, answers: ['멍게'], placeholder: '2글자 입력',
+            hints: ['초성 힌트: ㅁ ㄱ', '단서 노트에 노란 형광펜으로 표시된 바다 생물 이름이에요!'],
+            explain: '정확해요! 원래 경상 방언이었던 <strong>‘멍게’</strong>가 널리 쓰여 표준어로 인정되었고, 원래 표준어 ‘우렁쉥이’도 함께 표준어로 남아 있어요.'
+          },
+          {
+            id: '1-3', fun: false, tag: '교과 탐구 · 전국 인사말 지도', type: 'match',
+            question: '교과서 111쪽의 전국 인사말 지도예요!\n각 지역과 알맞은 지역 인사말을 모두 연결해 보세요.',
+            pairs: [
+              { left: '충청 지역', right: '어서 오슈' },
+              { left: '경상 지역', right: '어서 오이소' },
+              { left: '전라 지역', right: '어서 오시우야' },
+              { left: '제주 지역', right: '혼저 옵서예' }
+            ],
+            hints: ['충청은 ‘~슈’, 경상은 ‘~오이소’, 제주는 ‘혼저 옵서예’가 특징이에요!', '위의 ‘전국 인사말 지도’ 단서를 보며 4곳을 하나씩 맞춰 보세요.'],
+            explain: '잘했어요! 같은 “어서 오세요”도 지역마다 <strong>어서 오슈·어서 오이소·어서 오시우야·혼저 옵서예</strong>처럼 정겹게 표현된답니다.'
+          },
+          {
+            id: '1-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '연구실 마지막 자물쇠는 박사님의 중급 넌센스 암호예요!\n“어부가 바다에 나갔을 때 가장 만나기 싫어하는 연예인은?” (3글자)',
+            charCount: 3, answers: ['배철수'], placeholder: '3글자 입력',
+            chosung: 'ㅂ ㅊ ㅅ',
+            hints: [
+              'CHOSUNG',
+              '바다에 나간 ‘배’가 물고기를 못 잡고 일을 접어 돌아오는 것을 ‘철수한다’고 해요! 유명한 라디오 DJ·가수 이름과 같아요.',
+              '‘배’ + ‘철수’를 그대로 붙여 3글자로 써 보세요!'
+            ],
+            explain: '하하! 정답은 <strong>배철수</strong>(배가 철수하면 어부가 물고기를 못 잡으니까요)! 모둠원들과 머리를 맞대니 중급 넌센스도 해결했네요!'
+          }
+        ]
+      },
+      {
+        id: 2, key: '리', icon: '🏡', name: '2전시실 · 추석 시골집 마루',
+        sub: '추석 방언 해석, 친근한 방언 낱말, 사용 상황 구분, 중급 넌센스',
+        summary: '정확한 정보 전달에는 표준어, 친밀감과 정겨운 분위기에는 방언! 방언은 상황에 따른 적절한 선택이에요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 2 · 「할머니 댁에서 보낸 추석」 (p.112, 118~120, 139)',
+          title: '충청도 할머니 댁의 정겨운 추석 대화',
+          html: `
+            <div class="chat-box">
+              <div class="chat-row left"><div class="chat-who">👵 할머니</div><div class="chat-bubble">진지는 잘 챙겨 드셨어유? 내 걱정은 말어. 밥은 챙겨 먹고 내려온 겨?</div></div>
+              <div class="chat-row right"><div class="chat-who">👨 아빠</div><div class="chat-bubble">아이, 그러믄유! 형님, 먼 디서 오시느라 힘들진 않았슈?</div></div>
+              <div class="chat-row left"><div class="chat-who">🧑 큰아빠</div><div class="chat-bubble">조금 막히긴 혔는디, 생각보다는 <mark>대간하지</mark> 않았어.</div></div>
+              <div class="chat-row right"><div class="chat-who">👩 고모 (윷놀이)</div><div class="chat-bubble">오빠, 윷 던질 자리 좀 만들게 <mark>가생이</mark>로 비켜 보셔유!</div></div>
+            </div>
+            <p class="paper-body" style="margin-top:8px;">
+              • 아빠 말씀: “방언을 사용하면 방언을 사용하는 사람들과 <strong>더 가깝게 느껴지거든.</strong>”<br>
+              • 친근한 방언: 강원 <strong>옥시기</strong>(옥수수), <strong>고냉이</strong>(고양이), <strong>마숩제</strong>(맛있지)
+            </p>`
+        },
+        missions: [
+          {
+            id: '2-1', fun: false, tag: '교과 탐구 · 추석 방언 해석', type: 'choice',
+            question: '추석 대화에 나온 ‘대간하다’와 ‘가생이’를 표준어로 바르게 옮긴 것은 어느 것일까요?',
+            options: [
+              '대간하다 = 힘들다(고되다) / 가생이 = 가장자리',
+              '대간하다 = 배고프다 / 가생이 = 방 한가운데',
+              '대간하다 = 재미있다 / 가생이 = 가위바위보',
+              '대간하다 = 대단하다 / 가생이 = 가을바람'
+            ],
+            answer: 0,
+            hints: ['“힘들진 않았슈?”라는 물음에 “생각보다는 대간하지 않았어”라고 답했어요.', '윷 던질 자리를 만들려고 “가생이로 비켜 보셔유”는 ‘가장자리’를 뜻해요!'],
+            explain: '맞았습니다! <strong>대간하다=힘들다(고되다)</strong>, <strong>가생이=가장자리</strong>예요. 대화 맥락을 살피면 낯선 방언도 스스로 뜻을 추론할 수 있어요.'
+          },
+          {
+            id: '2-2', fun: false, tag: '교과 탐구 · 친근한 방언 낱말', type: 'choice',
+            question: '교과서 만화와 일상에서 만나는 ‘옥시기 · 고냉이 · 마숩제’의 표준어 뜻이 모두 바르게 짝지어진 것은?',
+            options: [
+              '옥수수 · 고양이 · 맛있지',
+              '옥반지 · 고등어 · 마시자',
+              '옥수수 · 고구마 · 멋있지',
+              '오이 · 고양이 · 무섭지'
+            ],
+            answer: 0,
+            hints: ['강원도에서는 옥수수를 ‘옥시기’라고 불러요.', '“옥시기 마숩제?”는 “옥수수 맛있지?”라는 정겨운 인사예요!'],
+            explain: '정확해요! <strong>옥시기(옥수수), 고냉이(고양이), 마숩제(맛있지)</strong>처럼 방언은 정겹고 친근한 느낌을 전합니다.'
+          },
+          {
+            id: '2-3', fun: false, tag: '교과 탐구 · 사용 상황 분류', type: 'classify2',
+            labels: ['표준어', '방언'],
+            question: '교과서 139쪽과 학습지 상황이에요!\n각 상황에 표준어와 방언 중 어느 말이 더 어울릴지 4가지 모두 분류해 보세요.',
+            items: [
+              { text: '📺 여러 지역의 소식을 전하는 뉴스 기상 캐스터', answer: 0 },
+              { text: '👵 고향 친척이나 할머니와 오랜만에 대화할 때', answer: 1 },
+              { text: '🎤 학급 발표 · 대한민국 아동 총회에서 발표할 때', answer: 0 },
+              { text: '🧺 지역 전통시장 · 지역 축제에서 소통할 때', answer: 1 }
+            ],
+            hints: ['지역에 상관없이 누구나 정확하게 정보를 이해해야 할 때는 ‘표준어’!', '친밀감과 정다운·따뜻한 분위기를 만들 때는 ‘방언’이 어울려요.'],
+            explain: '완벽해요! <strong>뉴스·공식 발표</strong>에는 정확한 소통을 위한 <strong>표준어</strong>, <strong>고향 가족·전통시장·지역 축제</strong>에는 친밀감을 높이는 <strong>방언</strong>이 잘 어울립니다.'
+          },
+          {
+            id: '2-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '시골집 툇마루 보물 상자에 걸린 중급 넌센스 암호!\n“새우가 주인공으로 출연하는 드라마는?” (5글자)',
+            charCount: 5, answers: ['대하드라마'], placeholder: '5글자 입력',
+            chosung: 'ㄷ ㅎ ㄷ ㄹ ㅁ',
+            hints: [
+              'CHOSUNG',
+              '몸집이 아주 큰 새우를 우리말로 ‘대하’라고 불러요! 역사 이야기를 길게 다루는 드라마 이름과 같아요.',
+              '‘대하’ + ‘드라마’를 붙여 5글자로 입력해 보세요!'
+            ],
+            explain: '정답은 <strong>대하드라마</strong>! ‘대하(큰 새우)’와 ‘대하(큰 강처럼 긴 이야기)’의 동음이의어 말놀이예요. 2전시실 열쇠 ‘리’ 획득!'
+          }
+        ]
+      },
+      {
+        id: 3, key: '말', icon: '🌊', name: '3전시실 · 제주·전국 문화 탐험관',
+        sub: '제주 곶자왈·무레질·숨비소리·돔베고기, 전국 지역 특성 방언, 중급 넌센스',
+        summary: '방언에는 제주 곶자왈·무레질·숨비소리·돔베고기, 강원 감재옹심이처럼 그 지역의 자연환경과 생활 모습이 담겨 있어요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 3 · 「제주도 여행을 다녀와서」 & 지역 방언 (p.124~127)',
+          title: '자연환경과 생활 모습이 고스란히 담긴 우리말 방언',
+          html: `
+            <p class="paper-body">
+              <strong>① 제주곶자왈도립공원</strong>: 화산 활동으로 용암이 식어 만들어진 화산 지형 위에 나무와 덤불이 우거진 숲 = 숲(‘곶’) + 덤불(‘자왈’) → <mark>곶자왈</mark> (제주의 <strong>자연환경</strong>)<br>
+              <strong>② 해녀박물관</strong>: 해녀들의 물질 = <mark>무레질</mark>, 물 위로 올라와 숨을 고르며 서로 무사함을 알리는 휘파람 소리 = <mark>숨비소리</mark> (해녀의 <strong>생활 모습·공동체 문화</strong>)<br>
+              <strong>③ 향토 음식점</strong>: ‘도마’를 뜻하는 제주 방언 <mark>돔베</mark>에 삶은 돼지고기를 썰어 낸 <mark>돔베고기</mark> (고유 <strong>음식 문화</strong>)<br>
+              <strong>④ 다른 지역 방언 (p.127)</strong>: 강원 <strong>감재옹심이</strong>(산이 많아 감자 농사 활발) · 전라 <strong>뻘</strong>(서해안 갯벌 발달) · 경상 <strong>돔배기</strong>(동해 상어고기 소금 절임 명절 음식)
+            </p>`
+        },
+        missions: [
+          {
+            id: '3-1', fun: false, tag: '교과 탐구 · 제주의 자연환경', type: 'input',
+            question: '화산 활동으로 용암이 식은 지형 위에 나무와 덤불이 우거진 제주만의 숲을 가리키는 제주 방언은 무엇일까요? (3글자)',
+            charCount: 3, answers: ['곶자왈'], placeholder: '3글자 입력',
+            hints: ['초성 힌트: ㄱ ㅈ ㅇ', '숲을 뜻하는 ‘곶’과 덤불을 뜻하는 ‘자왈’을 붙여 써 보세요!'],
+            explain: '정답은 <strong>곶자왈</strong>! 제주의 화산 지형과 숲이라는 독특한 <strong>자연환경</strong>이 낱말 하나에 그대로 담겨 있어요.'
+          },
+          {
+            id: '3-2', fun: false, tag: '교과 탐구 · 제주 해녀와 음식', type: 'match',
+            question: '해녀박물관과 향토 음식점에서 배운 제주 방언 3가지를 알맞은 뜻과 연결해 보세요!',
+            pairs: [
+              { left: '🤿 무레질', right: '해녀들이 바닷속에서 해산물·해초를 따는 일(물질)' },
+              { left: '🌬️ 숨비소리', right: '물 위로 올라와 숨을 고르며 무사함을 알리는 휘파람 소리' },
+              { left: '🍖 돔베고기', right: '삶은 돼지고기를 나무 도마(‘돔베’)에 썰어 낸 음식' }
+            ],
+            hints: ['‘무레질’은 물질, ‘돔베’는 나무 도마를 뜻해요.', '‘숨비소리’는 해녀들이 서로 안전을 살피는 공동체 신호예요.'],
+            explain: '훌륭해요! 제주 방언을 통해 제주 해녀들의 치열한 <strong>생활 모습</strong>과 따뜻한 <strong>공동체 문화</strong>를 엿볼 수 있어요.'
+          },
+          {
+            id: '3-3', fun: false, tag: '교과 탐구 · 전국 지역 특성 방언', type: 'match',
+            question: '교과서 127쪽 탐구 활동이에요! 각 지역 방언이 생겨난 자연환경·생활 모습 까닭을 연결해 보세요.',
+            pairs: [
+              { left: '🥔 강원 · 감재옹심이', right: '산이 많아 감자 농사가 활발하게 이루어짐' },
+              { left: '🦀 전라 · 뻘', right: '서해안에 갯벌이 넓게 발달함' },
+              { left: '🦈 경상 · 돔배기', right: '동해 상어고기를 소금에 절여 명절 음식으로 먹음' }
+            ],
+            hints: ['‘감재’는 감자, ‘뻘’은 갯벌과 관련 있어요!', '단서 ④번의 ‘다른 지역 방언’을 확인하면 바로 연결할 수 있어요.'],
+            explain: '정확해요! 전국 곳곳의 방언은 그 지역의 <strong>자연환경·농사·바다·음식 문화</strong>와 깊이 연결되어 있답니다.'
+          },
+          {
+            id: '3-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '제주 돌하르방이 지키는 중급 넌센스 암호예요!\n“발이 두 개 달린 소는 무엇일까?” (3글자)',
+            charCount: 3, answers: ['이발소'], placeholder: '3글자 입력',
+            chosung: 'ㅇ ㅂ ㅅ',
+            hints: [
+              'CHOSUNG',
+              '숫자 2(이) + 발 + 소! 머리를 단정하게 깎아 주는 가게 이름과 똑같아요.',
+              '‘이’ + ‘발’ + ‘소’ 3글자를 그대로 입력해 보세요!'
+            ],
+            explain: '하하, 정답은 <strong>이발소(2발 소)</strong>! 생각의 틀을 깨는 기발한 말놀이였죠? 3전시실 열쇠 ‘말’ 획득!'
+          }
+        ]
+      },
+      {
+        id: 4, key: '보', icon: '🎭', name: '4전시실 · 우리말 작품 극장',
+        sub: '「안동 고구마」, 「멋져 부러, 세발자전거!」, ‘부추’ 사전, 교과서 정리',
+        summary: '작품에 방언을 쓰면 현장감·생동감·정겨움이 살아나며, ‘부추’도 지역마다 세오리·정구지·푸추·솔 등 다양하게 불러요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 4 · 「안동 고구마」, 「멋져 부러, 세발자전거!」, 사전 (p.113, 116, 128~138)',
+          title: '방언이 살아 숨 쉬는 동시·동화 & 국립국어원 지역어 사전',
+          html: `
+            <p class="paper-body">
+              <strong>📜 동시 「안동 고구마」(박승우)</strong>: “할매, 내 어떠니껴? / 밭매니껴? 밭매니더 / 점심은 잡샀니껴? <mark>국시</mark> 먹었니더”<br>
+              <strong>🚲 동화 「멋져 부러, 세발자전거!」(김남중 · 전라 방언)</strong>:<br>
+              • “<mark>아야!</mark> 저것이 <mark>뭣이여?</mark>” (=얘야! 저것이 무엇이니?)<br>
+              • “<mark>자장구 바쿠</mark>가 셋이면 세발자장구제.” (=자전거 바퀴가 셋이면 세발자전거지.)<br>
+              • “멋져 부러! 이뻐 부러!” (=멋지다! 예쁘다!) / “못 보던 양반인디 어디서 <mark>오셨으까?</mark>” (=어디서 오셨을까?)<br>
+              <strong>🔎 국립국어원 지역어 사전 ‘부추’</strong>: 제주도(<strong>세○○</strong>) · 경상남도(<strong>정○○</strong>) · 경기도(<strong>푸○</strong>) · 광주광역시(<strong>○</strong>)
+            </p>`
+        },
+        missions: [
+          {
+            id: '4-1', fun: false, tag: '교과 탐구 · 「안동 고구마」', type: 'choice',
+            question: '동시 「안동 고구마」에서 ‘국시’의 뜻과, 이 시에 경상도 안동 방언을 썼을 때의 효과로 가장 알맞은 것은?',
+            options: [
+              '‘국수’를 뜻하며, 할머니와 고구마의 정겨움·현장감·친근함이 생생하게 살아난다.',
+              '‘국자’를 뜻하며, 시의 글자 수를 줄이는 효과만 있다.',
+              '‘국물’을 뜻하며, 읽는 사람이 뜻을 모르게 숨기는 효과가 있다.',
+              '‘국어’를 뜻하며, 표준어보다 딱딱한 느낌을 준다.'
+            ],
+            answer: 0,
+            hints: ['“점심은 잡샀니껴? 국시 먹었니더” — 점심으로 먹는 면 요리예요!', '표준어만으로 바꾸었을 때보다 어떤 정서가 살아나는지 생각해 보세요.'],
+            explain: '정답이에요! <strong>국시=국수</strong>이며, 안동 방언을 쓰면 시의 리듬감과 할머니·고구마의 <strong>정겨운 정서, 현장감</strong>이 훨씬 살아납니다.'
+          },
+          {
+            id: '4-2', fun: false, tag: '교과 탐구 · 「멋져 부러, 세발자전거!」', type: 'match',
+            question: '교과서 135쪽 활동이에요! 「멋져 부러, 세발자전거!」에 나온 전라 지역 방언 문장을 알맞은 표준어로 연결해 보세요.',
+            pairs: [
+              { left: '“아야! 저것이 뭣이여?”', right: '“얘야! 저것이 무엇이니?”' },
+              { left: '“자장구 바쿠가 셋이면 세발자장구제.”', right: '“자전거 바퀴가 셋이면 세발자전거지.”' },
+              { left: '“못 보던 양반인디 어디서 오셨으까?”', right: '“못 보던 양반인데 어디서 오셨을까?”' }
+            ],
+            hints: ['‘아야’는 ‘얘야’, ‘자장구 바쿠’는 ‘자전거 바퀴’를 뜻해요.', '‘~인디’는 ‘~인데’, ‘오셨으까’는 ‘오셨을까’로 옮길 수 있어요!'],
+            explain: '완벽해요! 전라 방언 덕분에 지리산 마을 어르신들의 유쾌한 성격과 이야기의 <strong>생동감</strong>이 생생하게 살아납니다.'
+          },
+          {
+            id: '4-3', fun: false, tag: '교과 탐구 · ‘부추’ 지역어 사전', type: 'match',
+            question: '국립국어원 지역어 사전으로 조사한 ‘부추’의 지역별 방언이에요! 지역과 방언을 알맞게 연결해 보세요.',
+            pairs: [
+              { left: '🍊 제주도', right: '세오리' },
+              { left: '🌊 경상남도', right: '정구지' },
+              { left: '🏙️ 경기도', right: '푸추' },
+              { left: '🌾 광주광역시', right: '솔' }
+            ],
+            hints: ['단서 노트의 첫 글자 힌트를 보세요! 제주(세○○), 경남(정○○), 경기(푸○), 광주(1글자)!', '제주도=세오리, 경상남도=정구지, 경기도=푸추, 광주광역시=솔 이에요.'],
+            explain: '멋져요! 교과서 116쪽 친구들도 경남 창원에서는 부추를 <strong>정구지</strong>라고 부른다고 이야기했죠? 지역마다 이름이 참 다채로워요!'
+          },
+          {
+            id: '4-4', fun: false, tag: '교과 탐구 · 교과서 p.138 개념 점검', type: 'choice',
+            question: '교과서 138쪽 마무리 문제예요!\n표준어와 방언에 대해 <u>잘못</u> 설명한 친구는 누구일까요?',
+            options: [
+              '민준: “방언은 특정 지역에서만 사용하기 때문에 표준어가 될 수 없어.”',
+              '서연: “방언은 지리적 특성 등이 언어에 나타난 현상이라고 할 수 있어.”',
+              '지호: “방언에는 그 지역의 자연환경이나 생활 모습이 반영되어 있어.”',
+              '하은: “지역마다 말이 다르면 의사소통이 어려울 수 있어서 표준어를 정했어.”'
+            ],
+            answer: 0,
+            hints: ['1전시실에서 배운 경상 방언 ‘멍게’의 사례를 떠올려 보세요!', '방언이 표준어보다 널리 쓰이면 어떻게 되었나요?'],
+            explain: '정확하게 찾아냈어요! <strong>‘멍게’</strong>처럼 원래 방언이던 말도 널리 쓰이면 <strong>표준어로 선정</strong>될 수 있으므로 민준이의 설명은 틀렸답니다.'
+          }
+        ]
+      },
+      {
+        id: 5, key: '물', icon: '👑', name: '5전시실 · 어린 왕자의 서재',
+        sub: '지역별 「어린 왕자」, 방언의 가치 총정리, 마지막 중급 넌센스',
+        summary: '표준어와 방언 모두 소중한 우리말 자산! 방언은 자연환경·생활 모습·우리말의 옛 모습을 지키는 보물이에요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 5 · 전국 방언 「어린 왕자」 & 방언의 가치',
+          title: '전국 사투리로 읽는 「어린 왕자」 책장',
+          html: `
+            <p class="paper-body">
+              • <strong>경상도</strong>: <mark>애린왕자</mark> (“내는 이래가 애린 왕자를 알았따.”)<br>
+              • <strong>전라도</strong>: <mark>에린왕자</mark> (“이릏게 내가 에린 왕자를 알:게 된 거여.”)<br>
+              • <strong>강원도</strong>: <mark>언나왕자</mark> (‘언나’=어린아이)<br>
+              • <strong>충청도</strong>: <mark>어린왕자</mark> (“코끼리를 생킨 보아배얌~ 사랑해유!”)<br>
+              • <strong>제주도</strong>: <mark>족은왕자 / 두린왕자</mark> (‘족은’=작은, ‘두린’=어린)<br>
+              <strong>💎 방언의 가치</strong>: 지역의 <strong>자연환경·생활 모습</strong> 반영 · 따뜻한 <strong>정과 친근함</strong> 형성 · 우리말의 <strong>옛 모습</strong>과 사라져가는 <strong>언어 문화 자산</strong> 보존!
+            </p>`
+        },
+        missions: [
+          {
+            id: '5-1', fun: false, tag: '교과 탐구 · 어린 왕자 책장', type: 'match',
+            question: '어린 왕자 서재의 책들이 섞였어요! 각 지역과 「어린 왕자」 방언 제목을 연결해 주세요.',
+            pairs: [
+              { left: '경상도', right: '애린왕자' },
+              { left: '전라도', right: '에린왕자' },
+              { left: '강원도', right: '언나왕자' },
+              { left: '제주도', right: '족은왕자 / 두린왕자' }
+            ],
+            hints: ['경상도는 ‘애’, 전라도는 ‘에’로 시작해요!', '강원도는 ‘언나왕자’, 제주도는 ‘족은왕자 / 두린왕자’예요.'],
+            explain: '정답이에요! 같은 이야기도 각 지역의 방언으로 읽으면 그 지역 특유의 정서와 매력을 생생하게 느낄 수 있어요.'
+          },
+          {
+            id: '5-2', fun: false, tag: '교과 탐구 · 방언을 대하는 태도', type: 'choice',
+            question: '방언을 대하는 올바른 태도로 <u>알맞지 않은</u> 것은 무엇일까요?',
+            options: [
+              '방언은 잘못되고 촌스러운 말이므로 앞으로 모두 없애야 한다.',
+              '상황과 대상에 따라 표준어와 방언을 알맞게 선택하여 사용한다.',
+              '방언을 통해 여러 지역의 역사와 생활 문화를 존중하고 이해한다.',
+              '표준어와 방언 모두 소중한 우리말 자산으로 여기고 가꾼다.'
+            ],
+            answer: 0,
+            hints: ['틀린 설명(알맞지 않은 태도)을 고르는 문제예요.', '방언은 희화화하거나 없애야 할 대상이 절대 아니에요!'],
+            explain: '정확해요! 방언은 틀린 말이 아니라 <strong>표준어와 함께 소중히 지키고 존중해야 할 우리말 문화 자산</strong>입니다.'
+          },
+          {
+            id: '5-3', fun: false, tag: '교과 탐구 · 방언의 가치 총정리', type: 'choice',
+            question: '빈칸 ①~④에 들어갈 말이 순서대로 바르게 짝지어진 것을 고르세요.\n\n“방언은 지역의 ( ① )과 ( ② )이 담겨 있으며,\n우리말의 ( ③ )과 역사의 흔적을 간직한 소중한 ( ④ )입니다.”',
+            options: [
+              '① 자연환경  ② 생활 모습  ③ 옛 모습  ④ 언어 문화 자산',
+              '① 날씨 예보  ② 건물 높이  ③ 미래 모습  ④ 비밀 암호',
+              '① 교통수단  ② 시험 점수  ③ 외국어  ④ 유행어',
+              '① 인구 수  ② 지도 크기  ③ 신조어  ④ 맞춤법 오류'
+            ],
+            answer: 0,
+            hints: ['제주 곶자왈은 ‘자연환경’, 해녀 무레질은 ‘생활 모습’이었죠!', '단서 노트의 ‘💎 방언의 가치’를 확인해 보세요.'],
+            explain: '완벽한 총정리예요! 학습지 활동 4의 빈칸에도 꼭 함께 정리해 두세요.'
+          },
+          {
+            id: '5-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '5전시실 마지막 황금 열쇠를 지키는 중급 넌센스 자물쇠!\n“전화기로 지은 세계적인 고대 유적지는?” (4글자)',
+            charCount: 4, answers: ['콜로세움'], placeholder: '4글자 입력',
+            chosung: 'ㅋ ㄹ ㅅ ㅇ',
+            hints: [
+              'CHOSUNG',
+              '영어로 전화 걸기를 ‘콜(Call)’이라고 하죠? ‘콜로 세운’ 이탈리아 로마의 원형 경기장 이름이에요!',
+              '로마의 유명한 고대 원형 경기장, ‘콜로○○’ 4글자를 적어 보세요!'
+            ],
+            explain: '우와, 정답은 <strong>콜로세움(Call로 세움)</strong>! 5번째 황금 열쇠 글자 ‘물’까지 모두 모았습니다!'
+          }
+        ]
+      }
+    ]
+  },
+
+  /* =========================================================
+     UNIT 2: 시간 표현 (5-1 국어 2단원 소단원 1 보완)
+  ========================================================= */
+  time: {
+    id: 'time',
+    code: '단원 2 · 5-1 국어 보완',
+    shortName: '시간 표현',
+    title: '고장 난 타임머신 시계탑을 고쳐라!',
+    place: '🕰️ 우리말 시간연구소',
+    icon: '⏳',
+    cardClass: 'u-time',
+    desc: '우리말 시간연구소의 타임머신 시계탑이 고장 나 과거·현재·미래가 뒤섞였어요! 교과서 단서와 중급 넌센스로 시계탑을 수리하세요.',
+    briefFrom: '🕰️ 시간연구소 박사',
+    briefMsg1: '큰일이에요! 타임머신 시계탑의 톱니바퀴가 엇갈리면서 <strong>과거·현재·미래의 시간 표현</strong>이 모두 뒤죽박죽 섞여 버렸어요!',
+    briefMsg2: '5개 시간 구역의 교과서 단서를 스스로 탐구하며 오류를 고치고, <strong>시간 열쇠 글자 5개</strong>를 모아 타임머신 코어를 복구해 주세요!',
+    vaultTitle: '⏱️ 타임머신 시계탑 중앙 코어 잠금장치',
+    vaultHint: '과거·현재·미래를 바르게 잇는 5글자: ___ ___ ___!',
+    finalAnswer: ['시', '간', '의', '비', '밀'],
+    finalDecoys: ['초', '별', '꿈'],
+    summaryHTML: `
+      ✅ <strong>과거(-았-/-었-)</strong>, <strong>현재(-는-/-ㄴ-)</strong>, <strong>미래(-(으)ㄹ 것 / -겠-)</strong> 어미와 <strong>아까·지금·이따·곧</strong> 같은 시간 낱말로 시점을 표현해요.<br>
+      ✅ 7일 날짜: <strong>그끄저께 - 그저께 - 어제 - 오늘 - 내일 - 모레 - 글피</strong> / <strong>‘이듬해’</strong>는 과거·미래 모두, <strong>‘올해’</strong>는 과거·현재·미래 모두에 쓰여요.<br>
+      ✅ 순우리말 날짜: <strong>하루·이틀·사흘(3일)·나흘(4일)·닷새·엿새·이레·여드레·아흐레·열흘</strong>! 문장의 시간 표현을 알맞게 고쳐 쓰는 힘까지 완성했어요!`,
+    rooms: [
+      {
+        id: 1, key: '시', icon: '⚙️', name: '1구역 · 어간·어미 정비실',
+        sub: '어간과 어미, 과거·현재·미래 어미, 동사 변화(‘날다→난다’), 중급 넌센스',
+        summary: '과거는 -았-/-었-, 현재는 -는-/-ㄴ-, 미래는 -(으)ㄹ 것/-겠-! ‘날다’의 현재형은 ㄹ이 빠져 ‘난다’가 돼요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 1 · 어간·어미와 시제 표현 (교과서 p.76 & 학습지 1쪽)',
+          title: '낱말에서 잘 변하지 않는 ‘어간’ + 바뀌는 ‘어미’',
+          html: `
+            <p class="paper-body">
+              예) <strong>먹다 = 먹-(어간) + -다(어미)</strong>처럼 어간 뒤에 알맞은 어미를 붙여 시간을 나타내요!
+            </p>
+            <table class="paper-table">
+              <tr><th>구분</th><th>과거 (이미 지난 일)</th><th>현재 (지금 일어나는 일)</th><th>미래 (앞으로 일어날 일)</th></tr>
+              <tr><td><strong>핵심 어미</strong></td><td><mark>-았- / -었-</mark></td><td><mark>-는- / -ㄴ-</mark></td><td><mark>-(으)ㄹ 것 / -겠-</mark></td></tr>
+              <tr><td>먹다 / 가다</td><td>먹<strong>었</strong>다 / <strong>갔</strong>다</td><td>먹<strong>는</strong>다 / 간다(가+<strong>ㄴ</strong>+다)</td><td>먹<strong>을 것이다</strong> / 갈 <strong>것이다</strong></td></tr>
+              <tr><td>앉다 / 읽다</td><td>앉<strong>았</strong>다 / 읽<strong>었</strong>다</td><td>앉<strong>는</strong>다 / 읽<strong>는</strong>다</td><td>앉<strong>을 것이다</strong> / 읽<strong>을 것이다</strong></td></tr>
+              <tr><td>★ 날다</td><td>날<strong>았</strong>다</td><td><strong>난다</strong> (ㄹ 탈락 주의!)</td><td>날 <strong>것이다</strong></td></tr>
+            </table>`
+        },
+        missions: [
+          {
+            id: '1-1', fun: false, tag: '교과 탐구 · 시제 어미 발견', type: 'choice',
+            question: '어간·어미 정비 표를 살펴보았나요?\n과거·현재·미래를 나타내는 핵심 어미가 바르게 짝지어진 것을 고르세요.',
+            options: [
+              '과거: -았-/-었-  |  현재: -는-/-ㄴ-  |  미래: -(으)ㄹ 것, -겠-',
+              '과거: -는-/-ㄴ-  |  현재: -았-/-었-  |  미래: -(으)ㄹ 것, -겠-',
+              '과거: -(으)ㄹ 것  |  현재: -겠-  |  미래: -았-/-었-',
+              '과거: -었-  |  현재: -겠-  |  미래: -는-/-ㄴ-'
+            ],
+            answer: 0,
+            hints: ['‘돌보았다’의 -았-은 과거, ‘내려놓는다’의 -는-은 현재예요!', '‘시작할 것이다’, ‘노력하겠다’는 미래를 나타내요.'],
+            explain: '정답이에요! <strong>과거(-았-/-었-) · 현재(-는-/-ㄴ-) · 미래(-(으)ㄹ 것, -겠-)</strong>를 이해하면 어떤 문장의 시간도 금방 찾을 수 있어요.'
+          },
+          {
+            id: '1-2', fun: false, tag: '교과 탐구 · 동사 시제 변화', type: 'match',
+            question: '학습지 1쪽의 동사 변화 표예요! 각 동사 표현이 어느 시간을 나타내는지 알맞게 연결해 보세요.',
+            pairs: [
+              { left: '먹었다 / 앉았다', right: '과거형 (-았-/-었-)' },
+              { left: '간다 / 읽는다', right: '현재형 (-는-/-ㄴ-)' },
+              { left: '앉을 것이다 / 갈 것이다', right: '미래형 (-(으)ㄹ 것이다)' }
+            ],
+            hints: ['‘먹었다·앉았다’는 이미 지나간 일(과거)이에요.', '‘간다·읽는다’는 지금 일어나는 일(현재), ‘~을 것이다’는 앞으로 일어날 일(미래)이에요!'],
+            explain: '정확해요! 어간에 어떤 어미가 붙느냐에 따라 문장의 시간이 과거·현재·미래로 달라진답니다.'
+          },
+          {
+            id: '1-3', fun: false, tag: '교과 탐구 · ㄹ 탈락 주의!', type: 'choice',
+            question: '학습지 표에서 가장 헷갈리기 쉬운 동사 ‘날다’예요!\n“새가 지금 하늘을 ( ? )”의 빈칸에 들어갈 ‘날다’의 바른 현재형은?',
+            options: [
+              '난다',
+              '날는다',
+              '날았다',
+              '날 것이다'
+            ],
+            answer: 0,
+            hints: ['‘날-’ 뒤에 현재 어미 ‘-ㄴ-’이 만나면 받침 ‘ㄹ’이 자연스럽게 빠져요!', '우리가 일상에서 “새가 하늘을 ___”라고 자연스럽게 소리 내어 읽어 보세요.'],
+            explain: '정답은 <strong>‘난다’</strong>! ‘날다’처럼 ㄹ 받침 어간에 ‘-ㄴ-’이 붙으면 ㄹ이 탈락해 ‘날는다’가 아니라 <strong>‘난다’</strong>가 돼요.'
+          },
+          {
+            id: '1-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '1구역 시계 톱니바퀴를 여는 중급 넌센스 암호!\n“사람의 몸무게가 가장 많이 나갈 때는 언제일까?” (3글자, 띄어쓰기 없이)',
+            charCount: 3, answers: ['철들때'], placeholder: '3글자 입력',
+            chosung: 'ㅊ ㄷ ㄸ',
+            hints: [
+              'CHOSUNG',
+              '무거운 쇠붙이인 ‘철’을 손에 들었을 때! 어른스러워졌다는 뜻의 우리말 관용 표현과 같아요.',
+              '어른스러워질 때를 ‘철이 든다’고 하죠? ‘철들○’ 3글자로 입력해 보세요!'
+            ],
+            explain: '하하, 정답은 <strong>철들때</strong>(무거운 쇠 ‘철’을 들었으니까요)! 첫 번째 시간 열쇠 글자 ‘시’를 얻었어요!'
+          }
+        ]
+      },
+      {
+        id: 2, key: '간', icon: '🦅', name: '2구역 · 물수리 비행 관제실',
+        sub: '「물고기를 향해 멀리 넓게」 시제 분류, 어미 분석, 시간 부사, 중급 넌센스',
+        summary: '문장 속 어미뿐만 아니라 아까(과거)·지금(현재)·이따/곧/금방(미래) 같은 시간 낱말로도 시점을 표현해요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 2 · 「물고기를 향해 멀리 넓게」 & 시간 낱말 (p.74~78)',
+          title: '스코틀랜드에서 아프리카까지 날아온 물수리의 시간 여행',
+          html: `
+            <p class="paper-body">
+              • <em>“물수리는 물속에 발을 넣어 물고기를 움켜쥐고 하늘로 <mark>날아오른다</mark>.”</em> (현재)<br>
+              • <em>“이 물수리는 스코틀랜드로부터 온 힘을 다해 <mark>날아왔다</mark>. 새끼들은 8월까지 물고기 잡는 법을 <mark>배웠다</mark>.”</em> (과거)<br>
+              • <em>“이듬해 4월쯤이면 짝을 <mark>찾을 것이다</mark>. 그들은 둥지를 만들고 새로운 가정을 <mark>꾸밀 것이다</mark>.”</em> (미래)<br>
+              <strong>⏰ 시간을 나타내는 낱말 (p.78)</strong>: <mark>아까</mark>(조금 전에 · 과거) · <mark>지금</mark>(현재) · <mark>이따 / 이따가</mark>(조금 지난 뒤에 · 미래) · <mark>곧 / 금방</mark>(미래·문맥에 따라 다양!)
+            </p>`
+        },
+        missions: [
+          {
+            id: '2-1', fun: false, tag: '교과 탐구 · 물수리 문장 시제 분류', type: 'classify3',
+            labels: ['과거', '현재', '미래'],
+            question: '교과서 77쪽과 학습지 1번 활동이에요!\n물수리 이야기 속 4개의 문장이 과거·현재·미래 중 무엇을 나타내는지 분류해 보세요.',
+            items: [
+              { text: '① 물수리는 물고기를 움켜쥐고 하늘로 날아오른다.', answer: 1 },
+              { text: '② 이 물수리는 스코틀랜드로부터 온 힘을 다해 날아왔다.', answer: 0 },
+              { text: '③ 새끼들은 8월까지 물고기 잡는 법을 배웠다.', answer: 0 },
+              { text: '④ 그들은 둥지를 만들고 새로운 가정을 꾸밀 것이다.', answer: 2 }
+            ],
+            hints: ['문장 끝의 서술어(날아오른다 / 날아왔다 / 배웠다 / 꾸밀 것이다)를 살펴보세요!', '-ㄴ다(현재), -았-/-었-(과거), -(으)ㄹ 것이다(미래) 규칙을 적용해 보세요.'],
+            explain: '완벽해요! 서술어에 숨은 시제 어미를 살피면 이야기가 어느 시간대에 일어나는지 한눈에 구분할 수 있어요.'
+          },
+          {
+            id: '2-2', fun: false, tag: '교과 탐구 · 교과서 p.77 어미 분석', type: 'choice',
+            question: '교과서 77쪽 말풍선 빈칸 문제예요!\n“‘배웠다’는 ‘배우-’에 ( ? )을(를) 써서 과거를 나타냈어.” 빈칸에 들어갈 어미는?',
+            options: [
+              '-었-',
+              '-는-',
+              '-ㄴ-',
+              '-(으)ㄹ 것'
+            ],
+            answer: 0,
+            hints: ['‘배우-’ + ‘-었-’ + ‘-다’가 줄어들어 ‘배웠다’가 되었어요!', '과거를 나타내는 어미 ‘-았-/-었-’ 중에서 찾아 보세요.'],
+            explain: '정답은 <strong>‘-었-’</strong>! ‘배우- + -었- + -다 → 배웠다’처럼 ‘ㅜ’와 ‘ㅓ’가 만나 ‘ㅝ’로 자연스럽게 줄어들었답니다.'
+          },
+          {
+            id: '2-3', fun: false, tag: '교과 탐구 · 시간 부사 연결', type: 'match',
+            question: '교과서 78쪽과 학습지 2번 활동이에요!\n문장의 빈칸에 가장 알맞은 시간 표현 낱말을 연결해 보세요.',
+            pairs: [
+              { left: '나는 (  ) 맛있는 빵을 먹었다.', right: '아까 (과거)' },
+              { left: '재윤이는 (  ) 도훈이 옆에서 책을 읽는다.', right: '지금 (현재)' },
+              { left: '승혜는 (  ) 집으로 갈 것이다.', right: '이따 / 이따가 (미래)' },
+              { left: '봄이 되었으니 (  ) 예쁜 꽃이 필 것이다.', right: '곧 / 금방 (가까운 미래)' }
+            ],
+            hints: ['‘먹었다(과거)’에는 아까, ‘읽는다(현재)’에는 지금이 어울려요!', '‘갈 것이다’에는 이따(이따가), ‘봄이 되었으니 필 것이다’에는 곧/금방이 딱 맞아요.'],
+            explain: '훌륭해요! 문장의 서술어 시제와 시간을 나타내는 낱말(시간 부사)이 서로 호응해야 자연스러운 문장이 됩니다.'
+          },
+          {
+            id: '2-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '관제실 잠금장치에 걸린 시간 표현 중급 넌센스!\n“방금 전까지 울다가 지금은 그친 사람을 5글자로 줄이면?” (띄어쓰기 없이)',
+            charCount: 5, answers: ['아까운사람'], placeholder: '5글자 입력',
+            chosung: 'ㅇ ㄲ ㅇ ㅅ ㄹ',
+            hints: [
+              'CHOSUNG',
+              '과거 시간 표현 ‘아까’ + 울었다(‘운’) + ‘사람’! 어딘가 아쉽고 안타깝다는 말과 소리가 똑같아요.',
+              '‘아까’ + ‘운’ + ‘사람’을 붙여 5글자로 입력해 보세요!'
+            ],
+            explain: '대박 기발하죠?! 정답은 <strong>아까운사람(아까 운 사람)</strong>! 과거 표현 ‘아까’까지 복습하며 2구역 열쇠 ‘간’ 획득!'
+          }
+        ]
+      },
+      {
+        id: 3, key: '의', icon: '📅', name: '3구역 · 7일 달력 & 이듬해 연구실',
+        sub: '그끄저께~글피 7일 날짜, 문맥 추론, ‘이듬해·올해’의 비밀, 중급 넌센스',
+        summary: '그끄저께-그저께-어제-오늘-내일-모레-글피! ‘이듬해’는 과거·미래 모두, ‘올해’는 과거·현재·미래 모두에 쓸 수 있어요.',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 3 · 7일 날짜 표현 & 이듬해·올해 (교과서 p.79 & 학습지 3번)',
+          title: '오늘을 기준으로 앞뒤 3일을 부르는 우리말',
+          html: `
+            <table class="paper-table">
+              <tr><th>3일 전</th><th>2일 전</th><th>1일 전</th><th style="background:#fef3c7;">기준</th><th>1일 후</th><th>2일 후</th><th>3일 후</th></tr>
+              <tr><td><mark>그끄저께</mark></td><td><mark>그저께</mark></td><td>어제</td><td style="background:#fef3c7;"><strong>오늘</strong></td><td>내일</td><td><mark>모레</mark></td><td><mark>글피</mark></td></tr>
+            </table>
+            <p class="paper-body" style="margin-top:8px;">
+              • <strong>이듬해</strong>: ‘어떤 해의 바로 다음에 오는 해’ → <mark>과거와 미래에 모두</mark> 쓸 수 있어요! (예: 재작년의 이듬해인 작년 / 내년의 그 이듬해)<br>
+              • <strong>올해</strong>: ‘지금 지나가고 있는 이번 해’ → <mark>과거, 현재, 미래에 모두</mark> 쓸 수 있어요!
+            </p>`
+        },
+        missions: [
+          {
+            id: '3-1', fun: false, tag: '교과 탐구 · 7일 날짜 달력', type: 'match',
+            question: '학습지 3번과 교과서 79쪽 달력이에요! 오늘을 기준으로 4개의 날짜 표현을 바르게 연결해 보세요.',
+            pairs: [
+              { left: '◀ 3일 전', right: '그끄저께' },
+              { left: '◀ 2일 전', right: '그저께' },
+              { left: '▶ 2일 후', right: '모레' },
+              { left: '▶ 3일 후', right: '글피' }
+            ],
+            hints: ['‘그저께’보다 하루 더 앞인 3일 전은 ‘그끄저께’예요!', '내일 다음(2일 후)은 ‘모레’, 그 다음(3일 후)은 ‘글피’랍니다.'],
+            explain: '정확해요! <strong>그끄저께(3일 전) - 그저께(2일 전) - 어제 - 오늘 - 내일 - 모레(2일 후) - 글피(3일 후)</strong> 순서를 꼭 기억해 두세요!'
+          },
+          {
+            id: '3-2', fun: false, tag: '교과 탐구 · 교과서 p.79 문맥 추론', type: 'match',
+            question: '교과서 79쪽 (1)번 문제예요! 문맥을 차근차근 계산해서 빈칸에 들어갈 날짜 표현을 연결해 보세요.',
+            pairs: [
+              { left: '오늘 예정된 가족여행이 하루 미뤄져 (  ) 가게 되었다.', right: '내일' },
+              { left: '그저께 도서관에서 책을 빌렸는데, 하루 만인 (  ) 다 읽었어.', right: '어제' },
+              { left: '오늘 받은 안내장을 보니 이틀 뒤인 (  ) 전시회가 열린대.', right: '모레' }
+            ],
+            hints: ['오늘 + 1일 = 내일 / 그저께(2일 전) + 1일 = 어제(1일 전)!', '오늘 + 이틀(2일) 뒤 = 모레예요!'],
+            explain: '계산 완벽! 날짜 표현은 기준이 되는 날(오늘·그저께 등)에서 며칠 전후인지 따져 보면 정확하게 찾을 수 있어요.'
+          },
+          {
+            id: '3-3', fun: false, tag: '교과 탐구 · ‘이듬해’와 ‘올해’의 비밀', type: 'choice',
+            question: '교과서 79쪽에서 꼭 알아야 할 ‘이듬해’와 ‘올해’의 쓰임에 대한 바른 설명은 무엇일까요?',
+            options: [
+              '‘이듬해’는 과거와 미래에 모두 쓸 수 있고, ‘올해’는 과거·현재·미래에 모두 쓸 수 있다.',
+              '‘이듬해’는 오직 미래에만 쓸 수 있고, ‘올해’는 오직 현재에만 쓸 수 있다.',
+              '‘이듬해’는 10년 뒤를 뜻하고, ‘올해’는 작년과 같은 뜻이다.',
+              '‘이듬해’와 ‘올해’는 모두 과거를 나타내는 말에만 쓴다.'
+            ],
+            answer: 0,
+            hints: ['“재작년에 나무를 심고 이듬해인 작년에 열매가 맺혔다”에서는 과거, “내년의 그 이듬해에는~”에서는 미래로 쓰였어요!', '‘올해’도 “올해 1월에 다녀왔다(과거) / 지금 읽는다(현재) / 올해 12월에 갈 것이다(미래)” 모두 가능해요!'],
+            explain: '정확해요! <strong>‘이듬해’</strong>는 어떤 해의 바로 다음 해라서 <strong>과거·미래 모두</strong>에 쓰이고, <strong>‘올해’</strong>는 지금 지나가는 해라서 <strong>과거·현재·미래 모두</strong>에 쓸 수 있답니다.'
+          },
+          {
+            id: '3-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '달력 연구실의 시간 테마 중급 넌센스 암호!\n“할아버지가 시간이 가는 걸 막고 싶을 때 외치는 세계적인 폭포 이름은?” (5글자)',
+            charCount: 5, answers: ['나이아가라'], placeholder: '5글자 입력',
+            chosung: 'ㄴ ㅇ ㅇ ㄱ ㄹ',
+            hints: [
+              'CHOSUNG',
+              '시간이 흐르면서 나이를 먹는 게 싫어서 “나이야, 가라!”라고 외치는 소리와 똑같은 세계 3대 폭포예요!',
+              '북아메리카의 아주 유명한 폭포, ‘나이아○○’ 5글자를 입력해 보세요!'
+            ],
+            explain: '센스 만점! 정답은 <strong>나이아가라(“나이야 가라!”)</strong>! 3구역 열쇠 글자 ‘의’를 획득했습니다!'
+          }
+        ]
+      },
+      {
+        id: 4, key: '비', icon: '📆', name: '4구역 · 순우리말 날짜 금고',
+        sub: '하루~열흘 순우리말 날짜 세기, 사흘·나흘 오해 바로잡기, 교과서 p.104 정리',
+        summary: '1일 하루·2일 이틀·3일 사흘·4일 나흘·5일 닷새·6일 엿새·7일 이레·8일 여드레·9일 아흐레·10일 열흘!',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 4 · 순우리말 날짜 세기 (교과서 p.80, 104 & 학습지 4번)',
+          title: '“사흘이면 3일인가, 4일인가?” — 기간을 세는 순우리말',
+          html: `
+            <table class="paper-table">
+              <tr><th>1일</th><th>2일</th><th>3일</th><th>4일</th><th>5일</th></tr>
+              <tr><td>하루</td><td><mark>이틀</mark></td><td><mark>사흘</mark></td><td><mark>나흘</mark></td><td><mark>닷새</mark></td></tr>
+              <tr><th>6일</th><th>7일</th><th>8일</th><th>9일</th><th>10일</th></tr>
+              <tr><td><mark>엿새</mark></td><td><mark>이레</mark></td><td><mark>여드레</mark></td><td><mark>아흐레</mark></td><td><mark>열흘</mark></td></tr>
+            </table>
+            <p class="paper-body" style="margin-top:7px;">
+              ★ 주의: ‘사흘’은 4일이 아니라 <strong>3일</strong>, ‘나흘’이 <strong>4일</strong>이에요! 그리고 ‘이틀’을 ‘2틀’로 잘못 쓰지 않도록 주의해요!
+            </p>`
+        },
+        missions: [
+          {
+            id: '4-1', fun: false, tag: '교과 탐구 · 사흘·나흘 바로잡기', type: 'choice',
+            question: '일상에서 자주 헷갈리는 순우리말 날짜 세기예요!\n기간과 순우리말이 모두 바르게 짝지어진 것을 고르세요.',
+            options: [
+              '사흘 = 3일  |  나흘 = 4일  |  닷새 = 5일',
+              '사흘 = 4일  |  나흘 = 3일  |  닷새 = 5일',
+              '이틀 = 3일  |  사흘 = 4일  |  엿새 = 5일',
+              '사흘 = 3일  |  나흘 = 5일  |  열흘 = 9일'
+            ],
+            answer: 0,
+            hints: ['‘사(4)’ 발음 때문에 헷갈리지만, ‘사흘’은 세(3) 날을 뜻해요!', '하루(1)-이틀(2)-사흘(3)-나흘(4)-닷새(5) 순서예요.'],
+            explain: '정확해요! <strong>사흘=3일, 나흘=4일, 닷새=5일</strong>! 이제 뉴스나 안내문에서 ‘사흘 연휴’를 봐도 절대 헷갈리지 않겠죠?'
+          },
+          {
+            id: '4-2', fun: false, tag: '교과 탐구 · 6일~9일 순우리말', type: 'match',
+            question: '6일부터 9일까지의 순우리말 날짜 세기를 알맞게 연결해 보세요! (10일은 ‘열흘’이에요)',
+            pairs: [
+              { left: '6일', right: '엿새' },
+              { left: '7일', right: '이레' },
+              { left: '8일', right: '여드레' },
+              { left: '9일', right: '아흐레' }
+            ],
+            hints: ['여섯→엿새, 일곱→이레, 여덟→여드레, 아홉→아흐레처럼 우리말 숫자 소리와 닮아 있어요!', '단서 표의 아래쪽 줄을 확인해 보세요.'],
+            explain: '대단해요! <strong>엿새(6일) · 이레(7일) · 여드레(8일) · 아흐레(9일) · 열흘(10일)</strong>까지 10일 순우리말을 모두 마스터했어요!'
+          },
+          {
+            id: '4-3', fun: false, tag: '교과 탐구 · 교과서 p.104 적용', type: 'input',
+            question: '교과서 104쪽 정리하기 문제예요!\n“우리 학교는 내일, 모레, 글피 (  ) 동안 독서 주간 행사를 실시할 것이다.”\n빈칸에 알맞은 순우리말 날짜 표현은? (2글자)',
+            charCount: 2, answers: ['사흘'], placeholder: '2글자 입력',
+            hints: ['내일(1), 모레(2), 글피(3) — 모두 며칠 동안인가요?', '3일을 뜻하는 순우리말 2글자! 초성 힌트: ㅅ ㅎ'],
+            explain: '정답은 <strong>사흘</strong>! 내일·모레·글피는 모두 3일이므로 순우리말 기간 표현 ‘사흘’이 꼭 들어맞습니다.'
+          },
+          {
+            id: '4-4', fun: false, tag: '교과 탐구 · 교과서 p.104 빈칸 추론', type: 'choice',
+            question: '교과서 104쪽 두 문장의 빈칸 ①, ②에 알맞은 말이 순서대로 짝지어진 것은?\n\n• 나는 ( ① ) 문방구에서 풀을 샀는데, 바로 다음 날인 어제 다 써 버렸다.\n• 우리는 ( ② )에 과학 실험을 했고, 이번 주에는 결과를 보고서로 써야 한다.',
+            options: [
+              '① 그저께   ② 지난주',
+              '① 모레   ② 다음 주',
+              '① 글피   ② 지난주',
+              '① 오늘   ② 다음 주'
+            ],
+            answer: 0,
+            hints: ['‘바로 다음 날이 어제’라면 ①은 어제보다 하루 앞인 2일 전이에요!', '‘이번 주’에 보고서를 쓰기 전에 실험을 끝냈으니 ②는 과거의 주(지난주)예요.'],
+            explain: '정확해요! 어제의 전날은 <strong>그저께</strong>, 이번 주보다 앞선 주는 <strong>지난주</strong>랍니다. 4구역 열쇠 ‘비’ 획득!'
+          }
+        ]
+      },
+      {
+        id: 5, key: '밀', icon: '🌍', name: '5구역 · 지구 지킴이 & 오류 수리실',
+        sub: '「지구를 위한 특별한 하루」, 시제 변환, 잘못된 시간 표현 고치기, 중급 넌센스',
+        summary: '글을 쓸 때 시간 낱말(지난주·내년 등)과 서술어 어미(-었-/-는-/-(으)ㄹ 것)가 알맞게 호응하도록 점검해야 해요!',
+        exhibit: {
+          tag: '📖 교과서 핵심 단서 5 · 「지구를 위한 특별한 하루」 & 시제 수리 (p.81~83, 104, 지도서 p.127)',
+          title: '과거의 깨달음 → 현재의 실천 → 미래의 다짐',
+          html: `
+            <p class="paper-body">
+              • <strong>과거</strong>: “<mark>예전에는</mark> 환경 보호가 어렵다고 <mark>생각했다</mark>. 하지만 꼭 필요한 일임을 <mark>깨달았다</mark>.”<br>
+              • <strong>현재</strong>: “<mark>요즘</mark> 나는 급식을 남기지 않고 종이를 아껴 쓰며 환경 보호를 <mark>실천한다</mark>.”<br>
+              • <strong>미래</strong>: “<mark>앞으로도</mark> 지구를 지키는 활동에 꾸준히 <mark>참여할 것이다</mark>. 더 많은 사람이 함께하도록 <mark>노력하겠다</mark>.”<br>
+              <strong>🔧 시제 오류 점검 법칙</strong>: ‘지난주·어렸을 때·작년’처럼 <strong>과거</strong> 말에는 <strong>-았-/-었-</strong>, ‘내년·앞으로’처럼 <strong>미래</strong> 말에는 <strong>-(으)ㄹ 것이다/-겠다</strong>가 어울려야 해요!
+            </p>`
+        },
+        missions: [
+          {
+            id: '5-1', fun: false, tag: '교과 탐구 · 글 속 시간 표현 분류', type: 'classify3',
+            labels: ['과거', '현재', '미래'],
+            question: '「지구를 위한 특별한 하루」와 푸른초 방송부 안내문이에요!\n4개의 문장이 과거·현재·미래 중 무엇을 나타내는지 분류해 보세요.',
+            items: [
+              { text: '① 예전에는 어렵다고 생각했지만 꼭 필요한 일임을 깨달았다.', answer: 0 },
+              { text: '② 요즘 나는 종이를 아껴 쓰며 환경 보호를 실천한다.', answer: 1 },
+              { text: '③ 앞으로도 지구를 지키는 활동에 꾸준히 참여할 것이다.', answer: 2 },
+              { text: '④ 내일은 오후 두 시에 강당에서 다양한 공연이 펼쳐질 것입니다.', answer: 2 }
+            ],
+            hints: ['예전에는·깨달았다(과거), 요즘·실천한다(현재)!', '앞으로도·참여할 것이다 / 내일은·펼쳐질 것입니다는 모두 미래예요.'],
+            explain: '정확해요! 하나의 글 안에서도 과거의 경험, 현재의 실천, 미래의 다짐을 알맞은 시간 표현으로 자연스럽게 이어 쓸 수 있어요.'
+          },
+          {
+            id: '5-2', fun: false, tag: '교과 탐구 · 문장 시제 바꾸기', type: 'choice',
+            question: '교과서 83쪽과 학습지 5번 문제예요!\n과거 문장 “나는 아까 친구들과 함께 환경 보호에 대한 책을 읽었다.”를 <strong>미래</strong> 표현으로 가장 바르게 바꾼 것은?',
+            options: [
+              '나는 내일 친구들과 함께 환경 보호에 대한 책을 읽을 것이다.',
+              '나는 지금 친구들과 함께 환경 보호에 대한 책을 읽는다.',
+              '나는 어제 친구들과 함께 환경 보호에 대한 책을 읽을 것이다.',
+              '나는 아까 친구들과 함께 환경 보호에 대한 책을 읽는다.'
+            ],
+            answer: 0,
+            hints: ['시간 부사 ‘아까’도 미래 말(내일·이따 등)로 바꾸고, ‘읽었다’도 미래 어미로 바꿔야 해요!', '시간 부사와 서술어 어미가 둘 다 미래로 일치하는 문장을 고르세요.'],
+            explain: '완벽해요! 시간 표현을 바꿀 때는 서술어(<strong>읽을 것이다</strong>)뿐만 아니라 앞의 시간 낱말(<strong>아까 → 내일</strong>)도 함께 맞춰 주어야 해요.'
+          },
+          {
+            id: '5-3', fun: false, tag: '교과 탐구 · 교과서 p.104 오류 수리!', type: 'match',
+            question: '시계탑 고장의 주범인 잘못된 시간 표현 4문장이에요! (교과서 104쪽)\n밑줄 친 잘못된 서술어를 알맞게 고친 표현과 연결해 수리해 주세요.',
+            pairs: [
+              { left: '지난주에 도자기를 [빚는다].', right: '빚었다 (과거로 수리)' },
+              { left: '어렸을 때 감기에 자주 [걸린다].', right: '걸렸다 (과거로 수리)' },
+              { left: '내년에는 키가 더 [커졌다].', right: '커질 것이다 (미래로 수리)' },
+              { left: '작년에 영화에 관심이 [생길 것이다].', right: '생겼다 (과거로 수리)' }
+            ],
+            hints: ['지난주·어렸을 때·작년은 모두 과거이므로 -았-/-었-으로 고쳐야 해요!', '‘내년에는’은 미래이므로 ‘커질 것이다’로 수리해 주세요.'],
+            explain: '시계탑 오류 수리 완료! 시간 낱말과 서술어 시제가 어긋나면 문장이 어색해진다는 걸 직접 고치며 확실히 익혔네요!'
+          },
+          {
+            id: '5-4', fun: true, tag: '🎭 중급 넌센스 암호', type: 'input',
+            question: '타임머신 마지막 열쇠를 여는 시간 표현 중급 넌센스!\n“세상에서 가장 빠른 새(아주 짧은 순간을 뜻하는 관용 표현!)는?” (5글자, 띄어쓰기 없이)',
+            charCount: 5, answers: ['눈깜짝할새'], placeholder: '5글자 입력',
+            chosung: 'ㄴ ㄲ ㅉ ㅎ ㅅ',
+            hints: [
+              'CHOSUNG',
+              '아주 짧은 순간을 뜻하는 우리말 관용 표현이에요! 마지막 글자 ‘새’는 ‘사이’의 준말이랍니다.',
+              '눈을 한 번 깜짝할 만큼 짧은 시간! ‘눈깜짝○○’ 5글자를 붙여 써 보세요!'
+            ],
+            explain: '최고예요!! 정답은 <strong>눈깜짝할새</strong>(‘사이’의 준말 ‘새’를 날아다니는 새로 비유한 기발한 말놀이)! 마지막 열쇠 글자 ‘밀’ 획득!'
+          }
+        ]
+      }
+    ]
   }
 };
 
 /* =========================================================
-   CURRICULUM DATA — 5 ROOMS · 15 MISSIONS
-   (12 Curriculum Missions = 80% | 3 Playful Wordplay = 20%)
+   STATE & CONFIG
 ========================================================= */
-const ROOMS = [
-  {
-    id: 1,
-    key: '우',
-    icon: '🔬',
-    name: '1전시실 · 표준어 연구실',
-    sub: '표준어와 방언의 개념, 국립국어원 기준, 아재개그 암호',
-    exhibit: {
-      tag: '전시 자료 1 · 「표준어와 방언」 연구 기록',
-      title: '개구리가 ‘까구리·깨고락지·먹장구·깨고리’로 불린다고요?',
-      html: `
-        <p class="paper-body">
-          ‘까구리’, ‘깨고락지’, ‘먹장구’, ‘깨고리’는 모두 표준어인 <strong>‘개구리’</strong>를 가리키는 말이에요.
-          우리나라에 사는 모든 사람이 <mark>공통으로 사용할 수 있도록 정한 말</mark>을 <strong>표준어</strong>라고 하고,
-          <mark>특정 지역에서 주로 사용하는 등 표준어가 아닌 말</mark>을 <strong>방언</strong>이라고 합니다.<br><br>
-          과거 우리나라는 <strong>산이나 강이 많은 지형적 특성</strong> 때문에 지역 사이에 오고 가기가 쉽지 않아 교류가 적었고,
-          자연스럽게 지역마다 언어 차이가 생겼어요. 오늘날에는 <strong>국립국어원</strong>에서
-          ① 사람들이 두루 사용하는지, ② 문법에 맞는지, ③ 발음하기에 편하고 자연스러운지 살펴 표준어를 정합니다.
-          원래 경상 방언이었던 <strong>‘멍게’</strong>는 표준어 ‘우렁쉥이’보다 널리 쓰여 오늘날 표준어로 인정되었답니다!
-        </p>`
-    },
-    missions: [
-      {
-        id: '1-1',
-        fun: false,
-        tag: '교과 탐구 · 개념 이해',
-        type: 'choice',
-        question: '전시실 연구 기록을 살펴보았나요?\n우리나라에 지역마다 다른 ‘방언’이 생겨난 가장 큰 까닭은 무엇일까요?',
-        options: [
-          '과거 산이나 강 등 지리적 특성 때문에 지역 간 교류가 적어서',
-          '예전 사람들이 표준어 시험에 자주 떨어져서',
-          '다른 나라와 무역을 하지 않기 위해 일부러 말을 바꿔서',
-          '지역마다 학교 교과서를 다르게 인쇄해서'
-        ],
-        answer: 0,
-        hints: [
-          '우리나라의 지형적 특징(산, 강 등)과 사람들의 이동을 떠올려 보세요!',
-          '과거에는 지역 사이에 서로 오고 가며 이야기할 기회가 적었기 때문이에요.'
-        ],
-        explain: '정답이에요! 과거에는 <strong>산이나 강이 많은 지리적 특성</strong> 때문에 지역 간 교류가 적어, 자연스럽게 지역마다 사용하는 말에 차이가 생기며 방언이 형성되었답니다.'
-      },
-      {
-        id: '1-2',
-        fun: false,
-        tag: '교과 탐구 · 국립국어원 기준',
-        type: 'input',
-        question: '국립국어원에서는 사람들이 두루 사용하는지 등을 살펴 표준어를 정해요.\n원래 경상 지역의 방언이었지만, 표준어 ‘우렁쉥이’보다 훨씬 널리 쓰여 오늘날 표준어로 인정된 이 바다 생물은 무엇일까요? (2글자)',
-        charCount: 2,
-        answers: ['멍게'],
-        placeholder: '2글자 입력 (예: ○○)',
-        hints: [
-          '바닷속에 사는 울퉁불퉁한 빨간 해산물이에요. 초성 힌트: ㅁ ㄱ',
-          '전시 자료의 마지막 문장을 다시 확인해 보세요! ‘우렁쉥이’와 같은 생물이에요.'
-        ],
-        explain: '맞았습니다! 원래 경상 방언이었던 <strong>‘멍게’</strong>는 표준어 ‘우렁쉥이’보다 사람들이 훨씬 널리 사용하여 오늘날 표준어로 인정받게 되었어요.'
-      },
-      {
-        id: '1-3',
-        fun: true,
-        tag: '🎭 말놀이 암호 · 아재개그',
-        type: 'choice',
-        question: '연구실 서랍에 박사님이 남긴 유쾌한 아재개그 잠금장치예요!\n“왕이 넘어지면 무엇이 될까?”',
-        options: [
-          '킹콩 (킹 + 쿵!)',
-          '왕밤빵 (왕 + 밤!)',
-          '임금님 귀는 당나귀 귀',
-          '어사 박문수'
-        ],
-        answer: 0,
-        hints: [
-          '‘왕’을 영어로 뭐라고 부르죠? 그리고 넘어질 때 나는 소리는 ‘쿵!’이에요.',
-          '킹(King) + 쿵(넘어지는 소리)을 합쳐서 읽어 보세요!'
-        ],
-        explain: '하하, 정답은 <strong>킹콩(킹+쿵)</strong>! 우리말 소리의 재미를 살린 아재개그 암호까지 가볍게 풀었네요. 첫 번째 황금 열쇠 글자를 얻었습니다!'
-      }
-    ]
-  },
-  {
-    id: 2,
-    key: '리',
-    icon: '🏡',
-    name: '2전시실 · 추석 시골집 마루',
-    sub: '추석 방언 해석, 친근한 방언 낱말, 사용 상황 구분',
-    exhibit: {
-      tag: '전시 자료 2 · 「할머니 댁에서 보낸 추석」 가족 단톡방',
-      title: '정겨운 충청도 방언으로 나누는 추석 인사',
-      html: `
-        <div class="chat-box">
-          <div class="chat-row left">
-            <div class="chat-who">👵 할머니</div>
-            <div class="chat-bubble">진지는 잘 챙겨 드셨어유? 내 걱정은 말어. 밥은 챙겨 먹고 내려온 겨?</div>
-          </div>
-          <div class="chat-row right">
-            <div class="chat-who">👨‍👩‍👧 민서 가족</div>
-            <div class="chat-bubble">아이, 그러믄유! 형님, 일찍 오셨네유. 먼 디서 오시느라 힘들진 않았슈?</div>
-          </div>
-          <div class="chat-row left">
-            <div class="chat-who">🧑 큰아빠</div>
-            <div class="chat-bubble">조금 막히긴 혔는디, 생각보다는 <mark>대간하지</mark> 않았어.</div>
-          </div>
-          <div class="chat-row right">
-            <div class="chat-who">🎲 윷놀이 중</div>
-            <div class="chat-bubble">아이고, 이러다가는 영 지겄슈. 윷이 영 안 나오네유. <mark>가생이</mark>로 비켜 보셔유!</div>
-          </div>
-        </div>`
-    },
-    missions: [
-      {
-        id: '2-1',
-        fun: false,
-        tag: '교과 탐구 · 방언을 표준어로',
-        type: 'choice',
-        question: '추석 가족 단톡방에 나온 방언 ‘대간하다’와 ‘가생이’를 표준어로 바르게 옮긴 것은 어느 것일까요?',
-        options: [
-          '대간하다 = 힘들다(고되다) / 가생이 = 가장자리',
-          '대간하다 = 배고프다 / 가생이 = 거실 한가운데',
-          '대간하다 = 재미있다 / 가생이 = 가위바위보',
-          '대간하다 = 대단하다 / 가생이 = 가을바람'
-        ],
-        answer: 0,
-        hints: [
-          '“먼 데서 오느라 힘들지 않았냐”는 질문에 “생각보다는 대간하지 않았어”라고 답했어요!',
-          '윷놀이 판에서 비켜 달라고 할 때 “가생이로 비켜 보셔유”는 ‘가장자리’를 뜻해요.'
-        ],
-        explain: '정확해요! <strong>‘대간하다’</strong>는 힘들고 고되다는 뜻이고, <strong>‘가생이’</strong>는 ‘가장자리’를 뜻하는 정겨운 방언 표현이에요.'
-      },
-      {
-        id: '2-2',
-        fun: false,
-        tag: '교과 탐구 · 친근한 방언 낱말',
-        type: 'choice',
-        question: '우리 주변에서 자주 듣는 방언 낱말 세 가지예요!\n‘옥시기 · 고냉이 · 마숩제’의 표준어 뜻이 모두 알맞게 짝지어진 것을 고르세요.',
-        options: [
-          '옥수수 · 고양이 · 맛있지',
-          '옥반지 · 고등어 · 마시자',
-          '옥수수 · 고구마 · 멋있지',
-          '오이 · 고양이 · 무섭지'
-        ],
-        answer: 0,
-        hints: [
-          '노란 알갱이가 톡톡 터지는 여름 간식 ‘옥시기’, 야옹 우는 ‘고냉이’를 떠올려 보세요!',
-          '전라도·충청도 등에서 음식을 먹으며 “참 마숩제!”라고 하면 ‘맛있지’라는 뜻이에요.'
-        ],
-        explain: '완벽해요! <strong>옥시기(옥수수), 고냉이(고양이), 마숩제(맛있지)</strong>처럼 방언은 친근하고 정겨운 느낌을 줍니다.'
-      },
-      {
-        id: '2-3',
-        fun: false,
-        tag: '교과 탐구 · 상황 분류 카드',
-        type: 'classify',
-        question: '상황에 따라 표준어와 방언 중 어느 말이 더 어울릴까요?\n4가지 상황 카드를 모두 알맞게 분류해 보세요!',
-        items: [
-          { text: '📺 뉴스 기상 캐스터가 전국 날씨를 전달할 때', answer: 'std' },
-          { text: '👵 고향 친척이나 할머니와 오랜만에 대화할 때', answer: 'dia' },
-          { text: '🎤 학급 친구들 앞에서 조사한 내용을 발표할 때', answer: 'std' },
-          { text: '🧺 지역 전통시장에서 물건을 사고팔 때', answer: 'dia' }
-        ],
-        hints: [
-          '뉴스나 공식 발표처럼 ‘누구나 정확하게 정보를 이해해야 하는 상황’에는 표준어가 어울려요.',
-          '고향 가족과의 대화나 지역 전통시장처럼 ‘친밀감과 정다운 분위기’가 중요한 상황에는 방언이 어울려요!'
-        ],
-        explain: '훌륭해요! 방언은 잘못된 말이 아니라 <strong>상황에 따른 적절한 선택</strong>이에요. 정확한 정보 전달에는 <strong>표준어</strong>, 친밀하고 정다운 분위기에는 <strong>방언</strong>이 빛을 발합니다.'
-      }
-    ]
-  },
-  {
-    id: 3,
-    key: '말',
-    icon: '🌊',
-    name: '3전시실 · 제주 해녀 탐험관',
-    sub: '제주 방언과 지역 특성, 해녀 문화, 전통 수수께끼',
-    exhibit: {
-      tag: '전시 자료 3 · 「제주도 여행을 다녀와서」 탐험 일지',
-      title: '여정: 제주곶자왈도립공원 ➡ 해녀박물관 ➡ 향토 음식점',
-      html: `
-        <p class="paper-body">
-          <strong>① 제주곶자왈도립공원</strong>: 여러 차례 화산 활동으로 흘러내린 용암이 식어 만들어진 화산 지형 위에 나무와 덤불이 빽빽하게 자란 숲을 제주에서는
-          숲을 뜻하는 ‘곶’과 덤불을 뜻하는 ‘자왈’을 합쳐 <mark>곶자왈</mark>이라 불러요. 제주의 독특한 <strong>자연환경</strong>이 담겨 있지요.<br>
-          <strong>② 해녀박물관</strong>: 해녀들이 바닷속에서 해산물과 해초를 따는 ‘물질’을 제주 방언으로 <mark>무레질</mark>이라 해요.
-          물 위로 올라올 때 내는 ‘호오이, 호오이’ 휘파람 소리 <mark>숨비소리</mark>는 숨을 고르고 서로 무사함을 알리는 공동체 안전 신호랍니다.<br>
-          <strong>③ 향토 음식점</strong>: 제주 방언 <mark>돔베</mark>는 ‘도마’를 뜻해요. 삶은 돼지고기를 나무 도마에 썰어 내는 제주 고유 음식이 바로 <strong>돔베고기</strong>예요!
-        </p>`
-    },
-    missions: [
-      {
-        id: '3-1',
-        fun: false,
-        tag: '교과 탐구 · 제주의 자연환경',
-        type: 'input',
-        question: '화산 활동으로 용암이 식어 만들어진 울퉁불퉁한 지형 위에 나무와 덤불이 우거진 제주만의 숲을 무엇이라고 부를까요?\n(‘숲’을 뜻하는 ‘곶’ + ‘덤불’을 뜻하는 ‘자왈’, 3글자)',
-        charCount: 3,
-        answers: ['곶자왈'],
-        placeholder: '3글자 입력 (예: ○○○)',
-        hints: [
-          '문제 속에도 정답 힌트가 있어요! ‘곶’과 ‘자왈’을 그대로 붙여 보세요.',
-          '초성 힌트: ㄱ ㅈ ㅇ (제주○○○도립공원)'
-        ],
-        explain: '정답은 <strong>곶자왈</strong>! ‘곶자왈’이라는 제주 방언에는 화산 지형과 숲이라는 제주의 독특한 <strong>자연환경</strong> 특성이 고스란히 담겨 있어요.'
-      },
-      {
-        id: '3-2',
-        fun: false,
-        tag: '교과 탐구 · 제주 방언 연결',
-        type: 'match',
-        question: '해녀박물관과 향토 음식점에서 만난 제주 방언 3가지를 알맞은 뜻과 연결해 보세요!',
-        pairs: [
-          { left: '🤿 무레질', right: '해녀들이 바닷속에서 해산물·해초를 따는 일 (물질)' },
-          { left: '🌬️ 숨비소리', right: '물 위로 올라와 숨을 고르며 서로 무사함을 알리는 휘파람 소리' },
-          { left: '🍖 돔베고기', right: '삶은 돼지고기를 나무 도마(‘돔베’)에 썰어 낸 제주 전통 음식' }
-        ],
-        hints: [
-          '‘무레질’은 ‘물질’의 제주 방언, ‘돔베’는 ‘도마’를 뜻하는 제주 방언이에요.',
-          '‘숨비소리’는 해녀들이 서로의 안전을 살피는 따뜻한 공동체 문화가 담긴 소리랍니다.'
-        ],
-        explain: '대단해요! 제주 방언에는 제주 해녀들의 <strong>생활 모습</strong>과 지역 고유의 <strong>음식 문화</strong>가 생생하게 살아 숨 쉬고 있어요.'
-      },
-      {
-        id: '3-3',
-        fun: true,
-        tag: '🎭 말놀이 암호 · 전통 수수께끼',
-        type: 'input',
-        question: '제주 돌하르방이 마지막 문 앞에서 내는 우리 전통 수수께끼예요!\n“입은 없는데 말은 잘하고, 발은 없는데 멀리까지 가며,\n부딪히면 똑같이 대답하는 이것은 무엇일까?” (3글자)',
-        charCount: 3,
-        answers: ['메아리'],
-        placeholder: '3글자 입력 (예: ○○○)',
-        hints: [
-          '높은 산이나 계곡에서 “야호!” 하고 크게 외치면 저쪽에서 “야호~” 하고 돌아오는 소리예요!',
-          '초성 힌트: ㅁ ㅇ ㄹ'
-        ],
-        explain: '정답은 <strong>메아리</strong>! 소리가 산에 부딪혀 되돌아오는 현상을 재치 있게 표현한 우리 옛 수수께끼예요. 세 번째 열쇠 글자 획득!'
-      }
-    ]
-  },
-  {
-    id: 4,
-    key: '보',
-    icon: '🎭',
-    name: '4전시실 · 우리말 작품 극장',
-    sub: '동시 「안동 고구마」, 동화 「멋져 부러」, ‘부추’ 사전 탐구',
-    exhibit: {
-      tag: '전시 자료 4 · 방언이 살아 숨 쉬는 작품 & 지역어 사전',
-      title: '동시 「안동 고구마」(박승우 시) & 「멋져 부러, 세발자전거!」(김남중 작)',
-      html: `
-        <p class="paper-body">
-          <strong>📜 경상북도 안동 방언 동시 「안동 고구마」</strong><br>
-          “할매, 밭매니껴?” / “밭매니더.” / “잡샀니껴?” / “<mark>국시</mark> 먹었니더.” / “할매, 내 어떠니껴?”<br>
-          → 안동 방언 덕분에 할머니와 고구마의 정겨운 대화와 말의 운율이 생생하게 살아나요!<br><br>
-          <strong>🚲 전라도 방언 창작 동화 「멋져 부러, 세발자전거!」</strong><br>
-          “<mark>멋져 부러</mark>!”, “그러니께”, “오셨으까” → 인물의 성격과 시골 마을의 현장감이 훨씬 잘 드러납니다.<br><br>
-          <strong>🔎 국립국어원 지역어 사전: ‘부추’의 지역별 방언</strong><br>
-          제주도(<strong>세○○</strong>) · 경상남도(<strong>정○○</strong>) · 경기도(<strong>푸○</strong>) · 광주광역시(<strong>○</strong>)
-        </p>`
-    },
-    missions: [
-      {
-        id: '4-1',
-        fun: false,
-        tag: '교과 탐구 · 작품 속 방언 효과',
-        type: 'choice',
-        question: '동시 「안동 고구마」에서 할머니가 드신 ‘국시’의 표준어 뜻과,\n이 시에 경상도 안동 방언을 사용했을 때의 효과로 가장 알맞은 것은?',
-        options: [
-          '‘국수’를 뜻하며, 할머니와 고구마의 정겨움·현장감·친근함이 생생하게 살아난다.',
-          '‘국자’를 뜻하며, 시의 길이를 일부러 짧게 줄이는 효과가 있다.',
-          '‘국어 시간’을 뜻하며, 표준어보다 어려운 뜻을 숨기는 효과가 있다.',
-          '‘국물’을 뜻하며, 시를 읽는 사람이 내용을 이해하기 어렵게 만든다.'
-        ],
-        answer: 0,
-        hints: [
-          '‘국시 먹었니더’는 경상도에서 ‘국수 먹었습니다’라는 뜻이에요!',
-          '만약 “할머니, 국수 드셨습니까?”라고 표준어로만 바꾼다면 어떤 느낌이 달라질지 생각해 보세요.'
-        ],
-        explain: '정답이에요! <strong>‘국시’는 ‘국수’</strong>의 경상도 방언이며, 작품에 방언을 쓰면 인물의 정서와 <strong>현장감, 따뜻한 친근함</strong>이 훨씬 잘 살아납니다.'
-      },
-      {
-        id: '4-2',
-        fun: false,
-        tag: '교과 탐구 · 방언의 가치 판단',
-        type: 'choice',
-        question: '「멋져 부러, 세발자전거!」와 여러 지역 방언을 감상하며 방언의 가치를 정리했어요.\n방언에 대한 생각으로 <u>알맞지 않은</u> 것은 무엇일까요?',
-        options: [
-          '방언은 잘못되고 촌스러운 말이므로 앞으로 모두 없애야 한다.',
-          '방언에는 우리말의 옛 모습과 역사의 흔적이 남아 있다.',
-          '방언은 지역 사람들 사이에 따뜻한 정과 유대감을 느끼게 해 준다.',
-          '방언은 지역의 자연환경과 생활 문화를 담고 있는 소중한 문화적 자산이다.'
-        ],
-        answer: 0,
-        hints: [
-          '방언을 대하는 올바른 태도를 떠올려 보세요! 틀린 설명을 고르는 문제예요.',
-          '표준어와 방언은 어느 쪽이 더 우월한 것이 아니라 둘 다 소중한 우리말 자산이에요.'
-        ],
-        explain: '정확하게 찾아냈어요! 방언은 틀린 말이나 없애야 할 말이 아니라, <strong>표준어와 함께 소중히 가꾸고 지켜야 할 우리말 자산</strong>입니다.'
-      },
-      {
-        id: '4-3',
-        fun: false,
-        tag: '교과 탐구 · 온라인 사전 탐구',
-        type: 'match',
-        question: '국립국어원 지역어 종합 정보 사전에서 찾은 ‘부추’의 지역별 방언이에요!\n지역과 알맞은 ‘부추’ 방언을 모두 연결해 보세요.',
-        pairs: [
-          { left: '🍊 제주도', right: '세오리' },
-          { left: '🌊 경상남도', right: '정구지' },
-          { left: '🏙️ 경기도', right: '푸추' },
-          { left: '🌾 광주광역시', right: '솔' }
-        ],
-        hints: [
-          '전시 자료의 첫 글자 힌트를 보세요! 제주도(세○○), 경상남도(정○○), 경기도(푸○), 광주광역시(1글자)!',
-          '제주도=세오리, 경상남도=정구지, 경기도=푸추, 광주광역시=솔 이에요!'
-        ],
-        explain: '멋져요! 같은 채소 <strong>‘부추’</strong>도 지역마다 <strong>세오리·정구지·푸추·솔</strong>처럼 다채롭고 재미있는 이름으로 불린답니다.'
-      }
-    ]
-  },
-  {
-    id: 5,
-    key: '물',
-    icon: '👑',
-    name: '5전시실 · 어린 왕자의 서재',
-    sub: '지역별 「어린 왕자」, 방언의 가치 총정리, 넌센스 자물쇠',
-    exhibit: {
-      tag: '전시 자료 5 · 전국 사투리로 읽는 「어린 왕자」 책장',
-      title: '같은 이야기, 지역마다 다른 따뜻한 매력!',
-      html: `
-        <p class="paper-body">
-          세계적인 명작 <strong>「어린 왕자」</strong>가 우리나라 각 지역 방언으로 번역되어 출간되었어요!<br>
-          • <strong>경상도</strong>: <mark>애린왕자</mark> (“내는 이래가 애린 왕자를 알았따.”)<br>
-          • <strong>전라도</strong>: <mark>에린왕자</mark> (“이릏게 내가 에린 왕자를 알:게 된 거여.”)<br>
-          • <strong>강원도</strong>: <mark>언나왕자</mark> (‘언나’는 강원도에서 어린아이를 뜻해요!)<br>
-          • <strong>충청도</strong>: <mark>어린왕자</mark> (“코끼리를 생킨 보아배얌~ 사랑해유!”)<br>
-          • <strong>제주도</strong>: <mark>족은왕자 / 두린왕자</mark> (‘족은’은 작은, ‘두린’은 어린이라는 뜻!)
-        </p>`
-    },
-    missions: [
-      {
-        id: '5-1',
-        fun: false,
-        tag: '교과 탐구 · 어린 왕자 방언 책장',
-        type: 'match',
-        question: '어린 왕자 서재의 책들이 섞여 버렸어요!\n각 지역과 해당 지역의 「어린 왕자」 방언 제목을 바르게 연결해 주세요.',
-        pairs: [
-          { left: '경상도', right: '애린왕자' },
-          { left: '전라도', right: '에린왕자' },
-          { left: '강원도', right: '언나왕자' },
-          { left: '제주도', right: '족은왕자 / 두린왕자' }
-        ],
-        hints: [
-          '위의 서재 전시 자료를 꼼꼼히 확인해 보세요! 경상도는 ‘애’, 전라도는 ‘에’로 시작해요.',
-          '강원도는 어린아이를 뜻하는 ‘언나왕자’, 제주도는 ‘족은왕자 / 두린왕자’예요!'
-        ],
-        explain: '정확해요! 같은 「어린 왕자」라도 각 지역 방언으로 읽으면 그 지역 특유의 <strong>억양과 정서, 살아 있는 매력</strong>을 느낄 수 있답니다.'
-      },
-      {
-        id: '5-2',
-        fun: false,
-        tag: '교과 탐구 · 방언의 가치 총정리',
-        type: 'choice',
-        question: '마지막 정리 노트예요! 빈칸 ①~④에 들어갈 말이 순서대로 바르게 짝지어진 것은?\n\n“방언은 지역의 ( ① )과 ( ② )이 담겨 있으며,\n우리말의 ( ③ )과 역사의 흔적을 간직한 소중한 ( ④ )입니다.”',
-        options: [
-          '① 자연환경  ② 생활 모습  ③ 옛 모습  ④ 언어 문화 자산',
-          '① 날씨 예보  ② 시험 점수  ③ 미래 모습  ④ 비밀 암호',
-          '① 교통수단  ② 건물 높이  ③ 외국어  ④ 유행어',
-          '① 인구 수  ② 지도 크기  ③ 신조어  ④ 맞춤법 오류'
-        ],
-        answer: 0,
-        hints: [
-          '제주 ‘곶자왈’에는 자연환경, ‘무레질·숨비소리’에는 생활 모습이 담겨 있었죠!',
-          '방언은 우리말의 옛 모습을 보존하는 소중한 언어 문화 자산이에요.'
-        ],
-        explain: '완벽한 정리예요! 방언은 지역의 <strong>자연환경과 생활 모습</strong>, 우리말의 <strong>옛 모습</strong>을 보존하고 지역 사람들 사이에 따뜻한 정을 이어 주는 소중한 <strong>언어 문화 자산</strong>입니다.'
-      },
-      {
-        id: '5-3',
-        fun: true,
-        tag: '🎭 말놀이 암호 · 넌센스 자물쇠',
-        type: 'choice',
-        question: '마지막 황금 열쇠를 지키는 넌센스 자물쇠예요!\n“세상에서 가장 뜨거운 과일은 무엇일까?”',
-        options: [
-          '천도복숭아 (무려 1,000℃!)',
-          '사과 (미안해서 뜨거움)',
-          '수박 (여름 과일이라서)',
-          '바나나 (반하면 뜨거움)'
-        ],
-        answer: 0,
-        hints: [
-          '온도를 잴 때 ‘100도(℃)’, ‘1,000도(℃)’라고 하죠? 이름에 숫자와 ‘도’가 들어가는 과일이에요!',
-          '‘천(1,000) + 도(℃)’가 이름 맨 앞에 붙은 맛있는 여름 과일을 찾아보세요!'
-        ],
-        explain: '정답은 <strong>천도복숭아(1,000℃!)</strong>! 우리말 동음이의어를 활용한 재치 있는 넌센스 퀴즈까지 클리어! 이제 마지막 열쇠 글자 <strong>‘물’</strong>을 획득했어요!'
-      }
-    ]
-  }
-];
+const STATE_KEY = 'korean62_79_v2_state';
+const CFG_KEY = 'korean62_79_v2_cfg';
+const TEACHER_PIN = '7942';
 
-const FINAL_ANSWER = ['우', '리', '말', '보', '물'];
-const FINAL_DECOYS = ['소', '책', '길'];
-
-/* =========================================================
-   STATE & CONFIG (localStorage)
-========================================================= */
-const STATE_KEY = 'korean62_79_state_v1';
-const CFG_KEY = 'korean62_79_cfg_v1';
 const DEFAULT_CFG = {
-  minutes: 35,
-  lives: 5,       // 0 means unlimited
+  minutes: 30,
+  lives: 5,
   freeOrder: true,
-  sound: true,
-  pin: '7942'
+  sound: true
 };
 
 let cfg = Object.assign({}, DEFAULT_CFG, loadJSON(CFG_KEY));
-let S = loadJSON(STATE_KEY);
+let APP = loadJSON(STATE_KEY) || {
+  teamName: '',
+  members: ['', '', '', ''],
+  activeUnit: null,
+  units: { dialect: null, time: null }
+};
 
-function loadJSON(k) {
-  try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; }
-}
-function saveState() {
-  try { localStorage.setItem(STATE_KEY, JSON.stringify(S)); } catch (e) {}
-}
-function saveCfg() {
-  try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
-}
+function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function saveApp() { try { localStorage.setItem(STATE_KEY, JSON.stringify(APP)); } catch (e) {} }
+function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {} }
 
-function createNewState(name, style) {
+function getUnitData() { return UNITS[APP.activeUnit] || UNITS.dialect; }
+function getUnitState() { return APP.units[APP.activeUnit]; }
+
+function initUnitState(unitId) {
   return {
-    name,
-    style,
     startAt: Date.now(),
     endAt: null,
     finished: false,
     lives: cfg.lives === 0 ? 99 : cfg.lives,
-    doneRooms: [],          // array of room ids completed
-    roomProgress: {},       // { roomId: missionIdx }
+    doneRooms: [],
+    roomProgress: {},
     attempts: 0,
     correctFirst: 0,
     hintsUsed: 0,
     reflection: '',
-    currentRoom: null,
-    vaultEntered: false
+    currentRoom: null
   };
 }
 
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
 /* =========================================================
-   DOM HELPERS & HUD
+   HUD & NAVIGATION
 ========================================================= */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 function showScreen(id) {
   $$('.screen').forEach(el => el.classList.remove('active'));
-  const target = $(`#${id}`);
-  if (target) {
-    target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  const showHud = id !== 'screen-intro';
-  $('#hud').classList.toggle('active', showHud);
-  updateHud();
+  const t = $(`#${id}`);
+  if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  const isLobby = id === 'screen-lobby';
+  $('#hud').classList.toggle('active', !isLobby);
+  if (!isLobby) updateHud();
 }
 
 function updateHud() {
-  if (!S) return;
-  const icon = S.style === '추리형' ? '🧠' : S.style === '탐험형' ? '🗺️' : '⚡';
-  $('#hud-player').innerHTML = `${icon} <strong>${esc(S.name)}</strong>`;
-
-  // Key slots
-  $('#hud-keys').innerHTML = ROOMS.map(r => {
+  const U = getUnitData();
+  const S = getUnitState();
+  if (!U || !S) return;
+  document.body.dataset.unit = U.id;
+  $('#hud-map-btn').textContent = `${U.icon} ${U.shortName}`;
+  $('#hud-team').innerHTML = `🚩 <strong>${esc(APP.teamName || '우리 모둠')}</strong>`;
+  $('#hud-keys').innerHTML = U.rooms.map(r => {
     const got = S.doneRooms.includes(r.id);
     return `<div class="key-slot ${got ? 'got' : ''}" title="${r.name}">${got ? r.key : '?'}</div>`;
   }).join('');
-
-  // Lives
-  if (cfg.lives === 0) {
-    $('#hud-lives').innerHTML = `<span title="무제한 하트">❤️ ∞</span>`;
-  } else {
-    $('#hud-lives').innerHTML = Array.from({ length: cfg.lives }, (_, i) =>
-      `<span class="${i < S.lives ? '' : 'lost'}">❤️</span>`
-    ).join('');
-  }
+  if (cfg.lives === 0) $('#hud-lives').innerHTML = `<span title="무제한">❤️ ∞</span>`;
+  else $('#hud-lives').innerHTML = Array.from({ length: cfg.lives }, (_, i) => `<span class="${i < S.lives ? '' : 'lost'}">❤️</span>`).join('');
   $('#sound-btn').textContent = cfg.sound ? '🔊' : '🔇';
 }
 
 function fmtTime(sec) {
-  const neg = sec < 0;
-  const s = Math.abs(Math.floor(sec));
-  const m = String(Math.floor(s / 60)).padStart(2, '0');
-  const r = String(s % 60).padStart(2, '0');
-  return (neg ? '+' : '') + `${m}:${r}`;
+  const neg = sec < 0, s = Math.abs(Math.floor(sec));
+  return (neg ? '+' : '') + `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
 setInterval(() => {
+  if (!APP.activeUnit) return;
+  const S = getUnitState();
   if (!S || !S.startAt) return;
   const now = S.finished && S.endAt ? S.endAt : Date.now();
   const left = cfg.minutes * 60 - (now - S.startAt) / 1000;
@@ -1382,220 +1483,247 @@ setInterval(() => {
   el.classList.toggle('danger', left <= 60 && !S.finished);
 }, 1000);
 
-function esc(str) {
-  return String(str).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
-
-function deductLife() {
-  if (cfg.lives === 0) return;
-  if (S.lives > 1) {
-    S.lives--;
-  } else {
-    // Gentle classroom reset: restore hearts with encouraging message instead of locking student out
-    S.lives = cfg.lives;
-    showToast('❤️ 하트를 모두 사용했어요! 다시 힘내라고 관장님이 하트를 충전해 주셨어요!');
-  }
-  saveState();
-  updateHud();
-}
-
 function showToast(msg) {
   const d = document.createElement('div');
-  d.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:950;background:#183153;color:#ffd978;border:1.5px solid #f2b632;padding:11px 18px;border-radius:12px;font-size:0.88rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.5);max-width:92vw;text-align:center;';
+  d.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:950;background:#183153;color:#ffd978;border:1.5px solid #f2b632;padding:11px 18px;border-radius:12px;font-size:0.86rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.5);max-width:92vw;text-align:center;';
   d.textContent = msg;
   document.body.appendChild(d);
   setTimeout(() => d.remove(), 3200);
 }
 
+function deductLife() {
+  const S = getUnitState();
+  if (!S || cfg.lives === 0) return;
+  if (S.lives > 1) S.lives--;
+  else {
+    S.lives = cfg.lives;
+    showToast('❤️ 하트를 모두 썼어요! 포기하지 말라고 하트를 다시 충전해 주었습니다!');
+  }
+  saveApp(); updateHud();
+}
+
 /* =========================================================
-   INTRO & BRIEFING
+   1. LOBBY (Two-Unit Selector + 4-Player Team Setup)
 ========================================================= */
-let pickedStyle = '';
+function renderLobby() {
+  document.body.dataset.unit = 'dialect';
+  showScreen('screen-lobby');
 
-function initIntro() {
-  const nameIn = $('#player-name');
-  const startBtn = $('#start-btn');
+  $('#team-name-in').value = APP.teamName || '';
+  for (let i = 0; i < 4; i++) $(`#m-in-${i}`).value = (APP.members && APP.members[i]) || '';
 
-  function checkReady() {
-    startBtn.disabled = !(nameIn.value.trim().length >= 1 && pickedStyle !== '');
-  }
-  nameIn.addEventListener('input', checkReady);
+  const grid = $('#unit-grid');
+  grid.innerHTML = ['dialect', 'time'].map(uid => {
+    const U = UNITS[uid];
+    const st = APP.units[uid];
+    const done = st ? st.doneRooms.length : 0;
+    const isFin = st && st.finished;
+    const btnCls = uid === 'time' ? 'btn-cyan' : 'btn-gold';
+    const btnLabel = isFin ? `🏆 완료됨 · 다시 보기 / 재도전` : st ? `▶ 이어서 도전하기 (${done}/5 구역)` : `${U.icon} ${U.shortName} 도전 시작 ▶`;
 
-  $$('.type-card').forEach(card => {
-    card.addEventListener('click', () => {
-      sfx.click();
-      $$('.type-card').forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      pickedStyle = card.dataset.type;
-      checkReady();
-    });
-  });
+    return `
+      <div class="unit-card ${U.cardClass}">
+        <div class="unit-top">
+          <span class="unit-chip">${U.code}</span>
+          ${isFin ? '<span class="clear-chip">✅ CLEAR!</span>' : `<span style="font-size:0.76rem;color:var(--text-sub);">⏱ ${cfg.minutes}분 코스</span>`}
+        </div>
+        <div class="unit-title">${U.icon} ${U.shortName} 방탈출<br><span style="font-size:1.05rem;opacity:0.9;">${U.title}</span></div>
+        <div class="unit-desc">${U.desc}</div>
+        <div class="unit-meta">
+          <span>🏛️ 5개 구역 · 20문항</span>
+          <span>📖 교과 80% · 🎭 중급 넌센스 20%</span>
+          <span>👥 4인 모둠 협동</span>
+        </div>
+        <div class="unit-prog">
+          <span>${isFin ? `최종 암호 「${U.finalAnswer.join('')}」 해제 완료!` : `수집한 열쇠: ${done} / 5개`}</span>
+          <span>${U.rooms.map(r => st && st.doneRooms.includes(r.id) ? `🔑${r.key}` : '⬜').join(' ')}</span>
+        </div>
+        <button type="button" class="btn ${btnCls} btn-full unit-start-btn" data-uid="${uid}">${btnLabel}</button>
+      </div>
+    `;
+  }).join('');
 
-  startBtn.addEventListener('click', () => {
-    initAudio();
-    sfx.unlock();
-    S = createNewState(nameIn.value.trim(), pickedStyle);
-    saveState();
-    openBriefing();
-  });
-
-  if (S && S.name && !S.finished) {
-    $('#resume-wrap').style.display = 'block';
-    $('#resume-btn').textContent = `▶ '${S.name}'님의 탐험 이어서 하기 (${S.doneRooms.length}/5 완료)`;
-    $('#resume-btn').onclick = () => {
-      initAudio(); sfx.click();
-      renderMap();
+  $$('.unit-start-btn').forEach(btn => {
+    btn.onclick = () => {
+      initAudio();
+      const tName = $('#team-name-in').value.trim();
+      if (!tName) {
+        sfx.wrong();
+        $('#team-name-in').focus();
+        showToast('🚩 먼저 위에서 우리 모둠 이름을 입력해 주세요!');
+        return;
+      }
+      APP.teamName = tName;
+      APP.members = [0,1,2,3].map(i => $(`#m-in-${i}`).value.trim());
+      const uid = btn.dataset.uid;
+      APP.activeUnit = uid;
+      const isNew = !APP.units[uid];
+      if (isNew) APP.units[uid] = initUnitState(uid);
+      saveApp();
+      sfx.unlock();
+      document.body.dataset.unit = uid;
+      if (APP.units[uid].finished) renderEnding();
+      else if (isNew) renderBriefing();
+      else renderMap();
     };
-  }
-
-  $('#go-map-btn').addEventListener('click', () => {
-    sfx.click();
-    renderMap();
   });
-
-  $('#hud-home-btn').addEventListener('click', () => {
-    if (!S) return;
-    sfx.click();
-    if (S.finished) renderEnding();
-    else renderMap();
-  });
-
-  $('#sound-btn').addEventListener('click', () => {
-    cfg.sound = !cfg.sound;
-    saveCfg();
-    updateHud();
-    if (cfg.sound) sfx.click();
-  });
-}
-
-function openBriefing() {
-  $('#brief-name').textContent = S.name;
-  $('#brief-name-2').textContent = S.name;
-  $('#brief-type').textContent = S.style;
-  showScreen('screen-briefing');
 }
 
 /* =========================================================
-   MAP HUB
+   2. BRIEFING
+========================================================= */
+function renderBriefing() {
+  const U = getUnitData();
+  showScreen('screen-briefing');
+  const memberChips = ROLES.map((r, i) => {
+    const nm = (APP.members[i] || `모둠원 ${i + 1}`);
+    return `<div class="stat-box"><div style="font-size:1.25rem;">${r.icon}</div><div style="font-weight:800;font-size:0.88rem;color:#fff;margin:2px 0;">${esc(nm)}</div><div style="font-size:0.72rem;color:var(--accent-light);">${r.title}</div></div>`;
+  }).join('');
+
+  $('#screen-briefing').innerHTML = `
+    <div class="panel">
+      <div class="q-badge-row">
+        <span class="q-tag">${U.code} · 긴급 브리핑</span>
+        <span class="q-tag fun">4인 모둠 30분 도전</span>
+      </div>
+      <h2 style="font-family:var(--font-title);font-size:1.65rem;margin-bottom:14px;">${U.icon} ${U.title}</h2>
+      <div class="paper-card">
+        <span class="paper-tag">${U.place} 긴급 통신</span>
+        <div class="chat-box">
+          <div class="chat-row left"><div class="chat-who">${U.briefFrom}</div><div class="chat-bubble"><strong>${esc(APP.teamName)}</strong> 친구들! ${U.briefMsg1}</div></div>
+          <div class="chat-row left"><div class="chat-who">${U.briefFrom}</div><div class="chat-bubble">${U.briefMsg2}</div></div>
+          <div class="chat-row right"><div class="chat-who">🚩 ${esc(APP.teamName)} (4인 모둠)</div><div class="chat-bubble">알겠습니다! 네 명이 역할을 나누어 단서를 꼼꼼히 읽고, 중급 넌센스 암호까지 모두 해결할게요!</div></div>
+        </div>
+      </div>
+      <div class="field-label">👥 우리 모둠 역할 배정 (구역당 4문항, 1~4번이 돌아가며 리드!)</div>
+      <div class="stats-grid" style="margin-top:6px;">${memberChips}</div>
+      <button type="button" class="btn btn-accent btn-full" id="brief-go-map">🗺️ ${U.place} 탐험 지도 열기 ▶</button>
+    </div>
+  `;
+  $('#brief-go-map').onclick = () => { sfx.click(); renderMap(); };
+}
+
+/* =========================================================
+   3. MAP HUB
 ========================================================= */
 function renderMap() {
+  const U = getUnitData(), S = getUnitState();
   S.currentRoom = null;
-  saveState();
+  saveApp();
   showScreen('screen-map');
 
   const doneCount = S.doneRooms.length;
-  $('#map-subtitle').textContent = doneCount === ROOMS.length
-    ? '열쇠 글자 5개를 모두 모았어요! 아래의 최후의 보물 금고를 열어 보세요!'
-    : `현재 ${doneCount} / ${ROOMS.length}개 전시실 완료 · ${cfg.freeOrder ? '원하는 전시실부터 자유롭게 탐험해 보세요!' : '1전시실부터 순서대로 탐험해 보세요!'}`;
+  const allDone = doneCount === U.rooms.length;
 
-  $('#room-grid').innerHTML = ROOMS.map((r, idx) => {
-    const done = S.doneRooms.includes(r.id);
-    const unlocked = cfg.freeOrder || idx === 0 || S.doneRooms.includes(ROOMS[idx - 1].id);
-    const prog = S.roomProgress[r.id] || 0;
-    const statusText = done
-      ? '✅ 완료 · 열쇠 획득!'
-      : !unlocked
-        ? '🔒 이전 전시실 완료 후 열림'
-        : prog > 0
-          ? `진행 중 (${prog}/3) ▶`
-          : '탐험 시작하기 ▶';
-
-    return `
-      <div class="room-card ${done ? 'done' : ''} ${!unlocked ? 'locked' : ''}" data-room="${r.id}">
-        <div class="room-top">
-          <span class="room-badge">${done ? 'CLEAR' : `ROOM 0${r.id}`}</span>
-          <div class="room-key-pill">${done ? r.key : '🔑'}</div>
-        </div>
-        <div class="room-icon">${r.icon}</div>
-        <div class="room-name">${r.name}</div>
-        <div class="room-sub">${r.sub}</div>
-        <div class="room-status"><span>${statusText}</span></div>
-      </div>`;
-  }).join('');
-
-  $$('.room-card').forEach(el => {
-    el.addEventListener('click', () => {
-      if (el.classList.contains('locked')) {
-        sfx.wrong();
-        showToast('🔒 이전 전시실을 먼저 완료하면 열려요!');
-        return;
-      }
-      sfx.click();
-      openRoom(Number(el.dataset.room));
-    });
-  });
-
-  // Final vault banner
-  const allDone = doneCount === ROOMS.length;
-  const vb = $('#vault-banner');
-  vb.className = 'vault-banner' + (allDone ? ' ready' : '');
-  vb.innerHTML = `
-    <div>
-      <div style="font-size:0.78rem;font-weight:800;color:${allDone ? 'var(--gold)' : 'var(--text-muted)'};margin-bottom:4px;">
-        ${allDone ? '✨ 모든 열쇠 글자 수집 완료!' : `🔒 중앙 보물 금고 (${doneCount}/5 열쇠)`}
-      </div>
-      <div style="font-family:var(--font-title);font-size:1.35rem;color:#fff;">
-        『전국 방언·표준어 대사전』 최후의 금고
-      </div>
-      <div style="font-size:0.84rem;color:var(--text-sub);margin-top:2px;">
-        ${allDone ? '모은 5개 열쇠 글자를 바르게 조합해 대사전을 구출하세요!' : '5개 전시실에서 황금 열쇠 글자를 모두 모으면 금고가 열립니다.'}
-      </div>
+  $('#screen-map').innerHTML = `
+    <div class="map-header">
+      <h2>${U.place} 탐험 지도</h2>
+      <p>${allDone
+        ? '황금 열쇠 글자 5개를 모두 모았어요! 아래의 최종 잠금장치를 해제하세요!'
+        : `현재 ${doneCount}/5 완료 · ${cfg.freeOrder ? '모둠원들과 의논해 원하는 구역부터 자유롭게 도전하세요!' : '1구역부터 순서대로 도전하세요!'}`}</p>
     </div>
-    <button class="btn ${allDone ? 'btn-gold' : 'btn-outline'}" ${allDone ? '' : 'disabled'}>
-      ${allDone ? '🔓 금고 열러 가기' : '🔒 잠김'}
-    </button>
+    <div class="room-grid">
+      ${U.rooms.map((r, idx) => {
+        const done = S.doneRooms.includes(r.id);
+        const unlocked = cfg.freeOrder || idx === 0 || S.doneRooms.includes(U.rooms[idx - 1].id);
+        const prog = S.roomProgress[r.id] || 0;
+        const stTxt = done ? '✅ 완료 · 열쇠 획득!' : !unlocked ? '🔒 이전 구역 완료 후 열림' : prog > 0 ? `진행 중 (${prog}/4) ▶` : '탐험 시작 (4문항) ▶';
+        return `
+          <div class="room-card ${done ? 'done' : ''} ${!unlocked ? 'locked' : ''}" data-rid="${r.id}">
+            <div class="room-top">
+              <span class="room-badge">${done ? 'CLEAR' : `STAGE 0${r.id}`}</span>
+              <div class="room-key-pill">${done ? r.key : '🔑'}</div>
+            </div>
+            <div style="font-size:1.85rem;line-height:1;">${r.icon}</div>
+            <div class="room-name">${r.name}</div>
+            <div class="room-sub">${r.sub}</div>
+            <div class="room-status">${stTxt}</div>
+          </div>`;
+      }).join('')}
+    </div>
+    <div class="vault-banner ${allDone ? 'ready' : ''}" id="map-vault">
+      <div>
+        <div style="font-size:0.78rem;font-weight:800;color:${allDone ? 'var(--accent-light)' : 'var(--text-muted)'};margin-bottom:3px;">
+          ${allDone ? '✨ 모든 열쇠 수집 완료!' : `🔒 최종 관문 (${doneCount}/5 열쇠)`}
+        </div>
+        <div style="font-family:var(--font-title);font-size:1.3rem;color:#fff;">${U.vaultTitle}</div>
+        <div style="font-size:0.83rem;color:var(--text-sub);margin-top:2px;">
+          ${allDone ? '모은 5개 열쇠 글자를 바르게 배열해 최종 탈출에 성공하세요!' : '5개 구역에서 열쇠 글자를 모두 모으면 최종 관문이 열립니다.'}
+        </div>
+      </div>
+      <button type="button" class="btn ${allDone ? 'btn-accent' : 'btn-outline'}" ${allDone ? '' : 'disabled'}>
+        ${allDone ? '🔓 최종 해제하러 가기' : '🔒 잠김'}
+      </button>
+    </div>
   `;
-  vb.onclick = allDone ? () => { sfx.unlock(); renderVault(); } : null;
+
+  $$('#screen-map .room-card').forEach(el => {
+    el.onclick = () => {
+      if (el.classList.contains('locked')) { sfx.wrong(); showToast('🔒 이전 구역을 먼저 완료해 주세요!'); return; }
+      sfx.click();
+      openRoom(Number(el.dataset.rid));
+    };
+  });
+  if (allDone) $('#map-vault').onclick = () => { sfx.unlock(); renderVault(); };
 }
 
 /* =========================================================
-   ROOM & MISSION RENDERER
+   4. ROOM & MISSION (Self-Learning + 4-Player Rotation + Progressive Hints)
 ========================================================= */
 let missionFirstTry = true;
 let hintLevel = 0;
 
-function openRoom(roomId) {
-  S.currentRoom = roomId;
-  if (S.roomProgress[roomId] == null) S.roomProgress[roomId] = 0;
-  if (S.doneRooms.includes(roomId)) S.roomProgress[roomId] = 0; // allow replay from mission 0
-  saveState();
+function openRoom(rid) {
+  const S = getUnitState();
+  S.currentRoom = rid;
+  if (S.roomProgress[rid] == null || S.doneRooms.includes(rid)) S.roomProgress[rid] = 0;
+  saveApp();
   renderMission();
 }
 
 function renderMission() {
-  const room = ROOMS.find(r => r.id === S.currentRoom);
+  const U = getUnitData(), S = getUnitState();
+  const room = U.rooms.find(r => r.id === S.currentRoom);
   if (!room) return renderMap();
   const mIdx = S.roomProgress[room.id] || 0;
-  if (mIdx >= room.missions.length) {
-    return completeRoom(room);
-  }
+  if (mIdx >= room.missions.length) return completeRoom(room);
+
   const m = room.missions[mIdx];
   missionFirstTry = true;
   hintLevel = 0;
 
+  // Assign rotating leader for 4-player collaboration
+  const leaderIdx = mIdx % 4;
+  const role = ROLES[leaderIdx];
+  const leaderName = (APP.members && APP.members[leaderIdx]) || `모둠원 ${leaderIdx + 1}`;
+
   showScreen('screen-room');
   const el = $('#screen-room');
-
-  const dots = room.missions.map((_, i) =>
-    `<span class="step-dot ${i < mIdx ? 'ok' : i === mIdx ? 'cur' : ''}"></span>`
-  ).join('');
+  const dots = room.missions.map((_, i) => `<span class="step-dot ${i < mIdx ? 'ok' : i === mIdx ? 'cur' : ''}"></span>`).join('');
 
   el.innerHTML = `
     <div class="mission-nav">
-      <button class="btn btn-outline btn-sm" id="back-map-btn">← 지도로</button>
-      <div style="font-family:var(--font-title);font-size:1.05rem;color:var(--gold-light);">${room.icon} ${room.name}</div>
+      <button type="button" class="btn btn-outline btn-sm" id="back-map-btn">← 지도로</button>
+      <div style="font-family:var(--font-title);font-size:1.05rem;color:var(--accent-light);">${room.icon} ${room.name}</div>
       <div class="step-dots">${dots}</div>
     </div>
 
-    <div class="paper-card">
-      <span class="paper-tag">${room.exhibit.tag}</span>
-      <div class="paper-title">${room.exhibit.title}</div>
-      ${room.exhibit.html}
+    <div class="paper-card" id="exhibit-card">
+      <div class="paper-head">
+        <span class="paper-tag">${room.exhibit.tag}</span>
+        <button type="button" id="toggle-exhibit" style="background:none;border:1px solid #b5a27d;color:#475569;border-radius:6px;padding:2px 8px;font-size:0.74rem;font-weight:700;cursor:pointer;">접기 ▲</button>
+      </div>
+      <div id="exhibit-content">
+        <div class="paper-title">${room.exhibit.title}</div>
+        ${room.exhibit.html}
+      </div>
     </div>
 
-    <div class="panel" id="mission-panel">
+    <div class="panel">
+      <div class="leader-strip">
+        <span>🎯 이번 문제 진행 리더: <strong>${role.icon} ${esc(leaderName)} (${role.title})</strong></span>
+        <span style="font-size:0.76rem;opacity:0.9;">💬 ${role.desc}</span>
+      </div>
       <div class="q-badge-row">
         <span class="q-tag ${m.fun ? 'fun' : ''}">${m.tag}</span>
         <span class="q-tag">미션 ${mIdx + 1} / ${room.missions.length}</span>
@@ -1604,8 +1732,12 @@ function renderMission() {
       <div id="puzzle-body"></div>
 
       <div class="hint-row">
-        <button type="button" class="btn btn-outline btn-sm" id="hint-btn">💡 힌트 보기 (1단계)</button>
-        <span style="font-size:0.78rem;color:var(--text-muted);">힌트는 최대 2단계까지 볼 수 있어요</span>
+        <button type="button" class="btn btn-outline btn-sm" id="hint-btn">
+          ${m.chosung ? '🔤 1단계 초성 힌트 보기' : '💡 1단계 힌트 보기'}
+        </button>
+        <span style="font-size:0.76rem;color:var(--text-muted);">
+          ${m.chosung ? '1단계 초성 → 2·3단계 점점 더 쉽게 열려요!' : `최대 ${m.hints.length}단계까지 힌트를 볼 수 있어요`}
+        </span>
       </div>
       <div class="hint-box" id="hint-box"></div>
       <div class="feedback-box" id="feedback-box"></div>
@@ -1614,22 +1746,35 @@ function renderMission() {
   `;
 
   $('#back-map-btn').onclick = () => { sfx.click(); renderMap(); };
+  $('#toggle-exhibit').onclick = () => {
+    const ec = $('#exhibit-content');
+    const open = ec.style.display !== 'none';
+    ec.style.display = open ? 'none' : 'block';
+    $('#toggle-exhibit').textContent = open ? '단서 펼치기 ▼' : '접기 ▲';
+  };
 
-  // Hint handler
   $('#hint-btn').onclick = () => {
     sfx.click();
     if (hintLevel < m.hints.length) {
       hintLevel++;
       S.hintsUsed++;
-      saveState();
+      saveApp();
       const hb = $('#hint-box');
       hb.classList.add('show');
-      hb.innerHTML = m.hints.slice(0, hintLevel).map((h, i) => `<div><strong>💡 힌트 ${i + 1}:</strong> ${h}</div>`).join('');
+      hb.innerHTML = m.hints.slice(0, hintLevel).map((h, i) => {
+        if (h === 'CHOSUNG' && m.chosung) {
+          return `<div><strong>🔤 1단계 초성 힌트:</strong> <span class="hint-chosung">${m.chosung}</span></div>`;
+        }
+        const lbl = m.chosung
+          ? (i === 1 ? '💡 2단계 쉬운 힌트:' : '✨ 3단계 결정적 힌트:')
+          : `💡 ${i + 1}단계 힌트:`;
+        return `<div style="margin-top:${i > 0 ? 5 : 0}px;"><strong>${lbl}</strong> ${h}</div>`;
+      }).join('');
       if (hintLevel >= m.hints.length) {
         $('#hint-btn').textContent = '💡 모든 힌트 확인 완료';
         $('#hint-btn').disabled = true;
       } else {
-        $('#hint-btn').textContent = `💡 힌트 더 보기 (${hintLevel + 1}단계)`;
+        $('#hint-btn').textContent = `💡 ${hintLevel + 1}단계 더 쉬운 힌트 보기`;
       }
     }
   };
@@ -1637,208 +1782,154 @@ function renderMission() {
   const body = $('#puzzle-body');
   if (m.type === 'choice') mountChoice(body, m, room, mIdx);
   else if (m.type === 'input') mountInput(body, m, room, mIdx);
-  else if (m.type === 'classify') mountClassify(body, m, room, mIdx);
+  else if (m.type === 'classify2' || m.type === 'classify3') mountClassify(body, m, room, mIdx);
   else if (m.type === 'match') mountMatch(body, m, room, mIdx);
 }
 
-function onMissionSolved(m, room, mIdx) {
+function onSolved(m, room, mIdx) {
+  const S = getUnitState();
   sfx.ok();
   S.attempts++;
   if (missionFirstTry) S.correctFirst++;
-  saveState();
+  saveApp();
 
   const fb = $('#feedback-box');
   fb.className = 'feedback-box ok';
   fb.innerHTML = `<strong>🎉 정답입니다!</strong><br>${m.explain}`;
 
   const isLast = mIdx === room.missions.length - 1;
-  $('#next-wrap').innerHTML = `
-    <button class="btn btn-teal" id="next-m-btn">
-      ${isLast ? '🔑 황금 열쇠 글자 받기 ▶' : '다음 미션으로 ▶'}
-    </button>
-  `;
+  $('#next-wrap').innerHTML = `<button type="button" class="btn btn-teal" id="next-m-btn">${isLast ? '🔑 황금 열쇠 글자 받기 ▶' : '다음 미션으로 ▶'}</button>`;
   $('#next-m-btn').onclick = () => {
     sfx.click();
     S.roomProgress[room.id] = mIdx + 1;
-    saveState();
+    saveApp();
     renderMission();
   };
 }
 
-function onMissionWrong(msg) {
+function onWrong(msg) {
+  const S = getUnitState();
   sfx.wrong();
-  if (missionFirstTry) {
-    S.attempts++;
-    missionFirstTry = false;
-  }
+  if (missionFirstTry) { S.attempts++; missionFirstTry = false; }
   deductLife();
   const fb = $('#feedback-box');
   fb.className = 'feedback-box bad';
-  fb.innerHTML = `<strong>😅 다시 생각해 볼까요?</strong><br>${msg}`;
+  fb.innerHTML = `<strong>😅 다시 의논해 볼까요?</strong><br>${msg}`;
 }
 
-/* Puzzle Type 1: Multiple Choice (shuffled deterministically per render) */
+/* Puzzle: Choice */
 function mountChoice(container, m, room, mIdx) {
-  const indexed = m.options.map((text, idx) => ({ text, isAns: idx === m.answer }));
-  // Shuffle options so answer isn't always #1
-  for (let i = indexed.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
-  }
-  const nums = ['①', '②', '③', '④'];
-  container.innerHTML = `<div class="choice-list">${
-    indexed.map((opt, i) => `
-      <button type="button" class="choice-btn" data-idx="${i}">
-        <span class="choice-num">${nums[i]}</span>
-        <span>${opt.text}</span>
-      </button>
-    `).join('')
-  }</div>`;
-
-  let solved = false;
+  const opts = m.options.map((text, idx) => ({ text, ok: idx === m.answer }));
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  const nums = ['①','②','③','④'];
+  container.innerHTML = `<div class="choice-list">${opts.map((o, i) => `
+    <button type="button" class="choice-btn" data-i="${i}"><span class="choice-num">${nums[i]}</span><span>${o.text}</span></button>
+  `).join('')}</div>`;
+  let done = false;
   container.querySelectorAll('.choice-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (solved) return;
-      const opt = indexed[Number(btn.dataset.idx)];
-      if (opt.isAns) {
-        solved = true;
-        btn.classList.add('correct');
+    btn.onclick = () => {
+      if (done) return;
+      const o = opts[Number(btn.dataset.i)];
+      if (o.ok) {
+        done = true; btn.classList.add('correct');
         container.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
-        onMissionSolved(m, room, mIdx);
+        onSolved(m, room, mIdx);
       } else {
-        btn.classList.add('wrong');
-        btn.disabled = true;
-        onMissionWrong('위의 전시 자료나 힌트를 확인한 뒤 다른 보기를 골라 보세요!');
+        btn.classList.add('wrong'); btn.disabled = true;
+        onWrong('위의 교과서 단서 노트나 힌트를 모둠원들과 다시 살펴보세요!');
       }
-    });
+    };
   });
 }
 
-/* Puzzle Type 2: Text Input Lock */
+/* Puzzle: Input Lock */
 function mountInput(container, m, room, mIdx) {
   const boxes = Array.from({ length: m.charCount }, () => `<div class="char-box">?</div>`).join('');
   container.innerHTML = `
     <div class="input-lock-wrap">
-      <div class="char-boxes" id="char-boxes">${boxes}</div>
+      <div class="char-boxes">${boxes}</div>
       <div class="input-row">
-        <input type="text" id="lock-in" class="text-input" maxlength="${m.charCount + 4}" placeholder="${m.placeholder || '정답을 입력하세요'}" autocomplete="off">
-        <button type="button" class="btn btn-gold" id="lock-submit">확인</button>
+        <input type="text" id="lock-in" class="text-input" maxlength="${m.charCount + 4}" placeholder="${m.placeholder || '정답 입력'}" autocomplete="off">
+        <button type="button" class="btn btn-accent" id="lock-go">확인</button>
       </div>
-    </div>
-  `;
+    </div>`;
   const inp = container.querySelector('#lock-in');
   const boxEls = [...container.querySelectorAll('.char-box')];
-  let solved = false;
-
+  let done = false;
   inp.addEventListener('input', () => {
     const v = inp.value.replace(/\s+/g, '');
     boxEls.forEach((b, i) => b.textContent = v[i] || '?');
   });
-
   function check() {
-    if (solved) return;
-    const val = inp.value.replace(/\s+/g, '');
-    if (!val) { showToast('정답을 입력해 주세요!'); return; }
-    if (m.answers.includes(val)) {
-      solved = true;
-      inp.disabled = true;
-      container.querySelector('#lock-submit').disabled = true;
-      boxEls.forEach((b, i) => {
-        b.textContent = val[i] || '';
-        b.style.borderColor = 'var(--teal)';
-        b.style.color = 'var(--teal)';
-      });
-      onMissionSolved(m, room, mIdx);
+    if (done) return;
+    const v = inp.value.replace(/\s+/g, '');
+    if (!v) { showToast('정답을 입력해 주세요!'); return; }
+    if (m.answers.map(a => a.replace(/\s+/g, '')).includes(v)) {
+      done = true; inp.disabled = true; container.querySelector('#lock-go').disabled = true;
+      boxEls.forEach((b, i) => { b.textContent = v[i] || ''; b.style.borderColor = 'var(--teal)'; b.style.color = 'var(--teal)'; });
+      onSolved(m, room, mIdx);
     } else {
-      inp.style.animation = 'shake 0.4s';
-      setTimeout(() => inp.style.animation = '', 420);
-      onMissionWrong(`'${esc(val)}'은(는) 자물쇠 암호가 아니에요. 글자 수(${m.charCount}글자)와 힌트를 확인해 보세요!`);
+      inp.style.animation = 'shake 0.4s'; setTimeout(() => inp.style.animation = '', 420);
+      onWrong(`'${esc(v)}'은(는) 암호가 아니에요! 글자 수(${m.charCount}글자)를 확인하고 필요하면 초성/단계별 힌트를 열어 보세요.`);
     }
   }
-  container.querySelector('#lock-submit').onclick = check;
+  container.querySelector('#lock-go').onclick = check;
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
 }
 
-/* Puzzle Type 3: Classify Cards */
+/* Puzzle: Classify (2 or 3 categories) */
 function mountClassify(container, m, room, mIdx) {
   const picks = Array(m.items.length).fill(null);
-  let solved = false;
-
+  let done = false;
   container.innerHTML = `
     <div class="classify-list">
       ${m.items.map((it, i) => `
         <div class="classify-item" id="cl-${i}">
           <div class="classify-text">${it.text}</div>
           <div class="classify-btns">
-            <button type="button" class="toggle-pill" data-i="${i}" data-v="std">표준어</button>
-            <button type="button" class="toggle-pill" data-i="${i}" data-v="dia">방언</button>
+            ${m.labels.map((lbl, li) => `<button type="button" class="toggle-pill" data-i="${i}" data-v="${li}">${lbl}</button>`).join('')}
           </div>
         </div>
       `).join('')}
     </div>
-    <button type="button" class="btn btn-gold btn-full" id="cl-check">✅ 분류 결과 확인하기</button>
+    <button type="button" class="btn btn-accent btn-full" id="cl-check">✅ 분류 결과 확인하기</button>
   `;
-
   container.querySelectorAll('.toggle-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (solved) return;
+    btn.onclick = () => {
+      if (done) return;
       sfx.click();
-      const i = Number(btn.dataset.i);
-      const v = btn.dataset.v;
+      const i = Number(btn.dataset.i), v = Number(btn.dataset.v);
       picks[i] = v;
       const row = container.querySelector(`#cl-${i}`);
       row.classList.remove('bad', 'ok');
-      row.querySelectorAll('.toggle-pill').forEach(b => b.classList.remove('active-std', 'active-dia'));
-      btn.classList.add(v === 'std' ? 'active-std' : 'active-dia');
-    });
+      row.querySelectorAll('.toggle-pill').forEach(b => b.classList.remove('sel-0','sel-1','sel-2'));
+      btn.classList.add(`sel-${v}`);
+    };
   });
-
   container.querySelector('#cl-check').onclick = () => {
-    if (solved) return;
-    if (picks.some(p => p === null)) {
-      showToast('4가지 상황 카드를 모두 선택해 주세요!');
-      return;
-    }
-    let allOk = true;
+    if (done) return;
+    if (picks.some(p => p === null)) { showToast('모든 카드를 하나씩 선택해 주세요!'); return; }
+    let ok = true;
     m.items.forEach((it, i) => {
       const row = container.querySelector(`#cl-${i}`);
-      if (picks[i] === it.answer) {
-        row.classList.remove('bad');
-        row.classList.add('ok');
-      } else {
-        allOk = false;
-        row.classList.remove('ok');
-        row.classList.add('bad');
-      }
+      if (picks[i] === it.answer) { row.classList.remove('bad'); row.classList.add('ok'); }
+      else { ok = false; row.classList.remove('ok'); row.classList.add('bad'); }
     });
-    if (allOk) {
-      solved = true;
-      container.querySelector('#cl-check').disabled = true;
-      onMissionSolved(m, room, mIdx);
-    } else {
-      onMissionWrong('빨간색으로 표시된 상황을 다시 확인해 보세요! 정보 전달인지, 친밀한 대화인지 생각해 보면 쉬워요.');
-    }
+    if (ok) { done = true; container.querySelector('#cl-check').disabled = true; onSolved(m, room, mIdx); }
+    else onWrong('빨간색으로 표시된 카드를 모둠원들과 다시 살펴보고 고쳐 보세요!');
   };
 }
 
-/* Puzzle Type 4: Match Pairs (Tap left -> Tap right) */
+/* Puzzle: Match Pairs */
 function mountMatch(container, m, room, mIdx) {
   const lefts = m.pairs.map((p, i) => ({ id: i, text: p.left }));
   const rights = m.pairs.map((p, i) => ({ id: i, text: p.right }));
-  // Shuffle right column ensuring not identical order
-  for (let i = rights.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [rights[i], rights[j]] = [rights[j], rights[i]];
-  }
-  if (rights.every((r, idx) => r.id === idx) && rights.length > 1) {
-    [rights[0], rights[1]] = [rights[1], rights[0]];
-  }
+  for (let i = rights.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rights[i], rights[j]] = [rights[j], rights[i]]; }
+  if (rights.every((r, idx) => r.id === idx) && rights.length > 1) [rights[0], rights[1]] = [rights[1], rights[0]];
 
-  const tagColors = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6'];
-  const tagLabels = ['A', 'B', 'C', 'D'];
-  let activeLeft = null;
-  const links = {}; // leftId -> rightId
-  let solved = false;
+  const cols = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6'];
+  const lbls = ['A','B','C','D'];
+  let activeL = null, links = {}, done = false;
 
   function draw() {
     container.innerHTML = `
@@ -1847,67 +1938,42 @@ function mountMatch(container, m, room, mIdx) {
         <div class="match-col">
           ${lefts.map(l => {
             const linked = links[l.id] !== undefined;
-            const cls = (activeLeft === l.id ? ' picking' : '') + (linked ? ` mc-${l.id}` : '');
-            return `<button type="button" class="match-card${cls}" data-side="L" data-id="${l.id}">
-              <span>${l.text}</span>
-              ${linked ? `<span class="match-tag" style="background:${tagColors[l.id]}">${tagLabels[l.id]}</span>` : ''}
-            </button>`;
+            const cls = (activeL === l.id ? ' picking' : '') + (linked ? ` mc-${l.id}` : '');
+            return `<button type="button" class="match-card${cls}" data-s="L" data-id="${l.id}"><span>${l.text}</span>${linked ? `<span class="match-tag" style="background:${cols[l.id]}">${lbls[l.id]}</span>` : ''}</button>`;
           }).join('')}
         </div>
         <div class="match-col">
           ${rights.map(r => {
-            const ownerEntry = Object.entries(links).find(([, rid]) => rid === r.id);
-            const ownerId = ownerEntry ? Number(ownerEntry[0]) : null;
-            const cls = ownerId !== null ? ` mc-${ownerId}` : '';
-            return `<button type="button" class="match-card${cls}" data-side="R" data-id="${r.id}">
-              <span>${r.text}</span>
-              ${ownerId !== null ? `<span class="match-tag" style="background:${tagColors[ownerId]}">${tagLabels[ownerId]}</span>` : ''}
-            </button>`;
+            const ent = Object.entries(links).find(([, rid]) => rid === r.id);
+            const oid = ent ? Number(ent[0]) : null;
+            return `<button type="button" class="match-card${oid !== null ? ` mc-${oid}` : ''}" data-s="R" data-id="${r.id}"><span>${r.text}</span>${oid !== null ? `<span class="match-tag" style="background:${cols[oid]}">${lbls[oid]}</span>` : ''}</button>`;
           }).join('')}
         </div>
       </div>
-      <button type="button" class="btn btn-gold btn-full" id="match-check">✅ 연결 정답 확인하기</button>
+      <button type="button" class="btn btn-accent btn-full" id="m-check">✅ 연결 정답 확인하기</button>
     `;
-
     container.querySelectorAll('.match-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (solved) return;
+      btn.onclick = () => {
+        if (done) return;
         sfx.click();
-        const side = btn.dataset.side;
-        const id = Number(btn.dataset.id);
-        if (side === 'L') {
-          activeLeft = (activeLeft === id) ? null : id;
-          draw();
-        } else {
-          if (activeLeft === null) {
-            showToast('먼저 왼쪽 카드를 하나 선택해 주세요!');
-            return;
-          }
-          // remove any existing link pointing to this right id
+        const s = btn.dataset.s, id = Number(btn.dataset.id);
+        if (s === 'L') { activeL = (activeL === id) ? null : id; draw(); }
+        else {
+          if (activeL === null) { showToast('먼저 왼쪽 카드를 하나 선택해 주세요!'); return; }
           Object.keys(links).forEach(k => { if (links[k] === id) delete links[k]; });
-          links[activeLeft] = id;
-          activeLeft = null;
-          draw();
+          links[activeL] = id; activeL = null; draw();
         }
-      });
+      };
     });
-
-    container.querySelector('#match-check').onclick = () => {
-      if (solved) return;
-      if (Object.keys(links).length < m.pairs.length) {
-        showToast('모든 카드를 하나씩 연결해 주세요!');
-        return;
-      }
-      const allRight = m.pairs.every((_, i) => links[i] === i);
-      if (allRight) {
-        solved = true;
-        container.querySelector('#match-check').disabled = true;
-        onMissionSolved(m, room, mIdx);
+    container.querySelector('#m-check').onclick = () => {
+      if (done) return;
+      if (Object.keys(links).length < m.pairs.length) { showToast('모든 카드를 하나씩 연결해 주세요!'); return; }
+      if (m.pairs.every((_, i) => links[i] === i)) {
+        done = true; container.querySelector('#m-check').disabled = true; onSolved(m, room, mIdx);
       } else {
-        // Clear wrong links only so student keeps correct ones!
         Object.keys(links).forEach(k => { if (Number(k) !== links[k]) delete links[k]; });
         draw();
-        onMissionWrong('일부 짝이 잘못 연결되었어요! 맞은 짝은 남겨 두었으니, 남은 카드를 다시 연결해 보세요.');
+        onWrong('일부 짝이 엇갈렸어요! 맞은 짝은 그대로 남겨 두었으니 남은 카드를 다시 연결해 보세요.');
       }
     };
   }
@@ -1915,127 +1981,88 @@ function mountMatch(container, m, room, mIdx) {
 }
 
 /* =========================================================
-   ROOM COMPLETION REWARD MODAL
+   ROOM COMPLETION MODAL (With Self-Learning Summary!)
 ========================================================= */
 function completeRoom(room) {
-  if (!S.doneRooms.includes(room.id)) {
-    S.doneRooms.push(room.id);
-    saveState();
-  }
-  updateHud();
-  sfx.unlock();
+  const U = getUnitData(), S = getUnitState();
+  if (!S.doneRooms.includes(room.id)) { S.doneRooms.push(room.id); saveApp(); }
+  updateHud(); sfx.unlock();
+  const allDone = S.doneRooms.length === U.rooms.length;
 
   const ov = document.createElement('div');
   ov.className = 'modal-ov';
-  const allDone = S.doneRooms.length === ROOMS.length;
   ov.innerHTML = `
     <div class="modal-card" style="text-align:center;">
-      <span class="q-tag" style="margin-bottom:10px;display:inline-block;">${room.name} 클리어!</span>
-      <h2 style="font-family:var(--font-title);font-size:1.7rem;color:#fff;margin-top:6px;">황금 열쇠 글자 획득!</h2>
+      <span class="q-tag">${room.name} 클리어!</span>
+      <h2 style="font-family:var(--font-title);font-size:1.65rem;color:#fff;margin-top:8px;">황금 열쇠 글자 획득!</h2>
       <div class="reward-key">${room.key}</div>
-      <p style="font-size:0.95rem;color:var(--text-sub);line-height:1.6;margin-bottom:20px;">
-        축하해요, <strong style="color:#fff">${esc(S.name)}</strong>님!<br>
-        열쇠 글자 <strong style="color:var(--gold-light);font-size:1.15rem;">‘${room.key}’</strong>을(를) 얻었습니다.<br>
-        ${allDone ? '이제 5개의 열쇠를 모두 모았어요! 최종 보물 금고를 열어 볼까요?' : `남은 전시실은 ${ROOMS.length - S.doneRooms.length}곳이에요. 학습지에도 열쇠 글자를 꼭 기록해 두세요!`}
-      </p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button class="btn btn-gold" id="rw-go">${allDone ? '🔓 최후의 금고 열기' : '🗺️ 박물관 지도로 돌아가기'}</button>
+      <div class="paper-card" style="text-align:left;padding:13px 15px;margin-bottom:16px;">
+        <span class="paper-tag">📌 이 구역에서 스스로 배운 핵심 정리</span>
+        <div class="paper-body" style="font-size:0.86rem;">${room.summary}</div>
       </div>
+      <p style="font-size:0.88rem;color:var(--text-sub);margin-bottom:16px;">
+        ✍️ 기록 서기 친구는 학습지에 열쇠 글자 <strong style="color:var(--accent-light);">‘${room.key}’</strong>을(를) 꼭 적어 두세요!
+      </p>
+      <button type="button" class="btn btn-accent" id="rw-go">${allDone ? '🔓 최종 잠금장치 열러 가기' : '🗺️ 탐험 지도로 돌아가기'}</button>
     </div>
   `;
   document.body.appendChild(ov);
   ov.querySelector('#rw-go').onclick = () => {
-    sfx.click();
-    ov.remove();
-    if (allDone) renderVault();
-    else renderMap();
+    sfx.click(); ov.remove();
+    if (allDone) renderVault(); else renderMap();
   };
 }
 
 /* =========================================================
-   FINAL VAULT (5 Key Letters + 3 Decoys)
+   5. FINAL VAULT
 ========================================================= */
 function renderVault() {
+  const U = getUnitData(), S = getUnitState();
   showScreen('screen-vault');
-  const pool = [...FINAL_ANSWER, ...FINAL_DECOYS];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  const entered = []; // array of pool indices
-
+  const pool = [...U.finalAnswer, ...U.finalDecoys];
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const entered = [];
   const el = $('#screen-vault');
+
   function draw() {
     el.innerHTML = `
       <div class="panel" style="text-align:center;">
-        <span class="q-tag">최종 관문 · 중앙 보물 금고</span>
-        <h2 style="font-family:var(--font-title);font-size:1.8rem;margin:10px 0 8px;color:#fff;">
-          🔐 『전국 방언·표준어 대사전』 금고 해제
-        </h2>
-        <p style="font-size:0.93rem;color:var(--text-sub);line-height:1.6;">
-          5개 전시실에서 모은 <strong>열쇠 글자 5개</strong>를 바른 순서로 눌러 암호를 완성하세요!<br>
-          <span style="color:var(--gold-light);">(미끼 글자 3개가 섞여 있어요 · 힌트: “표준어와 방언 모두 소중한 ___ ___!”)</span>
+        <span class="q-tag">${U.code} · 최종 관문</span>
+        <h2 style="font-family:var(--font-title);font-size:1.75rem;margin:10px 0 7px;color:#fff;">${U.vaultTitle}</h2>
+        <p style="font-size:0.9rem;color:var(--text-sub);line-height:1.6;">
+          5개 구역에서 모은 <strong>열쇠 글자 5개</strong>를 바른 순서로 눌러 암호를 완성하세요!<br>
+          <span style="color:var(--accent-light);">(미끼 글자 3개 주의 · 힌트: “${U.vaultHint}”)</span>
         </p>
-
         <div class="vault-slots">
           ${Array.from({ length: 5 }, (_, i) => {
-            const pIdx = entered[i];
-            const ch = pIdx !== undefined ? pool[pIdx] : '';
-            return `<div class="vault-slot ${ch ? 'filled' : ''}" data-slot="${i}" title="누르면 지워져요">${ch}</div>`;
+            const p = entered[i]; const ch = p !== undefined ? pool[p] : '';
+            return `<div class="vault-slot ${ch ? 'filled' : ''}" data-slot="${i}">${ch}</div>`;
           }).join('')}
         </div>
-
         <div class="vault-tiles">
-          ${pool.map((ch, idx) => `
-            <button type="button" class="vault-tile" data-pidx="${idx}" ${entered.includes(idx) ? 'disabled' : ''}>${ch}</button>
-          `).join('')}
+          ${pool.map((ch, idx) => `<button type="button" class="vault-tile" data-p="${idx}" ${entered.includes(idx) ? 'disabled' : ''}>${ch}</button>`).join('')}
         </div>
-
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline" id="v-clear">↺ 다시 입력</button>
-          <button type="button" class="btn btn-gold" id="v-open" ${entered.length < 5 ? 'disabled' : ''}>🔓 대사전 금고 열기</button>
+          <button type="button" class="btn btn-outline" id="v-clr">↺ 다시 입력</button>
+          <button type="button" class="btn btn-accent" id="v-ok" ${entered.length < 5 ? 'disabled' : ''}>🔓 최종 암호 해제</button>
         </div>
         <div class="feedback-box" id="v-fb"></div>
-        <div style="margin-top:14px;">
-          <button type="button" class="btn btn-outline btn-sm" id="v-map">← 박물관 지도로</button>
-        </div>
+        <div style="margin-top:12px;"><button type="button" class="btn btn-outline btn-sm" id="v-map">← 탐험 지도로</button></div>
       </div>
     `;
-
-    el.querySelectorAll('.vault-tile').forEach(btn => {
-      btn.onclick = () => {
-        if (entered.length >= 5) return;
-        sfx.key();
-        entered.push(Number(btn.dataset.pidx));
-        draw();
-      };
-    });
-    el.querySelectorAll('.vault-slot').forEach(sl => {
-      sl.onclick = () => {
-        const idx = Number(sl.dataset.slot);
-        if (entered[idx] !== undefined) {
-          sfx.click();
-          entered.splice(idx, 1);
-          draw();
-        }
-      };
-    });
-    el.querySelector('#v-clear').onclick = () => { sfx.click(); entered.length = 0; draw(); };
+    el.querySelectorAll('.vault-tile').forEach(b => b.onclick = () => { if (entered.length < 5) { sfx.key(); entered.push(Number(b.dataset.p)); draw(); } });
+    el.querySelectorAll('.vault-slot').forEach(s => s.onclick = () => { const i = Number(s.dataset.slot); if (entered[i] !== undefined) { sfx.click(); entered.splice(i, 1); draw(); } });
+    el.querySelector('#v-clr').onclick = () => { sfx.click(); entered.length = 0; draw(); };
     el.querySelector('#v-map').onclick = () => { sfx.click(); renderMap(); };
-    el.querySelector('#v-open').onclick = () => {
-      const word = entered.map(i => pool[i]).join('');
-      if (word === FINAL_ANSWER.join('')) {
-        S.finished = true;
-        S.endAt = Date.now();
-        saveState();
-        sfx.victory();
-        launchConfetti();
-        renderEnding();
+    el.querySelector('#v-ok').onclick = () => {
+      if (entered.map(i => pool[i]).join('') === U.finalAnswer.join('')) {
+        S.finished = true; S.endAt = Date.now(); saveApp();
+        sfx.victory(); launchConfetti(); renderEnding();
       } else {
         sfx.wrong();
         const fb = el.querySelector('#v-fb');
         fb.className = 'feedback-box bad';
-        fb.innerHTML = `<strong>🔒 암호가 일치하지 않아요!</strong><br>상단에 모은 5개 열쇠 글자(<strong>우 · 리 · 말 · 보 · 물</strong>)를 순서대로 조합해 보세요!`;
+        fb.innerHTML = `<strong>🔒 암호가 일치하지 않아요!</strong><br>상단 바에 모은 5개 열쇠 글자(<strong>${U.finalAnswer.join(' · ')}</strong>)를 순서대로 조합해 보세요!`;
       }
     };
   }
@@ -2043,200 +2070,149 @@ function renderVault() {
 }
 
 /* =========================================================
-   ENDING & REPORT
+   6. ENDING REPORT (With Quick Switch to Other Unit!)
 ========================================================= */
 function renderEnding() {
+  const U = getUnitData(), S = getUnitState();
+  const otherUid = U.id === 'dialect' ? 'time' : 'dialect';
+  const otherU = UNITS[otherUid];
   showScreen('screen-ending');
-  const elapsedSec = Math.max(1, Math.floor(((S.endAt || Date.now()) - S.startAt) / 1000));
+
+  const elapsed = Math.max(1, Math.floor(((S.endAt || Date.now()) - S.startAt) / 1000));
   const acc = S.attempts > 0 ? Math.min(100, Math.round((S.correctFirst / S.attempts) * 100)) : 100;
-  let grade = 'B', title = '성실한 우리말 탐험가';
-  if (acc >= 85 && S.hintsUsed <= 4) { grade = 'S'; title = '전설의 우리말 마스터'; }
-  else if (acc >= 65) { grade = 'A'; title = '명탐정 우리말 박사'; }
+  let grade = 'B', label = '성실한 국어 탐험 모둠';
+  if (acc >= 85 && S.hintsUsed <= 5) { grade = 'S'; label = '전설의 국어 마스터 모둠'; }
+  else if (acc >= 65) { grade = 'A'; label = '명탐정 국어 박사 모둠'; }
 
   const el = $('#screen-ending');
   el.innerHTML = `
     <div class="panel" style="text-align:center;">
-      <span class="q-tag" style="margin-bottom:12px;display:inline-block;">🎉 방탈출 성공 · 대사전 구출 완료!</span>
-      <div class="grade-circle">${grade}</div>
-      <h2 style="font-family:var(--font-title);font-size:1.85rem;color:#fff;margin-bottom:6px;">
-        ${esc(S.name)}님은 <span style="color:var(--gold-light);">${title}</span>!
+      <span class="q-tag">🎉 ${U.shortName} 방탈출 대성공!</span>
+      <div class="grade-circle" style="margin-top:12px;">${grade}</div>
+      <h2 style="font-family:var(--font-title);font-size:1.8rem;color:#fff;margin-bottom:6px;">
+        ${esc(APP.teamName)} — <span style="color:var(--accent-light);">${label}</span>!
       </h2>
-      <p style="font-size:0.93rem;color:var(--text-sub);line-height:1.6;">
-        황금 암호 <strong style="color:var(--gold-light);">「우리말보물」</strong>로 금고를 열어
-        『전국 방언·표준어 대사전』을 무사히 구해 냈습니다!
+      <p style="font-size:0.9rem;color:var(--text-sub);line-height:1.6;">
+        최종 암호 <strong style="color:var(--accent-light);">「${U.finalAnswer.join('')}」</strong>을(를) 해제하며 ${U.shortName} 단원을 완벽히 정복했습니다!
       </p>
 
       <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-val">${fmtTime(elapsedSec)}</div>
-          <div class="stat-lbl">소요 시간</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">${acc}%</div>
-          <div class="stat-lbl">첫 시도 정답률</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">${S.hintsUsed}회</div>
-          <div class="stat-lbl">힌트 사용</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">${cfg.lives === 0 ? '∞' : `${S.lives}/${cfg.lives}`}</div>
-          <div class="stat-lbl">남은 하트</div>
-        </div>
+        <div class="stat-box"><div class="stat-val">${fmtTime(elapsed)}</div><div class="stat-lbl">소요 시간</div></div>
+        <div class="stat-box"><div class="stat-val">${acc}%</div><div class="stat-lbl">첫 시도 정답률</div></div>
+        <div class="stat-box"><div class="stat-val">${S.hintsUsed}회</div><div class="stat-lbl">힌트 사용</div></div>
+        <div class="stat-box"><div class="stat-val">${cfg.lives === 0 ? '∞' : `${S.lives}/${cfg.lives}`}</div><div class="stat-lbl">남은 하트</div></div>
       </div>
 
       <div class="paper-card" style="text-align:left;">
-        <span class="paper-tag">오늘의 국어 핵심 정리</span>
-        <div class="paper-body">
-          ✅ <strong>표준어</strong>는 누구나 정확하게 소통하기 위한 공통의 말, <strong>방언</strong>은 지역의 자연환경·생활 모습·옛 우리말이 담긴 소중한 말이에요.<br>
-          ✅ <strong>뉴스·발표</strong>에는 표준어가, <strong>고향 가족 대화·전통시장</strong>에는 방언이 잘 어울려요.<br>
-          ✅ 제주 <strong>곶자왈·무레질·숨비소리·돔베고기</strong>, 안동 <strong>국시</strong>, 부추 방언(<strong>세오리·정구지·푸추·솔</strong>), 지역별 <strong>어린 왕자</strong>처럼 <strong>표준어와 방언 모두 소중한 우리말 보물</strong>입니다!
-        </div>
+        <span class="paper-tag">📌 ${U.shortName} 단원 핵심 총정리</span>
+        <div class="paper-body">${U.summaryHTML}</div>
       </div>
 
-      <div style="text-align:left;margin-bottom:18px;">
-        <label class="field-label" for="refl-in">✍️ 나의 방탈출 소감 한 줄 (학습지에도 적어 보세요!)</label>
-        <input id="refl-in" class="text-input" style="margin-bottom:8px;" placeholder="예: 방언이 틀린 말이 아니라 소중한 문화 자산이라는 걸 알게 되었어요!" value="${esc(S.reflection || '')}">
-        <div style="font-size:0.78rem;color:var(--text-muted);">이 화면을 캡처하거나 선생님께 보여 주어 탈출을 인증할 수 있어요.</div>
+      <div style="text-align:left;margin-bottom:16px;">
+        <label class="field-label" for="refl-in">✍️ 우리 모둠의 한 줄 소감 (학습지에도 기록해 보세요!)</label>
+        <input id="refl-in" class="text-input" placeholder="예: 4명이 역할을 나누어 교과서 단서를 찾으니 스스로 공부가 쏙쏙 되었어요!" value="${esc(S.reflection || '')}">
       </div>
 
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button class="btn btn-outline" id="end-map">🗺️ 전시실 다시 둘러보기</button>
-        <button class="btn btn-gold" id="end-restart">🔄 처음부터 새 탐험 시작</button>
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="end-lobby">🏠 단원 선택 로비로</button>
+        <button type="button" class="btn btn-teal" id="end-other">${otherU.icon} ${otherU.shortName} 단원도 도전하기 ▶</button>
+        <button type="button" class="btn btn-outline" id="end-replay">🔄 이 단원 다시 풀기</button>
       </div>
     </div>
   `;
 
-  el.querySelector('#refl-in').addEventListener('input', e => {
-    S.reflection = e.target.value;
-    saveState();
-  });
-  el.querySelector('#end-map').onclick = () => { sfx.click(); renderMap(); };
-  el.querySelector('#end-restart').onclick = () => {
+  el.querySelector('#refl-in').addEventListener('input', e => { S.reflection = e.target.value; saveApp(); });
+  el.querySelector('#end-lobby').onclick = () => { sfx.click(); renderLobby(); };
+  el.querySelector('#end-other').onclick = () => {
+    sfx.unlock();
+    APP.activeUnit = otherUid;
+    if (!APP.units[otherUid]) APP.units[otherUid] = initUnitState(otherUid);
+    saveApp();
+    document.body.dataset.unit = otherUid;
+    if (APP.units[otherUid].finished) renderEnding();
+    else renderBriefing();
+  };
+  el.querySelector('#end-replay').onclick = () => {
     sfx.click();
-    localStorage.removeItem(STATE_KEY);
-    S = null;
-    location.reload();
+    APP.units[U.id] = initUnitState(U.id);
+    saveApp();
+    renderMap();
   };
 }
 
 /* =========================================================
-   HIDDEN TEACHER MENU (Top-Left 5 Taps -> PIN 7942)
+   HIDDEN TEACHER MENU (Invisible Top-Left 5 Taps -> PIN 7942)
 ========================================================= */
-let cornerTaps = 0;
-let cornerTimer = null;
-
+let cornerTaps = 0, cornerTimer = null;
 $('#teacher-hotspot').addEventListener('click', () => {
   cornerTaps++;
   clearTimeout(cornerTimer);
-  cornerTimer = setTimeout(() => { cornerTaps = 0; }, 2200);
-  if (cornerTaps >= 5) {
-    cornerTaps = 0;
-    openTeacherPin();
-  }
+  cornerTimer = setTimeout(() => cornerTaps = 0, 2200);
+  if (cornerTaps >= 5) { cornerTaps = 0; openTeacherPin(); }
 });
-
-// Optional teacher shortcut on PC (Ctrl + Shift + T)
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey && e.shiftKey && (e.key === 'T' || e.key === 't')) {
-    e.preventDefault();
-    openTeacherPin();
-  }
+  if (e.ctrlKey && e.shiftKey && (e.key === 'T' || e.key === 't')) { e.preventDefault(); openTeacherPin(); }
 });
 
 function openTeacherPin() {
   if ($('#teacher-pin-ov')) return;
   let pin = '';
   const ov = document.createElement('div');
-  ov.id = 'teacher-pin-ov';
-  ov.className = 'modal-ov';
+  ov.id = 'teacher-pin-ov'; ov.className = 'modal-ov';
 
   function draw() {
     ov.innerHTML = `
-      <div class="modal-card" style="max-width:360px;text-align:center;">
-        <h3 style="font-family:var(--font-title);font-size:1.45rem;color:var(--gold-light);margin-bottom:4px;">🔑 선생님 전용 메뉴</h3>
-        <p style="font-size:0.84rem;color:var(--text-sub);">비밀번호 4자리를 입력하세요</p>
-        <div class="pin-dots">
-          ${[0,1,2,3].map(i => `<div class="pin-dot ${pin[i] ? 'fill' : ''}">${pin[i] ? '●' : ''}</div>`).join('')}
-        </div>
+      <div class="modal-card" style="max-width:350px;text-align:center;">
+        <h3 style="font-family:var(--font-title);font-size:1.45rem;color:#ffd978;margin-bottom:4px;">🔑 선생님 전용 메뉴</h3>
+        <p style="font-size:0.83rem;color:var(--text-sub);">비밀번호 4자리를 입력하세요</p>
+        <div class="pin-dots">${[0,1,2,3].map(i => `<div class="pin-dot ${pin[i] ? 'fill' : ''}">${pin[i] ? '●' : ''}</div>`).join('')}</div>
         <div class="keypad-grid">
-          ${['1','2','3','4','5','6','7','8','9','←','0','확인'].map(k =>
-            `<button type="button" class="kp-btn ${k === '확인' ? 'ok' : ''}" data-k="${k}">${k}</button>`
-          ).join('')}
+          ${['1','2','3','4','5','6','7','8','9','←','0','확인'].map(k => `<button type="button" class="kp-btn ${k === '확인' ? 'ok' : ''}" data-k="${k}">${k}</button>`).join('')}
         </div>
-        <div id="pin-err" style="font-size:0.82rem;color:var(--coral);min-height:18px;margin-bottom:8px;"></div>
+        <div id="pin-err" style="font-size:0.8rem;color:var(--coral);min-height:18px;margin-bottom:8px;"></div>
         <button type="button" class="btn btn-outline btn-sm" id="pin-close">닫기</button>
-      </div>
-    `;
-
-    ov.querySelectorAll('.kp-btn').forEach(b => {
-      b.onclick = () => handleKey(b.dataset.k);
-    });
+      </div>`;
+    ov.querySelectorAll('.kp-btn').forEach(b => b.onclick = () => handleKey(b.dataset.k));
     ov.querySelector('#pin-close').onclick = closePin;
   }
-
   function handleKey(k) {
     sfx.key();
-    if (k === '←') {
-      pin = pin.slice(0, -1);
-      draw();
-    } else if (k === '확인') {
-      verify();
-    } else if (pin.length < 4) {
-      pin += k;
-      draw();
-      if (pin.length === 4) setTimeout(verify, 120);
-    }
+    if (k === '←') { pin = pin.slice(0, -1); draw(); }
+    else if (k === '확인') verify();
+    else if (pin.length < 4) { pin += k; draw(); if (pin.length === 4) setTimeout(verify, 120); }
   }
-
   function verify() {
-    if (pin === '7942') {
-      sfx.unlock();
-      closePin();
-      openTeacherPanel();
-    } else {
-      sfx.wrong();
-      pin = '';
-      draw();
-      const err = ov.querySelector('#pin-err');
-      if (err) err.textContent = '비밀번호가 올바르지 않습니다.';
-    }
+    if (pin === TEACHER_PIN) { sfx.unlock(); closePin(); openTeacherPanel(); }
+    else { sfx.wrong(); pin = ''; draw(); const er = ov.querySelector('#pin-err'); if (er) er.textContent = '비밀번호가 올바르지 않습니다.'; }
   }
-
-  function onKeyDown(e) {
+  function onKd(e) {
     if (e.key >= '0' && e.key <= '9') handleKey(e.key);
     else if (e.key === 'Backspace') handleKey('←');
     else if (e.key === 'Enter') verify();
     else if (e.key === 'Escape') closePin();
   }
-
-  function closePin() {
-    document.removeEventListener('keydown', onKeyDown);
-    ov.remove();
-  }
-
-  document.addEventListener('keydown', onKeyDown);
-  draw();
-  document.body.appendChild(ov);
+  function closePin() { document.removeEventListener('keydown', onKd); ov.remove(); }
+  document.addEventListener('keydown', onKd);
+  draw(); document.body.appendChild(ov);
 }
 
-function buildAnswerKeyHTML() {
-  const roomRows = ROOMS.map(r => {
+function buildUnitKeyHTML(uid) {
+  const U = UNITS[uid];
+  return U.rooms.map(r => {
     const ms = r.missions.map(m => {
-      let ans = '';
-      if (m.type === 'choice') ans = m.options[m.answer];
-      else if (m.type === 'input') ans = m.answers[0];
-      else if (m.type === 'classify') ans = '뉴스·발표(표준어) / 할머니·전통시장(방언)';
-      else if (m.type === 'match') ans = m.pairs.map(p => `${p.left.replace(/^[^\w가-힣]+/, '')}=${p.right}`).join(' · ');
-      return `&nbsp;&nbsp;• ${m.id} ${m.fun ? '[놀이]' : '[교과]'}: <b>${esc(ans)}</b>`;
+      let a = '';
+      if (m.type === 'choice') a = m.options[m.answer];
+      else if (m.type === 'input') a = m.answers[0] + (m.chosung ? ` (초성: ${m.chosung})` : '');
+      else if (m.type === 'classify2' || m.type === 'classify3') a = m.items.map((it, i) => `${i + 1}:${m.labels[it.answer]}`).join(', ');
+      else if (m.type === 'match') a = m.pairs.map(p => `${p.left.replace(/^[^\w가-힣]+/, '')}=${p.right}`).join(' / ');
+      return `&nbsp;• ${m.id} ${m.fun ? '[넌센스]' : '[교과]'}: <b>${esc(a)}</b>`;
     }).join('<br>');
-    return `<div style="margin-bottom:8px;"><b>${r.name}</b> (열쇠: <b>${r.key}</b>)<br>${ms}</div>`;
-  }).join('');
-  return roomRows + `<div><b>🔓 최종 보물 금고 암호:</b> <b>${FINAL_ANSWER.join('')}</b></div>`;
+    return `<div style="margin-bottom:7px;"><b>${r.name}</b> (열쇠: <b>${r.key}</b>)<br>${ms}</div>`;
+  }).join('') + `<div><b>🔓 최종 암호: ${U.finalAnswer.join('')}</b> (미끼: ${U.finalDecoys.join(', ')})</div>`;
 }
 
 function openTeacherPanel() {
-  let resetConfirm = false;
+  let resetStep = false, keyTab = 'dialect';
   const ov = document.createElement('div');
   ov.className = 'modal-ov';
 
@@ -2244,62 +2220,68 @@ function openTeacherPanel() {
     ov.innerHTML = `
       <div class="modal-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <h3 style="font-family:var(--font-title);font-size:1.5rem;color:var(--gold-light);">🔑 선생님 전용 관리 메뉴</h3>
+          <h3 style="font-family:var(--font-title);font-size:1.45rem;color:#ffd978;">🔑 선생님 전용 관리 메뉴</h3>
           <button type="button" class="btn btn-outline btn-sm" data-a="close">닫기</button>
         </div>
-        <p style="font-size:0.82rem;color:var(--text-sub);margin-bottom:6px;">
-          초등 6학년 국어 · 표준어와 방언 방탈출 수업 자료 및 설정
+        <p style="font-size:0.8rem;color:var(--text-sub);margin-bottom:6px;">
+          초6 국어 보완단원 2종 (표준어와 방언 · 시간 표현) 학습지·답안지 PDF 및 수업 설정
         </p>
 
-        <!-- PDF Downloads -->
         <div class="pdf-box">
-          <div style="font-size:0.86rem;font-weight:800;color:var(--teal);">📥 학습지 &amp; 교사용 답안지 PDF 다운로드</div>
+          <div style="font-size:0.84rem;font-weight:800;color:var(--teal);">📥 단원 1 · 표준어와 방언 PDF</div>
           <div class="pdf-item">
-            <div class="pdf-info">
-              <strong>📄 학생용 탐험 학습지 (PDF · 1페이지)</strong>
-              <small>A4 1장 인쇄용 · 4개 활동 + 방탈출 열쇠 기록칸</small>
-            </div>
+            <div class="pdf-info"><strong>📄 단원 1 학생용 학습지 (1페이지)</strong><small>4인 모둠 30분 탐험 활동지</small></div>
             <div class="pdf-actions">
-              <a class="btn btn-teal btn-sm" href="./worksheets/student-worksheet.pdf" download="표준어와_방언_방탈출_학생용_학습지.pdf">다운로드</a>
-              <a class="btn btn-outline btn-sm" href="./worksheets/student-worksheet.pdf" target="_blank" rel="noopener">미리보기</a>
+              <a class="btn btn-teal btn-sm" href="./worksheets/unit1-dialect-student.pdf" download="단원1_표준어와_방언_학생용_학습지.pdf">다운로드</a>
+              <a class="btn btn-outline btn-sm" href="./worksheets/unit1-dialect-student.pdf" target="_blank" rel="noopener">미리보기</a>
             </div>
           </div>
           <div class="pdf-item">
-            <div class="pdf-info">
-              <strong>📘 교사용 모범 답안지 &amp; 가이드 (PDF · 2페이지)</strong>
-              <small>학습지 모범답안 + 웹앱 15문항 정답표 + 수업 지도 팁</small>
-            </div>
+            <div class="pdf-info"><strong>📘 단원 1 교사용 답안지 &amp; 가이드 (2페이지)</strong><small>학습지 답안 + 20문항 정답표 + 넌센스 해설</small></div>
             <div class="pdf-actions">
-              <a class="btn btn-gold btn-sm" href="./worksheets/teacher-answer-key.pdf" download="표준어와_방언_방탈출_교사용_답안지.pdf">다운로드</a>
-              <a class="btn btn-outline btn-sm" href="./worksheets/teacher-answer-key.pdf" target="_blank" rel="noopener">미리보기</a>
+              <a class="btn btn-gold btn-sm" href="./worksheets/unit1-dialect-teacher.pdf" download="단원1_표준어와_방언_교사용_답안지.pdf">다운로드</a>
+              <a class="btn btn-outline btn-sm" href="./worksheets/unit1-dialect-teacher.pdf" target="_blank" rel="noopener">미리보기</a>
             </div>
           </div>
         </div>
 
-        <!-- Classroom Controls -->
+        <div class="pdf-box" style="background:rgba(56,189,248,0.09);border-color:rgba(56,189,248,0.38);">
+          <div style="font-size:0.84rem;font-weight:800;color:#7dd3fc;">📥 단원 2 · 시간 표현 PDF</div>
+          <div class="pdf-item">
+            <div class="pdf-info"><strong>📄 단원 2 학생용 학습지 (1페이지)</strong><small>어간·어미 + 7일 달력 + 순우리말 날짜 + 오류 고치기</small></div>
+            <div class="pdf-actions">
+              <a class="btn btn-cyan btn-sm" href="./worksheets/unit2-time-student.pdf" download="단원2_시간표현_학생용_학습지.pdf">다운로드</a>
+              <a class="btn btn-outline btn-sm" href="./worksheets/unit2-time-student.pdf" target="_blank" rel="noopener">미리보기</a>
+            </div>
+          </div>
+          <div class="pdf-item">
+            <div class="pdf-info"><strong>📘 단원 2 교사용 답안지 &amp; 가이드 (2페이지)</strong><small>학습지 답안 + 20문항 정답표 + 지도서 유의점</small></div>
+            <div class="pdf-actions">
+              <a class="btn btn-gold btn-sm" href="./worksheets/unit2-time-teacher.pdf" download="단원2_시간표현_교사용_답안지.pdf">다운로드</a>
+              <a class="btn btn-outline btn-sm" href="./worksheets/unit2-time-teacher.pdf" target="_blank" rel="noopener">미리보기</a>
+            </div>
+          </div>
+        </div>
+
         <div class="t-row">
-          <span>⏱ 제한 시간</span>
+          <span>⏱ 단원별 제한 시간</span>
           <div class="t-ctrl">
             <button type="button" class="t-chip" data-a="m-">-5분</button>
-            <strong style="min-width:48px;text-align:center;">${cfg.minutes}분</strong>
+            <strong style="min-width:46px;text-align:center;">${cfg.minutes}분</strong>
             <button type="button" class="t-chip" data-a="m+">+5분</button>
           </div>
         </div>
         <div class="t-row">
-          <span>❤️ 하트(목숨) 개수</span>
+          <span>❤️ 하트(목숨) 설정</span>
           <div class="t-ctrl">
-            <button type="button" class="t-chip ${cfg.lives === 3 ? 'on' : ''}" data-a="l3">3개</button>
-            <button type="button" class="t-chip ${cfg.lives === 5 ? 'on' : ''}" data-a="l5">5개</button>
-            <button type="button" class="t-chip ${cfg.lives === 0 ? 'on' : ''}" data-a="l0">무제한</button>
+            <button type="button" class="t-chip ${cfg.lives===3?'on':''}" data-a="l3">3개</button>
+            <button type="button" class="t-chip ${cfg.lives===5?'on':''}" data-a="l5">5개</button>
+            <button type="button" class="t-chip ${cfg.lives===0?'on':''}" data-a="l0">무제한</button>
           </div>
         </div>
         <div class="t-row">
-          <span>🗺️ 전시실 자유 순서 탐험</span>
-          <button type="button" class="t-chip ${cfg.freeOrder ? 'on' : ''}" data-a="free">${cfg.freeOrder ? '켜짐 (자유 선택)' : '꺼짐 (순차 진행)'}</button>
-        </div>
-        <div class="t-row">
-          <span>🔊 효과음</span>
-          <button type="button" class="t-chip ${cfg.sound ? 'on' : ''}" data-a="snd">${cfg.sound ? '켜짐' : '꺼짐'}</button>
+          <span>🗺️ 구역 자유 선택 모드</span>
+          <button type="button" class="t-chip ${cfg.freeOrder?'on':''}" data-a="free">${cfg.freeOrder ? '켜짐 (자유 선택)' : '꺼짐 (순차 진행)'}</button>
         </div>
         <div class="t-row">
           <span>⏭️ 현재 미션 건너뛰기</span>
@@ -2307,13 +2289,16 @@ function openTeacherPanel() {
         </div>
         <div class="t-row">
           <span>📋 화면에서 전체 정답표 보기</span>
-          <button type="button" class="t-chip" data-a="key">보기 / 숨기기</button>
+          <div class="t-ctrl">
+            <button type="button" class="t-chip" data-a="key1">단원1 답안</button>
+            <button type="button" class="t-chip" data-a="key2">단원2 답안</button>
+          </div>
         </div>
-        <div class="akey-box" id="t-akey">${buildAnswerKeyHTML()}</div>
-        <div class="t-row">
-          <span>🔄 이 기기 진행 기록 초기화</span>
+        <div class="akey-box" id="t-akey"></div>
+        <div class="t-row" style="border-bottom:none;">
+          <span>🔄 이 기기 전체 기록 초기화</span>
           <button type="button" class="t-chip" style="background:#b91c1c;border-color:#ef4444;color:#fff;" data-a="reset">
-            ${resetConfirm ? '한 번 더 누르면 초기화!' : '기록 초기화'}
+            ${resetStep ? '한 번 더 누르면 초기화!' : '전체 초기화'}
           </button>
         </div>
       </div>
@@ -2330,118 +2315,97 @@ function openTeacherPanel() {
     if (a === 'close') { ov.remove(); return; }
     if (a === 'm-') cfg.minutes = Math.max(15, cfg.minutes - 5);
     if (a === 'm+') cfg.minutes = Math.min(60, cfg.minutes + 5);
-    if (a === 'l3') { cfg.lives = 3; if (S) S.lives = Math.min(S.lives, 3); }
-    if (a === 'l5') { cfg.lives = 5; if (S) S.lives = Math.min(Math.max(S.lives, 1), 5); }
-    if (a === 'l0') { cfg.lives = 0; if (S) S.lives = 99; }
+    if (a === 'l3') { cfg.lives = 3; Object.values(APP.units).forEach(s => { if (s) s.lives = Math.min(s.lives, 3); }); }
+    if (a === 'l5') { cfg.lives = 5; Object.values(APP.units).forEach(s => { if (s) s.lives = Math.min(Math.max(s.lives, 1), 5); }); }
+    if (a === 'l0') { cfg.lives = 0; Object.values(APP.units).forEach(s => { if (s) s.lives = 99; }); }
     if (a === 'free') cfg.freeOrder = !cfg.freeOrder;
-    if (a === 'snd') cfg.sound = !cfg.sound;
-    if (a === 'key') {
+    if (a === 'key1' || a === 'key2') {
+      const uid = a === 'key1' ? 'dialect' : 'time';
       const box = ov.querySelector('#t-akey');
-      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+      if (box.style.display === 'block' && keyTab === uid) { box.style.display = 'none'; return; }
+      keyTab = uid;
+      box.innerHTML = buildUnitKeyHTML(uid);
+      box.style.display = 'block';
       return;
     }
     if (a === 'skip') {
+      const S = getUnitState();
       if (S && S.currentRoom) {
-        const cur = S.roomProgress[S.currentRoom] || 0;
-        S.roomProgress[S.currentRoom] = cur + 1;
-        saveState();
-        ov.remove();
-        renderMission();
-      } else {
-        showToast('진행 중인 전시실 미션이 있을 때 사용할 수 있어요.');
-      }
+        S.roomProgress[S.currentRoom] = (S.roomProgress[S.currentRoom] || 0) + 1;
+        saveApp(); ov.remove(); renderMission();
+      } else showToast('진행 중인 구역 미션 안에서 사용할 수 있어요.');
       return;
     }
     if (a === 'reset') {
-      if (!resetConfirm) {
-        resetConfirm = true;
-        draw();
-        return;
-      }
+      if (!resetStep) { resetStep = true; draw(); return; }
       localStorage.removeItem(STATE_KEY);
-      S = null;
-      ov.remove();
       location.reload();
       return;
     }
-    saveCfg();
-    if (S) { saveState(); updateHud(); }
+    saveCfg(); saveApp();
+    if (APP.activeUnit) updateHud();
     draw();
     if ($('#screen-map').classList.contains('active')) renderMap();
+    if ($('#screen-lobby').classList.contains('active')) renderLobby();
   });
 }
 
 /* =========================================================
-   AMBIENT DUST PARTICLES & VICTORY CONFETTI
+   AMBIENT DUST & CONFETTI
 ========================================================= */
 (function initDust() {
-  const c = $('#dust-canvas');
-  const ctx = c.getContext('2d');
+  const c = $('#dust-canvas'), ctx = c.getContext('2d');
   let W, H;
-  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
-  resize();
-  addEventListener('resize', resize);
-  const pts = Array.from({ length: 42 }, () => ({
-    x: Math.random() * innerWidth,
-    y: Math.random() * innerHeight,
-    r: Math.random() * 2 + 0.7,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: -Math.random() * 0.35 - 0.08,
-    a: Math.random() * 0.55 + 0.15
+  function rz() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  rz(); addEventListener('resize', rz);
+  const pts = Array.from({ length: 40 }, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 2 + 0.7, vx: (Math.random() - 0.5) * 0.25, vy: -Math.random() * 0.35 - 0.08, a: Math.random() * 0.5 + 0.15
   }));
-  function loop() {
+  (function loop() {
     ctx.clearRect(0, 0, W, H);
+    const col = document.body.dataset.unit === 'time' ? '125,211,252' : '255,224,130';
     for (const p of pts) {
       p.x += p.vx; p.y += p.vy;
       if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-      if (p.x < -10) p.x = W + 10;
-      if (p.x > W + 10) p.x = -10;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 224, 130, ${p.a})`;
-      ctx.fill();
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${col},${p.a})`; ctx.fill();
     }
     requestAnimationFrame(loop);
-  }
-  loop();
+  })();
 })();
 
 function launchConfetti() {
-  const c = $('#confetti-canvas');
-  const ctx = c.getContext('2d');
+  const c = $('#confetti-canvas'), ctx = c.getContext('2d');
   c.width = innerWidth; c.height = innerHeight;
-  const cols = ['#f2b632', '#2dd4a0', '#ff5a5f', '#60a5fa', '#c084fc', '#fde047'];
-  const pieces = Array.from({ length: 120 }, () => ({
-    x: Math.random() * c.width,
-    y: -20 - Math.random() * 260,
-    w: 7 + Math.random() * 6,
-    h: 5 + Math.random() * 6,
-    vx: (Math.random() - 0.5) * 3.5,
-    vy: 2.5 + Math.random() * 4.5,
-    rot: Math.random() * Math.PI * 2,
-    vr: (Math.random() - 0.5) * 0.18,
+  const cols = ['#f2b632','#38bdf8','#2dd4a0','#ff5a5f','#c084fc','#fde047'];
+  const ps = Array.from({ length: 120 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * 240,
+    w: 7 + Math.random() * 6, h: 5 + Math.random() * 5,
+    vx: (Math.random() - 0.5) * 3.5, vy: 2.5 + Math.random() * 4.5,
+    rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.18,
     col: cols[Math.floor(Math.random() * cols.length)]
   }));
-  let frames = 0;
-  function step() {
+  let f = 0;
+  (function step() {
     ctx.clearRect(0, 0, c.width, c.height);
-    for (const p of pieces) {
+    for (const p of ps) {
       p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.col;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
     }
-    if (++frames < 210) requestAnimationFrame(step);
-    else ctx.clearRect(0, 0, c.width, c.height);
-  }
-  step();
+    if (++f < 210) requestAnimationFrame(step); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
 }
 
+/* HUD Button Listeners */
+$('#hud-map-btn').onclick = () => { if (!APP.activeUnit) return; sfx.click(); if (getUnitState().finished) renderEnding(); else renderMap(); };
+$('#hud-lobby-btn').onclick = () => { sfx.click(); renderLobby(); };
+$('#sound-btn').onclick = () => { cfg.sound = !cfg.sound; saveCfg(); updateHud(); if (cfg.sound) sfx.click(); };
+
 /* Boot */
-initIntro();
+renderLobby();
 </script>
 </body>
 </html>
